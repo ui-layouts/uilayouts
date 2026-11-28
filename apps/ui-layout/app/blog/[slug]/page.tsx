@@ -4,7 +4,7 @@ import {
   BlogContentsProvider,
   BlogTableOfContents,
 } from '@/components/website/blog/blog-table-of-contents';
-import BlogCover from '@/components/website/blog/blog-cover';
+import BlogCover, { getBlogCoverUrl } from '@/components/website/blog/blog-cover';
 import { BreadcrumbStructuredData } from '@/components/seo/breadcrumb-structured-data';
 import { blogPosts, getBlogPost, relatedBlogPosts } from '@/lib/blog';
 import { blogContent } from '@/lib/blog-content';
@@ -55,9 +55,9 @@ export default async function BlogArticle({ params }: Props) {
   ]);
   const { items } = await getTableOfContents(markdown);
   const path = `/blog/${post.slug}`;
-  const image = absoluteUrl(
-    `/og?title=${encodeURIComponent(post.title)}&description=${encodeURIComponent(post.description)}`
-  );
+  const url = absoluteUrl(path);
+  const organization = { '@type': 'Organization', '@id': `${absoluteUrl('/')}#organization`, name: 'UI Layouts', url: absoluteUrl('/') };
+  const cover = post.showArticleCover !== false ? getBlogCoverUrl(post.slug) : undefined;
   return (
     <>
       <BreadcrumbStructuredData
@@ -72,14 +72,18 @@ export default async function BlogArticle({ params }: Props) {
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd({
             '@context': 'https://schema.org',
-            '@type': 'Article',
+            '@type': 'BlogPosting',
+            '@id': `${url}#article`,
+            url,
+            inLanguage: 'en',
+            isPartOf: { '@type': 'CollectionPage', '@id': `${absoluteUrl('/blog')}#page`, url: absoluteUrl('/blog'), name: 'UI Layouts Blog' },
             headline: post.title,
             description: post.description,
             datePublished: post.date,
-            author: { '@type': 'Organization', name: 'UI Layouts', url: absoluteUrl('/') },
-            publisher: { '@type': 'Organization', name: 'UI Layouts' },
-            mainEntityOfPage: absoluteUrl(path),
-            image,
+            author: organization,
+            publisher: organization,
+            mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}#page`, url },
+            ...(cover ? { image: absoluteUrl(cover) } : {}),
             articleSection: post.category,
           }),
         }}

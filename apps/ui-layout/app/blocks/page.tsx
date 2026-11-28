@@ -1,3 +1,4 @@
+import { StructuredData } from '@/components/seo/structured-data';
 import { getMinimalBlocksBySection } from '@/blocks-docs';
 import { BreadcrumbStructuredData } from '@/components/seo/breadcrumb-structured-data';
 import BlocksHomeClient from '@/components/website/blocks-components/blocks-page';
@@ -232,6 +233,15 @@ export default function BlocksHome() {
 
   return (
     <>
+      <StructuredData
+        type='collection'
+        componentData={{
+          name: 'UI Layouts Blocks',
+          description: siteConfig.blocksDescription,
+          path: '/blocks',
+          items: blocksData.map(({ name, url }) => ({ name, path: url })),
+        }}
+      />
       <BreadcrumbStructuredData
         items={[
           { name: 'Home', url: absoluteUrl('/') },
