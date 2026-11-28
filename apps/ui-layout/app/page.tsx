@@ -1,10 +1,8 @@
-import { HeroSectionImg, PricingSectionImg } from '@repo/blocks/assets/index';
-import { ArrowRight } from 'lucide-react';
-import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
-import buttonsPreview from '@/assets/preview/buttons.svg';
-import tabsPreview from '@/assets/preview/tabs.svg';
+import { getMinimalBlocksBySection } from '@/blocks-docs';
 import { StructuredData } from '@/components/seo/structured-data';
+import AllBlocks from '@/components/website/home/all-blocks';
+import AllComponents from '@/components/website/home/all-components';
 import HomeFooter from '@/components/website/home/home-footer';
 import HomeHeader from '@/components/website/home/home-header';
 import { buttonVariants } from '@/components/website/ui/button';
@@ -18,29 +16,6 @@ export const metadata = pageMetadata({
   path: '/',
 });
 
-const galleries = [
-  {
-    title: 'Blocks',
-    href: '/blocks',
-    examples: [
-      { name: 'Hero sections', href: '/blocks/hero-section', image: HeroSectionImg },
-      { name: 'Pricing sections', href: '/blocks/pricing-section', image: PricingSectionImg },
-    ],
-  },
-  {
-    title: 'Components',
-    href: '/components',
-    examples: [
-      { name: 'Buttons', href: '/components/buttons', image: buttonsPreview },
-      { name: 'Tabs', href: '/components/tabs', image: tabsPreview },
-    ],
-  },
-] satisfies {
-  title: string;
-  href: string;
-  examples: { name: string; href: string; image: StaticImageData }[];
-}[];
-
 export default function Home() {
   return (
     <>
@@ -53,51 +28,21 @@ export default function Home() {
       </a>
       <HomeHeader compact />
       <div className={styles.container}>
-        <main id='main-content' tabIndex={-1}>
+        <main id='main-content' tabIndex={-1} className='grid gap-10 sm:gap-12'>
           <section className={styles.hero} aria-labelledby='home-title'>
             <h1 id='home-title'>React components and blocks</h1>
-            <p>Copy and customize ready-to-use UI built with Tailwind CSS.</p>
-            <Link className={buttonVariants({ size: 'sm', className: 'gap-2' })} href='/components'>
-              Browse components <ArrowRight size={16} aria-hidden />
+            <p>Copy and customize open-source UI built with React and Tailwind CSS.</p>
+            <Link
+              className={buttonVariants({ size: 'sm', variant: 'uilayouts' })}
+              href='/components'
+            >
+              Browse components
             </Link>
           </section>
-          {galleries.map(({ title, href, examples }) => (
-            <section
-              key={href}
-              className={styles.gallery}
-              aria-labelledby={`${href.slice(1)}-title`}
-            >
-              <div className={styles.galleryHeading}>
-                <h2 id={`${href.slice(1)}-title`}>{title}</h2>
-                <Link
-                  href={href}
-                  aria-label={`View all ${title.toLowerCase()}`}
-                  className={styles.viewAll}
-                >
-                  View all <ArrowRight size={14} aria-hidden />
-                </Link>
-              </div>
-              <ul className={styles.grid}>
-                {examples.map((example) => (
-                  <li key={example.href}>
-                    <Link href={example.href} className={styles.card}>
-                      <div className={styles.preview}>
-                        <Image
-                          src={example.image}
-                          alt=''
-                          fill
-                          sizes='(max-width: 784px) calc((100vw - 44px) / 2), 367px'
-                        />
-                      </div>
-                      <span>{example.name}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+          <AllComponents />
+          <AllBlocks blocksData={getMinimalBlocksBySection()} />
         </main>
-        <HomeFooter className='mt-8 w-full gap-x-5 gap-y-3 py-5' />
+        <HomeFooter className='mt-10 w-full max-w-none gap-x-5 gap-y-3 py-5' />
       </div>
     </>
   );

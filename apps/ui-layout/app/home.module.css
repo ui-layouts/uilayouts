@@ -1,93 +1,24 @@
 .container {
-  width: min(calc(100% - 2rem), 750px);
+  width: min(calc(100% - 2rem), 1160px);
   margin-inline: auto;
 }
 
 .hero {
-  padding-block: clamp(2.25rem, 5vw, 4.25rem) 2rem;
+  padding-top: clamp(1.75rem, 4vw, 3.75rem);
 }
 
 .hero h1 {
-  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-size: clamp(1.875rem, 4vw, 2.875rem);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
 
 .hero p {
+  max-width: 38rem;
   margin-block: 0.625rem 1rem;
   color: var(--muted-foreground);
   font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.gallery {
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.gallery + .gallery {
-  margin-top: 1.5rem;
-}
-
-.galleryHeading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.galleryHeading h2 {
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-
-.viewAll {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2vw, 1rem);
-}
-
-.card {
-  display: grid;
-  gap: 0.375rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.preview {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
-  border-radius: inherit;
-  background: var(--muted);
-}
-
-.preview img {
-  object-fit: contain;
-}
-
-.card:hover span,
-.viewAll:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.card:focus-visible,
-.viewAll:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
+  line-height: 1.6;
 }
