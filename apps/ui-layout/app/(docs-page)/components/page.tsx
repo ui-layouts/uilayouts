@@ -1,3 +1,4 @@
+import { StructuredData } from '@/components/seo/structured-data';
 import preview from '@/assets/preview/Preview';
 import { BreadcrumbStructuredData } from '@/components/seo/breadcrumb-structured-data';
 import { absoluteUrl, cn } from '@/lib/utils';
@@ -549,6 +550,15 @@ export default function Home() {
 
   return (
     <>
+      <StructuredData
+        type='collection'
+        componentData={{
+          name: 'UI Layouts Components',
+          description: metadata.description,
+          path: '/components',
+          items: appsDesign.map(({ name, url }) => ({ name, path: url })),
+        }}
+      />
       <BreadcrumbStructuredData
         items={[
           { name: 'Home', url: absoluteUrl('/') },

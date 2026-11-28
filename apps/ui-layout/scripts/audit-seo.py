@@ -127,6 +127,37 @@ def main():
             item_list = collections[0]['mainEntity']
             assert item_list['@type'] == 'ItemList' and item_list['itemListElement'], path
             assert all(item['url'].startswith(ORIGIN + path + '#') for item in item_list['itemListElement']), path
+    def nodes(path, kind):
+        return [node for schema in pages[path].schemas for node in schema_objects(schema)
+                if kind in schema_type_names(node)]
+
+    organization = next(node for node in nodes('/', 'Organization') if 'logo' in node)
+    assert organization['@id'] == ORIGIN + '/#organization'
+    assert organization['logo']['url'] == ORIGIN + '/icon-512.png'
+    assert nodes('/', 'WebSite')[0]['publisher']['@id'] == organization['@id']
+    for path in ['/components', '/blocks', '/blog']:
+        collection, = nodes(path, 'CollectionPage')
+        item_list = collection['mainEntity']
+        items = item_list['itemListElement']
+        assert items and len(items) == item_list['numberOfItems'], path
+        assert [item['position'] for item in items] == list(range(1, len(items) + 1)), path
+        assert len({item['url'] for item in items}) == len(items), path
+        assert all(urlsplit(item['url']).path in paths for item in items), path
+    for path in paths:
+        if path.startswith('/components/'):
+            article, = nodes(path, 'TechArticle')
+            source = article['mainEntity']
+            assert source['@type'] == 'SoftwareSourceCode' and source['@id'] == ORIGIN + path + '#source-code', path
+            assert source['license'].endswith('/LICENSE'), path
+        if path.startswith('/blog/'):
+            article, = nodes(path, 'BlogPosting')
+            assert article['@id'] == ORIGIN + path + '#article', path
+            assert article['author']['@id'] == article['publisher']['@id'] == organization['@id'], path
+            assert article['datePublished'], path
+            assert article['mainEntityOfPage']['url'] == ORIGIN + path, path
+    mcp, = nodes('/mcp', 'SoftwareSourceCode')
+    assert mcp['codeRepository'] == 'https://github.com/ui-layouts/mcp'
+    assert nodes('/mcp', 'BreadcrumbList')
     assert pages['/'].main == 1, 'Homepage needs a main landmark'
     component = next(path for path in paths if path.startswith('/components/'))
     _, html, _ = fetch('/live-components/image-mousetrail-default')

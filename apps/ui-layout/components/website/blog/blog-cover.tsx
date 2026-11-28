@@ -131,6 +131,11 @@ const covers: Record<string, string | StaticImageData> = {
   'landing-page-sections': HeroAiInfrastructureImg,
 };
 
+export function getBlogCoverUrl(slug: string) {
+  const cover = covers[slug];
+  return typeof cover === 'string' ? cover : cover?.src;
+}
+
 export default function BlogCover({ slug, className = '', hero = false }: {
   slug: string;
   className?: string;

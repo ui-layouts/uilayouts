@@ -2,7 +2,7 @@ import { serializeJsonLd } from '@/lib/seo';
 import { absoluteUrl, siteConfig } from '@/lib/utils';
 
 interface StructuredDataProps {
-  type: 'homepage' | 'component' | 'organization' | 'website';
+  type: 'homepage' | 'component' | 'organization' | 'website' | 'collection' | 'software';
   componentData?: {
     name: string;
     description: string;
@@ -10,6 +10,7 @@ interface StructuredDataProps {
     path?: string;
     itemType?: 'component' | 'block';
     items?: { name: string; path: string }[];
+    repository?: string;
   };
 }
 
@@ -20,7 +21,9 @@ export function StructuredData({ type, componentData }: StructuredDataProps) {
     name: 'UI Layouts',
     url: siteConfig.url,
     description: siteConfig.description,
-    sameAs: ['https://github.com/ui-layouts/uilayouts', siteConfig.links.twitter],
+    alternateName: 'UI-Layouts',
+    logo: { '@type': 'ImageObject', url: absoluteUrl('/icon-512.png'), width: 512, height: 512 },
+    sameAs: ['https://github.com/ui-layouts/uilayouts'],
   };
   const website = {
     '@type': 'WebSite',
@@ -28,6 +31,7 @@ export function StructuredData({ type, componentData }: StructuredDataProps) {
     name: 'UI Layouts',
     url: siteConfig.url,
     description: siteConfig.description,
+    alternateName: 'UI-Layouts',
     inLanguage: 'en',
     publisher: { '@id': organization['@id'] },
   };
@@ -41,10 +45,11 @@ export function StructuredData({ type, componentData }: StructuredDataProps) {
   } else {
     if (!componentData?.path) return null;
     const url = absoluteUrl(componentData.path);
-    const isBlockCollection = componentData.itemType === 'block';
+    const isBlockCollection = type === 'collection' || componentData.itemType === 'block';
+    const isSoftware = type === 'software';
     data = {
       '@context': 'https://schema.org',
-      '@type': isBlockCollection ? 'CollectionPage' : 'TechArticle',
+      '@type': isBlockCollection ? 'CollectionPage' : isSoftware ? 'WebPage' : 'TechArticle',
       '@id': `${url}#page`,
       url,
       name: componentData.name,
@@ -63,11 +68,13 @@ export function StructuredData({ type, componentData }: StructuredDataProps) {
         name: 'UI Layouts',
         url: siteConfig.url,
       },
-      ...(componentData.image ? { image: componentData.image } : {}),
+      ...(componentData.image ? { image: absoluteUrl(componentData.image) } : {}),
       ...(isBlockCollection && componentData.items?.length
         ? {
             mainEntity: {
               '@type': 'ItemList',
+              '@id': `${url}#items`,
+              numberOfItems: componentData.items.length,
               itemListElement: componentData.items.map(({ name, path }, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
@@ -79,13 +86,19 @@ export function StructuredData({ type, componentData }: StructuredDataProps) {
         : {}),
       ...(!isBlockCollection
         ? {
-            about: {
+            mainEntity: {
               '@type': 'SoftwareSourceCode',
+              '@id': `${url}#source-code`,
+              url,
               name: componentData.name,
               description: componentData.description,
-              codeRepository: 'https://github.com/ui-layouts/uilayouts',
+              codeRepository: componentData.repository ?? 'https://github.com/ui-layouts/uilayouts',
               programmingLanguage: 'TypeScript',
-              runtimePlatform: 'React',
+              ...(!isSoftware ? {
+                runtimePlatform: 'React',
+                license: 'https://github.com/ui-layouts/uilayouts/blob/main/LICENSE',
+                codeSampleType: 'code snippet',
+              } : {}),
             },
           }
         : {}),

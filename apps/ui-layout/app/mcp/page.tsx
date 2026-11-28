@@ -1,3 +1,6 @@
+import { StructuredData } from '@/components/seo/structured-data';
+import { BreadcrumbStructuredData } from '@/components/seo/breadcrumb-structured-data';
+import { absoluteUrl } from '@/lib/utils';
 import McpPage from '@/components/website/home/mcp-page';
 import { pageMetadata } from '@/lib/seo';
 
@@ -10,5 +13,19 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <McpPage />;
+  return (
+    <>
+      <StructuredData type='software' componentData={{
+        name: 'UI Layouts MCP Server',
+        description: 'Search UI components, read documentation, and retrieve React and TypeScript source code with AI assistants.',
+        path: '/mcp',
+        repository: 'https://github.com/ui-layouts/mcp',
+      }} />
+      <BreadcrumbStructuredData items={[
+        { name: 'Home', url: absoluteUrl('/') },
+        { name: 'MCP', url: absoluteUrl('/mcp') },
+      ]} />
+      <McpPage />
+    </>
+  );
 }
