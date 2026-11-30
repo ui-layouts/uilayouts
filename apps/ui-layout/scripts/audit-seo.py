@@ -107,6 +107,14 @@ def main():
             assert 'FAQPage' not in serialized, f'{path}: hidden FAQ markup'
         return path, page
     with ThreadPoolExecutor(max_workers=4) as pool: pages = dict(pool.map(audit, paths))
+    react_tabs = pages['/components/code-tabs']
+    mdx_tabs = pages['/components/code-tabs-mdx']
+    assert react_tabs.titles != mdx_tabs.titles, 'React and MDX Code Tabs need distinct titles'
+    assert react_tabs.h1 and mdx_tabs.h1 and react_tabs.h1 != mdx_tabs.h1, 'Code Tabs headings must identify the implementation'
+    assert react_tabs.meta['description'] != mdx_tabs.meta['description'], 'Code Tabs descriptions must be distinct'
+    footer_demo = pages['/blog/animated-website-footer-react']
+    retired_demo_paths = {'/about', '/services', '/projects', '/blogs', '/contact-us'}
+    assert not retired_demo_paths.intersection(footer_demo.links), 'The footer demo links to a missing page'
     assert len(pages['/get-started'].h1) == 1 and pages['/get-started'].h1[0], 'Getting started needs a primary heading'
     assert pages['/changelog'].h1 == ['Changelog'], 'The changelog needs a primary heading'
     assert 'MCP Server' in pages['/mcp'].titles[0], 'The MCP page should identify its purpose'
