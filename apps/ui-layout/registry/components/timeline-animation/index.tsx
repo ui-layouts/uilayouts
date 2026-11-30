@@ -19,7 +19,7 @@ export const sectionData = [
   {
     id: 'experience-section',
     name: 'Experience Section',
-    url: '/experience',
+    url: '/blocks/experience',
     blocks: 8,
     des: 'Beautiful experience layouts to start your landing page.',
     imgSrc:
@@ -169,7 +169,7 @@ function Others1() {
               </svg>
             </a>
             <a
-              href='http://github.com/naymurdev/uilayout'
+              href='https://github.com/ui-layouts/uilayouts'
               target='_blank'
               className='dark:bg-black/20 bg-white/20 border dark:border-black/20 border-white/20 w-12 rounded-md h-11 shrink-0 grid place-content-center'
               rel='noreferrer'
@@ -253,7 +253,7 @@ function Others1() {
                   timelineRef={timelineRef}
                   customVariants={revealVariants}
                   key={block.id}
-                  href={`https://pro.ui-layouts.com/${block.url}`}
+                  href={`https://pro.ui-layouts.com${block.url}`}
                   className='relative group no-underline  bg-card sm:p-4 p-2 rounded-lg border border-border'
                 >
                   <Image

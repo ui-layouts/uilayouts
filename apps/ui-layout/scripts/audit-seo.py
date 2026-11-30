@@ -118,6 +118,9 @@ def main():
     footer_demo = pages['/blog/animated-website-footer-react']
     retired_demo_paths = {'/about', '/services', '/projects', '/blogs', '/contact-us'}
     assert not retired_demo_paths.intersection(footer_demo.links), 'The footer demo links to a missing page'
+    timeline_links = pages['/blog/scroll-timeline-animation-react'].links
+    assert 'https://pro.ui-layouts.com/blocks/experience' in timeline_links, 'The timeline demo needs the Pro Experience category URL'
+    assert not any(link.startswith('https://pro.ui-layouts.com//') for link in timeline_links), 'The timeline demo links to a redirect'
     assert len(pages['/get-started'].h1) == 1 and pages['/get-started'].h1[0], 'Getting started needs a primary heading'
     assert pages['/changelog'].h1 == ['Changelog'], 'The changelog needs a primary heading'
     assert 'MCP Server' in pages['/mcp'].titles[0], 'The MCP page should identify its purpose'
