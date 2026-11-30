@@ -52,6 +52,7 @@ const nextConfig = {
       { source: '/components/condition-grid', destination: '/components/grid', permanent: true },
       { source: '/components/normal-grid', destination: '/components/grid', permanent: true },
       { source: '/components/unsplash-grid', destination: '/components/grid', permanent: true },
+      { source: '/components/drawer', destination: '/components/directional-drawer', permanent: true },
       {
         source: '/components/default-marquee',
         destination: '/components/marquee',

@@ -1,6 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/website/ui/tabs';
 import { AllComponents } from '@/configs/docs';
 import { buildFinalFiles, normalizeCodeChildren } from '@/lib/code';
+import { absoluteUrl } from '@/lib/utils';
 import { Code, Eye } from 'lucide-react';
 // import { extractCodeFromFilePath } from '@/lib/code';
 import type React from 'react';
@@ -35,7 +36,7 @@ const getRaw = (v: any) => v?.default ?? v ?? '';
 
 const stripJsonExtension = (value: string) => value.replace(/\.json$/i, '');
 
-const getCliCommand = (jsonName?: string) => {
+const getRegistryItemUrl = (jsonName?: string) => {
   if (!jsonName) return null;
 
   const normalizedName = stripJsonExtension(jsonName);
@@ -45,7 +46,7 @@ const getCliCommand = (jsonName?: string) => {
     return null;
   }
 
-  return `npx shadcn@latest add https://www.ui-layouts.com/r/${normalizedName}.json`;
+  return absoluteUrl(`/r/${normalizedName}.json`);
 };
 
 export default async function ComponentCodePreview({
@@ -91,7 +92,8 @@ export default async function ComponentCodePreview({
   });
 
   const codeContent = { value: normalizedFileSrc, lang: 'tsx', meta: '' };
-  const shadcnCliCommand = getCliCommand(jsonName);
+  const registryItemUrl = getRegistryItemUrl(jsonName);
+  const shadcnCliCommand = registryItemUrl ? `npx shadcn@latest add ${registryItemUrl}` : null;
   return (
     <div className='not-prose relative z-0 flex items-center justify-between pb-3'>
       <Tabs defaultValue={`${name}preview`} className='relative mt-1 w-full rounded-lg'>
@@ -123,7 +125,7 @@ export default async function ComponentCodePreview({
             copyText={shadcnCliCommand || normalizedFileSrc}
             responsive={responsive}
             isNotCopy={isNotCopy}
-            jsonName={jsonName}
+            registryItemUrl={registryItemUrl}
             isFitheight={isFitheight}
             isFit={isFit}
           />
