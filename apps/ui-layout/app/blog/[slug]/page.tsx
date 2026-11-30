@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getBlogPost((await params).slug);
   if (!post) return {};
   const metadata = pageMetadata({
-    title: `${post.title} | UI Layouts`,
+    title: `${post.metaTitle ?? post.title} | UI Layouts`,
     description: post.description,
     path: `/blog/${post.slug}`,
     image: `/og?title=${encodeURIComponent(post.title)}&description=${encodeURIComponent(post.description)}`,

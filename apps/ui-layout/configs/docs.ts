@@ -969,7 +969,7 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
   },
   {
     href: '/components/code-tabs-mdx',
-    name: 'Code Tabs MDX',
+    name: 'MDX Code Tabs',
     key: DOCS_CATEGORY_KEY['code-tabs-mdx'],
     group: DOCS_CATEGORY_GROUP.Code,
     new: true,
@@ -987,7 +987,7 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
   },
   {
     href: '/components/code-tabs',
-    name: 'Code Tabs',
+    name: 'React Code Tabs',
     key: DOCS_CATEGORY_KEY['code-tabs'],
     group: DOCS_CATEGORY_GROUP.Code,
     new: true,

@@ -1,6 +1,5 @@
 import { readNotes } from '@/lib/changelog.mjs';
 import { join } from 'node:path';
-import { cn } from '@/lib/utils';
 import { Component } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
@@ -125,19 +124,17 @@ export default function ChangelogPage() {
         </div>
         <div className='flex flex-wrap gap-2 justify-between items-center relative z-10 w-fit'>
           <div className='space-y-2 dark:text-white text-black'>
-            <h1
-              className={cn(
-                'mb-0 flex font-medium items-center md:text-3xl sm:text-2xl text-xl sm:gap-3 gap-2 tracking-tight capitalize'
-              )}
-            >
+            <div className='flex items-center sm:gap-3 gap-2'>
               <span
                 className='sm:w-9 w-7 sm:h-9 h-7 bg-base-orange grid place-content-center text-white rounded-lg'
                 aria-hidden='true'
               >
                 <Component />
               </span>
-              Changelog
-            </h1>
+              <h1 className='m-0 font-medium md:text-3xl sm:text-2xl text-xl tracking-tight'>
+                Changelog
+              </h1>
+            </div>
             <p className='md:w-140 sm:text-sm text-xs pt-2'>
               Follow new components, improvements, and fixes in UI Layouts.
             </p>

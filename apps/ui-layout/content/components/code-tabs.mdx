@@ -1,7 +1,7 @@
 export const metadata = {
-  title: 'Code Tabs',
+  title: 'React Code Tabs',
   description:
-    'Tabbed code snippets component with multi-language support and syntax highlighting for React applications. Perfect for documentation, tutorials, and code examples that need to show different languages or variations with smooth transitions.',
+    'Pass an array of labeled snippets to a React component that renders switchable, copyable code tabs with Shiki syntax highlighting.',
   keywords: [
     'Code tabs component',
     'Tabbed code',
@@ -72,3 +72,7 @@ export const metadata = {
 
   </TabsContent>
 </Tabs>
+
+## Usage
+
+Pass a `tabs` array with an `id`, `label`, `code`, and optional `lang` for each snippet. Set `defaultValue` to the ID you want to show first in standard tabs. The `isLogos` variant opens the `ui-layouts` tab initially. For code fences written directly in a Next.js MDX file, see [MDX Code Tabs](/components/code-tabs-mdx).

@@ -138,20 +138,20 @@ const Footer = () => {
                   <Link href='/'>Home</Link>
                 </li>
                 <li className='text-xl font-medium'>
-                  <Link href='/about'>About us</Link>
+                  <Link href='/get-started'>Get started</Link>
                 </li>
                 <li className='text-xl font-medium'>
-                  <Link href='/services'>Our Services</Link>
+                  <Link href='/components'>Components</Link>
                 </li>
 
                 <li className='text-xl font-medium'>
-                  <Link href='/projects'>Projects</Link>
+                  <Link href='/blocks'>Blocks</Link>
                 </li>
                 <li className='text-xl font-medium'>
-                  <Link href='/blogs'>Blogs</Link>
+                  <Link href='/blog'>Blog</Link>
                 </li>
                 <li className='text-xl font-medium'>
-                  <Link href='/contact-us'>Contact</Link>
+                  <Link href='/work-with-us'>Work with us</Link>
                 </li>
               </ul>
               <ul>

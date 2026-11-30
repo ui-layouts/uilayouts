@@ -18,7 +18,10 @@ class Page(HTMLParser):
         self.capture = None
         self.text = ''
         self.h1, self.main, self.images = [], 0, {}
+        self.h1_contains_markup = False
     def handle_starttag(self, tag, pairs):
+        if self.capture == 'h1':
+            self.h1_contains_markup = True
         attrs = dict(pairs)
         if tag == 'meta':
             key = attrs.get('name', attrs.get('property'))
@@ -107,15 +110,32 @@ def main():
             assert 'FAQPage' not in serialized, f'{path}: hidden FAQ markup'
         return path, page
     with ThreadPoolExecutor(max_workers=4) as pool: pages = dict(pool.map(audit, paths))
+    react_tabs = pages['/components/code-tabs']
+    mdx_tabs = pages['/components/code-tabs-mdx']
+    assert react_tabs.titles != mdx_tabs.titles, 'React and MDX Code Tabs need distinct titles'
+    assert react_tabs.h1 and mdx_tabs.h1 and react_tabs.h1 != mdx_tabs.h1, 'Code Tabs headings must identify the implementation'
+    assert react_tabs.meta['description'] != mdx_tabs.meta['description'], 'Code Tabs descriptions must be distinct'
+    footer_demo = pages['/blog/animated-website-footer-react']
+    retired_demo_paths = {'/about', '/services', '/projects', '/blogs', '/contact-us'}
+    assert not retired_demo_paths.intersection(footer_demo.links), 'The footer demo links to a missing page'
+    timeline_links = pages['/blog/scroll-timeline-animation-react'].links
+    assert 'https://pro.ui-layouts.com/blocks/experience' in timeline_links, 'The timeline demo needs the Pro Experience category URL'
+    assert not any(link.startswith('https://pro.ui-layouts.com//') for link in timeline_links), 'The timeline demo links to a redirect'
     assert len(pages['/get-started'].h1) == 1 and pages['/get-started'].h1[0], 'Getting started needs a primary heading'
     assert pages['/changelog'].h1 == ['Changelog'], 'The changelog needs a primary heading'
     assert 'MCP Server' in pages['/mcp'].titles[0], 'The MCP page should identify its purpose'
     category_descriptions = set()
     for path, page in pages.items():
+        if path.startswith(('/components/', '/blocks/')) or path == '/changelog':
+            assert len(page.h1) == 1 and page.h1[0], f'{path}: missing or duplicate primary heading'
+            assert not page.h1_contains_markup, f'{path}: keep decorative markup outside the primary heading'
+        if path == '/blocks' or path.startswith(('/components/', '/blog/')):
+            assert len(page.meta['description']) <= 160, f'{path}: long meta description'
+        if path.startswith('/blog/'):
+            assert len(page.titles[0]) <= 70, f'{path}: long article title'
         assert 'https://ui-layouts.com/blocks' not in page.links, f'{path}: link to redirected host'
         assert 'http://pro.ui-layouts.com/blocks' not in page.links, f'{path}: link to HTTP'
         if path.startswith('/blocks/'):
-            assert len(page.h1) == 1 and page.h1[0], f'{path}: missing or duplicate primary heading'
             description = page.meta['description']
             assert description not in category_descriptions, f'{path}: duplicate category description'
             category_descriptions.add(description)
@@ -182,12 +202,17 @@ def main():
     class NoRedirect(HTTPRedirectHandler):
         def redirect_request(self, request, fp, code, msg, headers, newurl):
             return None
-    try:
-        build_opener(NoRedirect).open(base + '/profitables', timeout=60)
-    except HTTPError as error:
-        assert error.code == 308 and error.headers.get('Location') == 'https://profitables.ui-layouts.com/', error
-    else:
-        raise AssertionError('The retired Profitables path should redirect permanently')
+    legacy_redirects = {
+        '/profitables': 'https://profitables.ui-layouts.com/',
+        '/components/drawer': '/components/directional-drawer',
+    }
+    for old_path, target in legacy_redirects.items():
+        try:
+            build_opener(NoRedirect).open(base + old_path, timeout=60)
+        except HTTPError as error:
+            assert error.code == 308 and error.headers.get('Location') == target, old_path
+        else:
+            raise AssertionError(f'{old_path} should redirect permanently')
     for path in ['/llms.txt', '/llms-full.txt']:
         _, markdown, _ = fetch(path)
         links = re.findall(r'\]\((https://www\.ui-layouts\.com[^)]+)\)', markdown)

@@ -6,7 +6,7 @@ import CopyPage from '@/components/website/copy-page';
 import Footer from '@/components/website/footer';
 import TableOfContents from '@/components/website/tableof-compoents';
 import { getAllDocs, getDocBySlug } from '@/lib/docs';
-import { absoluteUrl, cn } from '@/lib/utils';
+import { absoluteUrl } from '@/lib/utils';
 import { Component } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -121,20 +121,20 @@ export default async function DocPage(props: { params: Promise<{ slug?: string[]
             <header className='mb-4 mt-0 rounded-lg bg-card text-card-foreground p-4 border'>
               <div className='space-y-2 rounded-md text-foreground'>
                 <div className='flex items-center gap-2 justify-between'>
-                  <h1
-                    id='component-title'
-                    className={cn(
-                      'mb-0 flex scroll-m-20 not-prose items-center lg:text-3xl text-2xl gap-2 font-medium tracking-tight'
-                    )}
-                  >
+                  <div className='flex items-center gap-2'>
                     <span
                       aria-hidden='true'
-                      className='lg:w-9 w-8 lg:h-9 h-8 bg-muted grid place-content-center text-muted-foreground rounded-lg'
+                      className='lg:w-9 w-8 lg:h-9 h-8 shrink-0 bg-muted grid place-content-center text-muted-foreground rounded-lg'
                     >
                       <Component size={20} />
                     </span>
-                    {doc.content.metadata.title}
-                  </h1>
+                    <h1
+                      id='component-title'
+                      className='m-0 scroll-m-20 not-prose lg:text-3xl text-2xl font-medium tracking-tight'
+                    >
+                      {doc.content.metadata.title}
+                    </h1>
+                  </div>
                   <CopyPage />
                 </div>
                 <p className='sm:text-sm text-xs pt-2'>{doc.content.metadata.description}</p>

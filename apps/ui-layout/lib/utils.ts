@@ -56,7 +56,7 @@ export const siteConfig = {
   description:
     'Open-source React, Next.js, and Tailwind CSS components and website blocks. Preview interactive examples, copy the source code, and customize your interface.',
   blocksDescription:
-    'Creatively crafted blocks built with Tailwind CSS and shadcn/ui, ready to drop into real-world React and Next.js projects.  Clean, responsive, and easy to customize',
+    'Browse responsive React and Next.js website blocks built with Tailwind CSS and shadcn/ui. Preview layouts and copy the source into your project.',
   links: {
     twitter: 'https://twitter.com/naymur_dev',
     linkedin: 'https://www.linkedin.com/in/naymur-rahman',

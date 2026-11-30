@@ -15,7 +15,7 @@ type ComponentPreviewProps = {
   responsive?: boolean;
   isFitheight?: boolean;
   isFit?: boolean;
-  jsonName?: string;
+  registryItemUrl?: string | null;
   hideDeviceOpt?: boolean;
   previewComp?: boolean;
   isNotCopy?: boolean;
@@ -32,7 +32,7 @@ export default function ComponentPreview({
   componentName,
   responsive,
   isFitheight,
-  jsonName,
+  registryItemUrl,
   isNotCopy,
   hideDeviceOpt,
   isFit,
@@ -168,9 +168,9 @@ export default function ComponentPreview({
             </Tooltip>
           </TooltipProvider>
         )}
-        {jsonName && (
+        {registryItemUrl && (
           <a
-            href={`https://v0.dev/chat/api/open?url=https://ui-layouts.com/r/${jsonName}`}
+            href={`https://v0.dev/chat/api/open?url=${encodeURIComponent(registryItemUrl)}`}
             target='_blank'
             rel='noreferrer'
             data-slot='button'

@@ -92,15 +92,15 @@ export default async function SectionPage(props: { params: Promise<{ section?: s
               </Link>
               /{sectionData.id}
             </div>
-            <h1 className='not-prose flex items-center gap-2 text-2xl lg:text-3xl font-medium'>
+            <div className='not-prose flex items-center gap-2'>
               <span
-                className='h-6 w-6 xl:h-8 xl:w-8 bg-primary text-primary-foreground p-1 grid place-content-center'
+                className='h-6 w-6 xl:h-8 xl:w-8 shrink-0 bg-primary text-primary-foreground p-1 grid place-content-center'
                 aria-hidden='true'
               >
                 <Blocks className='xl:w-5 xl:h-5 w-4 h-4' />
               </span>
-              {sectionData.name}
-            </h1>
+              <h1 className='m-0 text-2xl lg:text-3xl font-medium'>{sectionData.name}</h1>
+            </div>
             <p className='text-xs sm:text-sm'>{sectionData.des}</p>
           </div>
           <div className='absolute -top-14 right-0 md:flex hidden items-center xl:gap-2 gap-0'>
