@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...blogPosts.map((post) => ({
       url: `${normalizedBaseUrl}/blog/${post.slug}`,
+      lastModified: post.date,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
