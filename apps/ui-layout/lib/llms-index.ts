@@ -19,6 +19,7 @@ export async function llmsIndex(extended = false) {
     '- [Getting started](https://www.ui-layouts.com/get-started): Installation and usage.',
     '- [Components](https://www.ui-layouts.com/components): Browse the component documentation.',
     '- [Blocks](https://www.ui-layouts.com/blocks): Browse website sections.',
+    '- [UI Layouts Pro pricing](https://pro.ui-layouts.com/pricing): Pricing and plans for premium blocks.',
     '- [MCP](https://www.ui-layouts.com/mcp): Use real components and documentation in AI editors.',
     '- [Blog](https://www.ui-layouts.com/blog): Tutorials and design guides.',
     '- [Changelog](https://www.ui-layouts.com/changelog): Project updates.',
@@ -30,7 +31,8 @@ export async function llmsIndex(extended = false) {
       .map((doc) => {
         const metadata = doc.content.metadata;
         const suffix = extended ? `: ${label(metadata.description || '')}` : '';
-        return `- [${label(metadata.title)}](${absoluteUrl(`/components/${doc.slug}`)})${suffix}`;
+        const path = `/components/${doc.slug}`;
+        return `- [${label(metadata.title.trim())}](${absoluteUrl(path)})${suffix} ([Markdown](${absoluteUrl(`${path}.md`)}))`;
       }),
     '',
     '## Block collections',

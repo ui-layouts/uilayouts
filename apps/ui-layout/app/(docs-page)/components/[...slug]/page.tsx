@@ -48,6 +48,7 @@ export async function generateMetadata(props: {
     category: 'technology',
     alternates: {
       canonical: absoluteUrl(canonicalPath),
+      types: { 'text/markdown': absoluteUrl(`${canonicalPath}.md`) },
     },
     openGraph: {
       title: `${title} | UI Layouts`,

@@ -29,6 +29,10 @@ const nextConfig = {
   },
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
 
+  async rewrites() {
+    return [{ source: '/components/:slug+.md', destination: '/component-markdown/:slug+' }];
+  },
+
   async redirects() {
     return [
       {
