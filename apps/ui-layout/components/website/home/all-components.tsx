@@ -1,3 +1,5 @@
+import { buttonVariants } from '@/components/website/ui/button';
+import { cn } from '@/lib/utils';
 import SidebarMenu from '@/registry/components/glassformism/sidebar-menu';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -122,13 +124,13 @@ const homeComponents = [
 function AllComponents() {
   return (
     <>
-      <section aria-label='Component previews' className='relative mb-5 px-5 pb-5 xl:px-10 xl:pb-10'>
-        <div className='relative grid grid-cols-14 gap-4 xl:px-0 px-3 mx-auto'>
+      <section aria-label='Component previews' className='relative'>
+        <div className='grid grid-cols-14 gap-3 sm:gap-4'>
           {homeComponents.slice(0, 13).map((component) => {
             return (
               <div className={component.className} key={component.id}>
                 <div
-                  className={`relative group h-full w-full rounded-xl bg-card shadow-[0px_0px_0px_1px_rgba(9,9,11,0.07),0px_2px_2px_0px_rgba(9,9,11,0.05)] dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)] dark:before:pointer-events-none dark:before:absolute dark:before:-inset-px dark:before:rounded-xl dark:before:shadow-[0px_2px_8px_0px_rgba(0,0,0,0.20),0px_1px_0px_0px_rgba(255,255,255,0.06)_inset] forced-colors:outline-solid`}
+                  className={`relative group h-full w-full rounded-(--site-surface-radius) bg-card [box-shadow:var(--site-shell-edge)] forced-colors:outline-solid`}
                 >
                   <Link
                     href={component.link}
@@ -145,7 +147,7 @@ function AllComponents() {
         <a
           href='/components'
           target='_blank'
-          className='flex sm:text-base text-sm relative z-2 sm:w-fit w-60 py-2 px-3 bg-secondary justify-center group mx-auto font-medium items-center gap-2 rounded-md border'
+          className={cn(buttonVariants({ variant: 'secondary' }), 'group mx-auto mt-4 flex w-fit')}
           rel='noreferrer noopener'
         >
           {' '}
@@ -155,7 +157,6 @@ function AllComponents() {
             <ArrowRight className=' group-hover:translate-x-1 transition-all' />
           </span>
         </a>
-        <div className='absolute -bottom-5 left-0 w-full h-60 bg-linear-to-t from-background via-background '></div>
       </section>
     </>
   );

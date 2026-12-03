@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/utils';
 import { getMinimalBlocksBySection } from '@/blocks-docs';
 import { StructuredData } from '@/components/seo/structured-data';
-import CompactHomeHeader from '@/components/website/home/compact-home-header';
+import HomeHeader from '@/components/website/home/home-header';
 import HeroSec from '@/components/website/home/hero-sec';
 import HomepageFooter from '@/components/website/home/homepage-footer';
 import { Banner } from '@/components/website/ui/banner';
@@ -25,39 +25,38 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <CompactHomeHeader />
-      <div className='container-wrapper'>
-        <div className='container relative'>
-          <Banner variant='rainbow' className='h-11 md:text-base sm:text-sm text-xs'>
-            <p className='group-hover:underline underline-offset-4 flex flex-wrap gap-1 items-center'>
-              <picture>
-                <source
-                  srcSet='https://fonts.gstatic.com/s/e/notoemoji/latest/1f680/512.webp'
-                  type='image/webp'
-                />
-                <img
-                  src='https://fonts.gstatic.com/s/e/notoemoji/latest/1f680/512.gif'
-                  alt='🚀'
-                  className='w-6 h-6'
-                  width='32'
-                  height='32'
-                />
-              </picture>
-              Ship faster with <span className='font-semibold'>UI-Layouts Pro</span>
-              <span className='md:inline-block hidden'>
-                – 100+ production-ready blocks waiting for you
-              </span>
-            </p>
-            <ArrowUpRight
-              className='size-5 ml-1 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 ease-out shrink-0'
-              strokeWidth={2}
-            />
-          </Banner>
-          <main id='main-content' tabIndex={-1} className='min-w-0'>
-            <HeroSec blocksData={blocksData} />
-          </main>
-          <HomepageFooter />
-        </div>
+      <HomeHeader framed />
+      <div className='site-container'>
+        <Banner
+          variant='rainbow'
+          changeLayout={false}
+          className='z-0 h-11 text-xs sm:text-sm md:text-base'
+        >
+          <span className='flex items-center gap-1 underline-offset-4 group-hover:underline'>
+            <picture>
+              <source
+                srcSet='https://fonts.gstatic.com/s/e/notoemoji/latest/1f680/512.webp'
+                type='image/webp'
+              />
+              <img
+                src='https://fonts.gstatic.com/s/e/notoemoji/latest/1f680/512.gif'
+                alt=''
+                className='size-6'
+                width={32}
+                height={32}
+              />
+            </picture>
+            <span>
+              Ship faster with <strong>UI-Layouts Pro</strong>
+            </span>
+            <span className='hidden md:inline'>– 100+ production-ready blocks waiting for you</span>
+          </span>
+          <ArrowUpRight aria-hidden className='ml-1 size-5 shrink-0' />
+        </Banner>
+        <main id='main-content' tabIndex={-1} className='min-w-0'>
+          <HeroSec blocksData={blocksData} />
+        </main>
+        <HomepageFooter />
       </div>
     </>
   );

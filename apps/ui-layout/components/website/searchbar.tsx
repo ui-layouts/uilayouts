@@ -114,26 +114,26 @@ export function SearchDialog({
         aria-keyshortcuts="Meta+K Control+K"
         title="Search components (⌘/Ctrl+K)"
         className={cn(
-          'relative inline-flex w-full items-center justify-start gap-2 whitespace-nowrap rounded-lg border bg-muted px-4 py-2 text-sm font-normal text-muted-foreground shadow-none transition-colors hover:border-accent hover:text-accent-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 sm:pr-12',
+          'relative inline-flex h-(--site-control-size) w-full items-center justify-start gap-2 whitespace-nowrap rounded-(--site-control-radius) border bg-(--site-control-surface) px-3 text-sm font-normal text-muted-foreground transition-colors hover:bg-(--site-control-hover) hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 sm:pr-12',
           classname
         )}
         onClick={() => setSearchOpen(true)}
       >
-        <SearchIcon aria-hidden className='shrink-0' size={20} />
+        <SearchIcon aria-hidden className='shrink-0' size={16} />
         {!searchBar && (
           <>
             <span className='hidden sm:inline-flex'>Search...</span>
-            <kbd className='pointer-events-none absolute right-[0.3rem] top-[0.3rem] hidden h-7 select-none items-center gap-1 rounded-sm border bg-primary-foreground px-1.5 font-mono text-[10px] font-medium opacity-100 xl:flex'>
+            <kbd className='pointer-events-none absolute top-1/2 right-1.5 hidden h-6 -translate-y-1/2 select-none items-center gap-1 rounded-sm border bg-background px-1.5 font-mono text-[10px] font-medium opacity-100 xl:flex'>
               <span className='text-xs'>⌘</span>K
             </kbd>
           </>
         )}
       </button>}
       <ResponsiveModal
-        classname='rounded-lg border-2 border-border p-0 lg:max-w-lg xl:max-w-xl bg-background'
+        classname='rounded-(--site-overlay-radius) border border-border p-0 lg:max-w-lg xl:max-w-xl bg-background [box-shadow:var(--site-overlay-shadow)]'
         open={searchOpen}
         setOpen={setSearchOpen}
-        clsBtnClassname='top-1 right-1'
+        clsBtnClassname='top-2 right-2 size-8 grid place-items-center border-0 p-0 [&_svg]:size-4'
       >
         <ResponsiveModalContent>
           <Command className='[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-4 [&_[cmdk-input-wrapper]_svg]:w-4 [&_[cmdk-input]]:h-14 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-2 [&_[cmdk-item]_svg]:h-4 [&_[cmdk-item]_svg]:w-4'>
@@ -142,7 +142,7 @@ export function SearchDialog({
               value={search}
               onValueChange={setSearch}
               placeholder='Type a command or search...'
-              className='w-full rounded-tl-lg rounded-tr-lg border-b border-border px-4 outline-hidden bg-muted/50'
+              className='w-full rounded-t-[var(--site-overlay-radius)] border-b border-border bg-background px-4 pr-12 outline-hidden'
             />
             <Command.List className='border-none'>
               <ScrollArea className='h-[350px]'>
@@ -247,7 +247,7 @@ export function SearchDialog({
               </ScrollArea>
             </Command.List>
           </Command>
-          <div className='bg-primary/10 h-10 flex flex-col justify-center rounded-b-md'>
+          <div className='flex h-9 flex-col justify-center rounded-b-[var(--site-overlay-radius)] border-t bg-(--site-control-surface) text-muted-foreground'>
             <span className='text-xs flex items-center gap-2 p-2'>
               <CornerDownLeft size={14} />
               Go to Page

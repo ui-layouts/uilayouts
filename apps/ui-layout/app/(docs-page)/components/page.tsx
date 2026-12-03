@@ -571,14 +571,14 @@ export default function Home() {
         </header>
         <ul
           aria-label='Component categories'
-          className='grid md:grid-cols-3 grid-cols-2 gap-6 py-4'
+          className='grid grid-cols-2 gap-3 py-4 md:grid-cols-3 sm:gap-4'
         >
           {appsDesign.map((component) => {
             return (
               <li key={component.id}>
                 <Link
                   href={component?.url}
-                  className='group block h-full rounded-lg'
+                  className='group block h-full overflow-hidden rounded-(--site-surface-radius) border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
                 >
                   <>
                     {component.imgSrc && (
@@ -588,7 +588,7 @@ export default function Home() {
                           alt={`${component.name} component preview`}
                           width={400}
                           height={400}
-                          className={cn('w-full h-full rounded-md', component.imgclass)}
+                          className={cn('h-full w-full', component.imgclass)}
                         />
                       </AspectRatio.Root>
                     )}
@@ -598,8 +598,8 @@ export default function Home() {
                       </AspectRatio.Root>
                     )}
                   </>
-                  <div className='py-2 group-hover:underline'>
-                    <h2 className='2xl:text-xl xl:text-xl md:text-lg text-sm font-medium leading-[140%] capitalize'>
+                  <div className='px-3 py-2.5 group-hover:underline'>
+                    <h2 className='text-sm font-medium capitalize'>
                       {component.name}
                     </h2>
                   </div>
