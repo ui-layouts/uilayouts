@@ -20,7 +20,8 @@ import { basePath } from './sidebar';
 function highlightMatch(text: string, query: string) {
   if (!query) return text;
 
-  const parts = text.split(new RegExp(`(${query})`, 'gi'));
+  const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = text.split(new RegExp(`(${escapedQuery})`, 'gi'));
   return parts.map((part, i) =>
     part.toLowerCase() === query.toLowerCase() ? (
       <span key={`${i}-${part}`} className='bg-yellow-200 dark:bg-yellow-600'>
@@ -118,7 +119,7 @@ export function SearchDialog({
         )}
         onClick={() => setSearchOpen(true)}
       >
-        <SearchIcon className='shrink-0' size={20} />
+        <SearchIcon aria-hidden className='shrink-0' size={20} />
         {!searchBar && (
           <>
             <span className='hidden sm:inline-flex'>Search...</span>

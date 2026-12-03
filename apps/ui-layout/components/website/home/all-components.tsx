@@ -1,7 +1,5 @@
-'use client';
-
 import SidebarMenu from '@/registry/components/glassformism/sidebar-menu';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import HomeBtn from './home-btn';
 import HomeClipPath from './home-clippath';
@@ -19,17 +17,13 @@ import HomeYouutbTags from './home-youtube-tags';
 const homeComponents = [
   {
     id: 111,
-    name: 'Glass sidebar',
     link: '/components/glassformism',
-    componentSrc: (
-      <SidebarMenu className='h-full min-h-0 rounded-b-xl bg-neutral-800! bg-[url(/image-effects/forest.webp)]! p-3 sm:p-4' />
-    ),
+    componentSrc: <SidebarMenu className='h-full min-h-0 rounded-xl p-4' />,
     className: 'lg:col-span-4 sm:col-span-5 col-span-14  row-span-4',
   },
 
   {
     id: 2,
-    name: 'Image trail',
     link: '/components/image-mousetrail',
 
     componentSrc: <HomeMouseTrail />,
@@ -38,7 +32,6 @@ const homeComponents = [
   },
   {
     id: 3,
-    name: 'Tabs',
     link: '/components/tabs',
 
     componentSrc: <HomeTab />,
@@ -47,7 +40,6 @@ const homeComponents = [
 
   {
     id: 4,
-    name: 'Clip path',
     link: '/components/clip-path',
 
     componentSrc: <HomeClipPath />,
@@ -56,7 +48,6 @@ const homeComponents = [
   },
   {
     id: 5,
-    name: 'Password input',
     link: '/components/password',
 
     componentSrc: <HomePasswordInput />,
@@ -65,7 +56,6 @@ const homeComponents = [
   },
   {
     id: 6,
-    name: 'Phone input',
     link: '/components/phone-input',
 
     componentSrc: <HomePhoneInput />,
@@ -74,7 +64,6 @@ const homeComponents = [
   },
   {
     id: 7,
-    name: 'Media modal',
     link: '/components/media-modal',
 
     componentSrc: <HomeDialog />,
@@ -83,7 +72,6 @@ const homeComponents = [
   },
   {
     id: 8,
-    name: 'Buttons',
     link: '/components/buttons',
 
     componentSrc: <HomeBtn />,
@@ -92,7 +80,6 @@ const homeComponents = [
   },
   {
     id: 9,
-    name: 'Date and time',
     link: '/components/datetime-picker',
 
     componentSrc: <HomeDateTimePicker />,
@@ -100,7 +87,6 @@ const homeComponents = [
   },
   {
     id: 10,
-    name: 'Tags input',
     link: '/components/tags-input',
 
     componentSrc: <HomeYouutbTags />,
@@ -108,7 +94,6 @@ const homeComponents = [
   },
   {
     id: 11,
-    name: 'File upload',
     link: '/components/file-upload',
 
     componentSrc: <HomeFileUpload />,
@@ -117,7 +102,6 @@ const homeComponents = [
   },
   {
     id: 12,
-    name: 'Text marquee',
     link: '/components/scroll-text-marquee',
 
     componentSrc: <HomeTextMarquee />,
@@ -127,7 +111,6 @@ const homeComponents = [
 
   {
     id: 13,
-    name: 'Image reveal',
     link: '/components/image-reveal',
 
     componentSrc: <HomeImageReveal />,
@@ -138,26 +121,43 @@ const homeComponents = [
 
 function AllComponents() {
   return (
-    <section aria-labelledby='home-components-title' className='min-w-0'>
-      <h2 id='home-components-title' className='mb-3 text-sm font-medium'>
-        Components
-      </h2>
-      <div className='grid grid-cols-14 gap-3'>
-        {homeComponents.map(({ id, name, link, className, componentSrc }) => (
-          <div className={`min-w-0 ${className}`} key={id}>
-            <div className='relative h-full rounded-xl border border-border/75 bg-muted/30 pt-8'>
-              <Link
-                href={link}
-                className='absolute top-2 right-2 z-10 inline-flex min-h-7 max-w-[calc(100%-1rem)] items-center gap-1 rounded-md bg-background px-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
-              >
-                {name} <ArrowUpRight size={12} aria-hidden />
-              </Link>
-              {componentSrc}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+    <>
+      <section aria-label='Component previews' className='relative mb-5 px-5 pb-5 xl:px-10 xl:pb-10'>
+        <div className='relative grid grid-cols-14 gap-4 xl:px-0 px-3 mx-auto'>
+          {homeComponents.slice(0, 13).map((component) => {
+            return (
+              <div className={component.className} key={component.id}>
+                <div
+                  className={`relative group h-full w-full rounded-xl bg-card shadow-[0px_0px_0px_1px_rgba(9,9,11,0.07),0px_2px_2px_0px_rgba(9,9,11,0.05)] dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)] dark:before:pointer-events-none dark:before:absolute dark:before:-inset-px dark:before:rounded-xl dark:before:shadow-[0px_2px_8px_0px_rgba(0,0,0,0.20),0px_1px_0px_0px_rgba(255,255,255,0.06)_inset] forced-colors:outline-solid`}
+                >
+                  <Link
+                    href={component.link}
+                    className='absolute top-1 transition-all group-hover:opacity-100 focus-visible:opacity-100 opacity-0 text-[0.85rem] px-2 py-0.5 bg-muted right-2 z-10 rounded-md grid place-content-center cursor-pointer'
+                  >
+                    Preview
+                  </Link>
+                  <>{component?.componentSrc && component.componentSrc}</>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <a
+          href='/components'
+          target='_blank'
+          className='flex sm:text-base text-sm relative z-2 sm:w-fit w-60 py-2 px-3 bg-secondary justify-center group mx-auto font-medium items-center gap-2 rounded-md border'
+          rel='noreferrer noopener'
+        >
+          {' '}
+          <span>Browse all </span>
+          <span className='flex items-center gap-2'>
+            <span className='text-muted-foreground'>Components</span>{' '}
+            <ArrowRight className=' group-hover:translate-x-1 transition-all' />
+          </span>
+        </a>
+        <div className='absolute -bottom-5 left-0 w-full h-60 bg-linear-to-t from-background via-background '></div>
+      </section>
+    </>
   );
 }
 
