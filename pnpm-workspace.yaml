@@ -1,5 +1,6 @@
 packages:
   - 'apps/*'
+  - 'apps/ui-layout/cli'
   - 'packages/*'
 allowBuilds:
   '@biomejs/biome': true
