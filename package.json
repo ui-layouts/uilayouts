@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@9.15.9",
   "engines": {
-    "node": ">=18"
+    "node": "^20.9.0 || >=22"
   },
   "scripts": {
     "build": "turbo run build",
@@ -30,5 +30,27 @@
     "@types/react-dom": "^19.2.3",
     "prettier": "^3.9.4",
     "turbo": "^2.10.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "ajv@>=6 <6.14.0": "6.14.0",
+      "baseline-browser-mapping@>=2 <2.11.0": "2.11.0",
+      "brace-expansion@>=1 <1.1.21": "1.1.21",
+      "brace-expansion@>=2 <2.1.7": "2.1.7",
+      "brace-expansion@>=5 <5.0.12": "5.0.12",
+      "browserslist@>=4 <4.28.7": "4.28.7",
+      "cross-spawn@>=7 <7.1.0": "7.1.0",
+      "fast-uri@>=3 <3.1.9": "3.1.9",
+      "js-yaml@>=3 <3.15.2": "3.15.2",
+      "js-yaml@>=4 <4.3.2": "4.3.2",
+      "minimatch@>=9 <11.0.8": "11.0.8",
+      "nanoid@>=3 <3.3.18": "3.3.18",
+      "next@>=16 <16.4.5": "16.4.5",
+      "postcss@>=8 <8.5.23": "8.5.23",
+      "postcss-selector-parser@>=6 <6.1.5": "6.1.5",
+      "sharp@<0.35.5": "0.35.6",
+      "source-map-js@<1.2.2": "1.2.2",
+      "terser@>=5 <5.51.3": "5.51.3"
+    }
   }
 }
