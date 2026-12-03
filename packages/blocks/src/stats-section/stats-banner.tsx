@@ -4,14 +4,14 @@ import { motion } from 'motion/react'
 
 export const StatsBanner = () => {
   return (
-    <section className="py-20 px-6 bg-linear-to-b from-slate-50 to-white overflow-hidden min-h-screen">
+    <section className="py-12 sm:py-20 lg:py-24 px-6 bg-linear-to-b from-slate-50 to-white overflow-hidden min-h-screen">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-5xl font-semibold text-slate-900 mb-4 text-balance"
+            className="text-4xl sm:text-5xl font-semibold text-slate-900 mb-4 text-balance tracking-tight leading-[1.12]"
           >
             Trusted by Thousands
           </motion.h2>
@@ -56,7 +56,7 @@ export const StatsBanner = () => {
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3, type: 'spring', stiffness: 100 }}
-                className="text-7xl md:text-8xl font-semibold block mb-3 bg-linear-to-r from-white to-blue-100 bg-clip-text text-transparent"
+                className="text-7xl md:text-8xl font-semibold block mb-3 bg-linear-to-r from-white to-blue-100 bg-clip-text text-transparent tabular-nums"
               >
                 500K+
               </motion.span>
@@ -93,7 +93,7 @@ const StatBox = ({
     viewport={{ once: true }}
     transition={{ delay }}
     whileHover={{ y: -4, transition: { duration: 0.2 } }}
-    className="bg-white rounded-2xl p-8 text-center border border-slate-200 shadow-lg shadow-slate-200/50 hover:shadow-xl hover:shadow-slate-300/50 hover:border-blue-200 transition-all duration-300 group"
+    className="bg-white rounded-xl p-8 text-center border border-neutral-200 shadow-lg shadow-slate-200/50 hover:shadow-xl hover:shadow-slate-300/50 hover:border-blue-200 transition-all duration-300 group"
   >
     <span className="text-4xl md:text-5xl font-semibold text-slate-900 block mb-3 transition-colors">
       {number}

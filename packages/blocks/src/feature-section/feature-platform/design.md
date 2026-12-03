@@ -51,7 +51,15 @@ Favor product crops, diagrams, or symbolic line icons; each should explain the c
 
 These linked source ranges contain the block’s highest-signal visual decisions. Treat them as part of its identity and preserve their values, stacking order, and interaction state.
 
-### 1. Low-opacity icon pattern
+### 1. Structural border treatment
+
+[Open the exact implementation (lines 26–32)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/feature-section/feature-platform.tsx#L26-L32) — The border placement creates the block’s visual grouping and alignment.
+
+### 2. Structural border treatment
+
+[Open the exact implementation (lines 43–49)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/feature-section/feature-platform.tsx#L43-L49) — The border placement creates the block’s visual grouping and alignment.
+
+### 3. Low-opacity icon pattern
 
 [Open the exact implementation (lines 89–95)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/feature-section/feature-platform.tsx#L89-L95) — Repeated icons at low opacity create a branded texture without competing with foreground content.
 <!-- source-audit:end -->

@@ -4,7 +4,7 @@ import { Button } from '@repo/shadcn'
 
 export const AboutMe = () => {
   return (
-    <section className="bg-neutral-100 min-h-screen px-6 py-24 md:px-12 lg:px-24 font-manrope">
+    <section className="bg-neutral-100 min-h-screen px-6 py-12 sm:py-20 lg:py-24 md:px-12 lg:px-24 font-manrope">
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-16">
         <div className="relative w-full max-w-sm shrink-0">
           <div className="md:aspect-auto aspect-5/6 rounded-2xl overflow-hidden bg-gray-200">
@@ -28,7 +28,7 @@ export const AboutMe = () => {
             <span>« About me »</span>
           </div>
 
-          <h2 className="text-6xl md:text-6xl font-bold text-gray-900 text-balance">
+          <h2 className="text-4xl md:text-6xl font-bold text-gray-900 text-balance tracking-tight leading-[1.12]">
             The Digital Craftsmanship
           </h2>
 
@@ -46,7 +46,7 @@ export const AboutMe = () => {
             </p>
           </div>
 
-          <Button className="bg-violet-600 hover:bg-violet-700 text-white px-8 py-4 rounded-full font-semibold flex items-center gap-3 transition-colors group">
+          <Button className="bg-violet-600 hover:bg-violet-700 text-white px-8 py-4 rounded-full font-semibold flex items-center gap-3 transition-colors group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
             Read My Full Story
             <div className="size-8 bg-white rounded-full flex items-center justify-center text-violet-600 group-hover:translate-x-1 transition-transform">
               <span className="text-lg">›</span>

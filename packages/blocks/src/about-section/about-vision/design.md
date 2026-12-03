@@ -26,7 +26,7 @@ Deep-blue vision window defines the identity. The section should feel purposeful
 
 ## Typography
 
-Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `font-dmSans`, `text-5xl`, `font-bold`, `tracking-tight`, `text-xs`, `font-medium`, `tracking-widest`, `text-sm`, `leading-relaxed`, `text-4xl`.
+Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `font-dmSans`, `text-5xl`, `font-bold`, `text-xs`, `font-medium`, `tracking-widest`, `text-sm`, `leading-relaxed`, `text-4xl`.
 
 ## Palette and contrast
 

@@ -51,7 +51,7 @@ export const DetailedFooter = () => {
                   <li key={link}>
                     <a
                       href="#"
-                      className="text-sm hover:text-white transition-colors"
+                      className="text-sm hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
                     >
                       {link}
                     </a>
@@ -65,10 +65,10 @@ export const DetailedFooter = () => {
         <div className="mt-16 pt-8 border-t border-zinc-800 flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="flex gap-4">
             <span className="text-xs">© 2026 Platform Inc.</span>
-            <a href="#" className="text-xs hover:text-white">
+            <a href="#" className="text-xs hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
               Terms
             </a>
-            <a href="#" className="text-xs hover:text-white">
+            <a href="#" className="text-xs hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
               Privacy
             </a>
           </div>
@@ -82,7 +82,7 @@ export const DetailedFooter = () => {
               placeholder="Enter your email"
               className="w-full bg-zinc-900 border border-zinc-800 rounded-full px-4 py-2.5 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-white/20 transition-all"
             />
-            <Button className="absolute right-2 top-1/2 -translate-y-1/2 bg-white text-zinc-900 size-8 rounded-full flex items-center justify-center hover:bg-zinc-200 transition-colors">
+            <Button className="absolute right-2 top-1/2 -translate-y-1/2 bg-white text-zinc-900 size-8 rounded-full flex items-center justify-center hover:bg-zinc-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               <svg
                 className="size-4"
                 fill="none"

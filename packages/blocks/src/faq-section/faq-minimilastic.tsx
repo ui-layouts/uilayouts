@@ -81,7 +81,7 @@ export const FaqMinimalist = () => {
   console.log(FaqQuestionImg)
 
   return (
-    <section className="w-full bg-blue-50 relative py-20" ref={timelineRef}>
+    <section className="w-full bg-blue-50 relative py-12 sm:py-20 lg:py-24" ref={timelineRef}>
       {/* <div
         className="absolute inset-0 z-0 h-full w-full"
         style={{
@@ -94,7 +94,7 @@ export const FaqMinimalist = () => {
           timelineRef={timelineRef}
           as="h1"
           animationNum={0}
-          className="text-2xl sm:text-4xl font-medium text-blue-800 mb-10 text-center"
+          className="text-2xl sm:text-4xl font-medium text-blue-800 mb-10 text-center tracking-tight leading-[1.12]"
         >
           All the Answer to Your Question
         </TimelineAnimation>
@@ -104,7 +104,7 @@ export const FaqMinimalist = () => {
               <TimelineAnimation
                 timelineRef={timelineRef}
                 animationNum={i + 1}
-                className="border border-slate-200 bg-blue-100 data-active:bg-blue-100 backdrop-blur-sm rounded-2xl overflow-hidden transition-all duration-500"
+                className="border border-neutral-200 bg-blue-100 data-active:bg-blue-100 backdrop-blur-sm rounded-xl overflow-hidden transition-all duration-500"
               >
                 <AccordionHeader
                   customIcon
@@ -153,7 +153,7 @@ export const FaqMinimalist = () => {
             timelineRef={timelineRef}
             animationNum={8}
             as="button"
-            className="text-xl px-4 font-medium bg-blue-800 text-white  text-center grid place-items-center p-3 rounded-xl w-fit mx-auto"
+            className="text-xl px-4 font-medium bg-blue-800 text-white  text-center grid place-items-center p-3 rounded-xl w-fit mx-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             Book a demo
           </TimelineAnimation>

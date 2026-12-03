@@ -4054,7 +4054,7 @@
       "name": "feature-bento",
       "type": "registry:block",
       "devDependencies": [],
-      "dependencies": ["motion"],
+      "dependencies": ["motion", "lucide-react"],
       "registryDependencies": [],
       "files": [
         {
@@ -4292,7 +4292,7 @@
       "name": "about-business",
       "type": "registry:block",
       "devDependencies": [],
-      "dependencies": ["motion"],
+      "dependencies": ["motion", "lucide-react"],
       "registryDependencies": [],
       "files": [
         {
@@ -4483,7 +4483,7 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "../../packages/blocks/src/team-section/team-synth.tsx",
+          "path": "../../packages/blocks/src/team-section/team-troops.tsx",
           "type": "registry:block"
         },
         {
@@ -4700,7 +4700,7 @@
       "name": "testimonial-basic",
       "type": "registry:block",
       "devDependencies": [],
-      "dependencies": ["motion"],
+      "dependencies": ["motion", "lucide-react"],
       "registryDependencies": [],
       "files": [
         {
@@ -4836,7 +4836,7 @@
       "name": "growth-plans",
       "type": "registry:block",
       "devDependencies": [],
-      "dependencies": ["motion"],
+      "dependencies": ["motion", "@number-flow/react", "lucide-react"],
       "registryDependencies": [],
       "files": [
         {

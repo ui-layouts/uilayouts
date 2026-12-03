@@ -109,13 +109,13 @@ export function CustomerExperience() {
   }
 
   return (
-    <section className="bg-orange-200 font-manrope overflow-x-hidden">
+    <section className="overflow-x-hidden bg-orange-50 px-5 py-8 font-manrope text-orange-950 sm:px-8 sm:py-14">
       <div
         ref={containerRef}
         onMouseMove={handleMove}
-        className="relative max-w-6xl mx-auto border-x border-orange-500"
+        className="relative mx-auto max-w-6xl"
       >
-        <h1 className="lg:text-9xl sm:text-8xl px-5 text-7xl border-b border-orange-500 font-bold py-10 text-orange-500 font-spaceGrotesk">
+        <h1 className="border-b border-orange-950/15 pb-6 text-4xl leading-[1.12] font-semibold tracking-tight text-orange-900 sm:text-5xl lg:text-6xl">
           EXPERIENCE
         </h1>
         {list.map((item) => (
@@ -124,13 +124,13 @@ export function CustomerExperience() {
             onMouseEnter={() => handleImageInteraction(item, 1)}
             onMouseMove={() => handleImageInteraction(item, 1)}
             onMouseLeave={() => handleImageInteraction(item, 0)}
-            className="w-full py-5 px-5 cursor-pointer relative text-center md:flex justify-between items-center text-primary border-b border-orange-500 last:border-none"
+            className="relative w-full items-center justify-between gap-5 border-b border-orange-950/15 py-4 last:border-none md:flex"
           >
             <div className="flex gap-2 items-center">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
-                className="w-14 h-14 text-orange-500"
+                className="size-9 shrink-0 text-orange-700 sm:size-11"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
@@ -138,11 +138,11 @@ export function CustomerExperience() {
                 <path d="M9 17.3497C9 17.3497 15.9383 17.8924 16.9154 16.9154C17.8924 15.9383 17.3496 9 17.3496 9M16.5 16.5L6.5 6.5" />
               </svg>
               <div className="flex flex-col items-start">
-                <h2 className="lg:text-4xl text-xl font-bold">{item.label}</h2>
+                <h2 className="lg:text-4xl text-xl font-bold tracking-tight leading-[1.12]">{item.label}</h2>
                 <span>{item?.title}</span>
               </div>
             </div>
-            <p className="xl:max-w-xl md:max-w-96 ml-auto text-right md:pt-0 pt-5">
+            <p className="max-w-xl pt-3 text-sm leading-relaxed text-orange-950/85 md:ml-auto md:max-w-96 md:pt-0 md:text-right">
               {item.description}{' '}
             </p>
           </div>

@@ -60,7 +60,7 @@ export const TeamMagic = () => {
           timelineRef={timelineRef}
           animationNum={1}
           as="h2"
-          className="text-6xl font-spaceGrotesk font-semibold mb-6"
+          className="text-4xl sm:text-6xl font-spaceGrotesk font-semibold mb-6 tracking-tight leading-[1.12]"
         >
           Behind the Magic
         </TimelineAnimation>
@@ -90,13 +90,13 @@ export const TeamMagic = () => {
                   alt={member.name}
                 />
 
-                <div className="absolute inset-4 rounded-3xl border border-white/20 backdrop-blur-md bg-white/5 flex flex-col items-center justify-center p-6 border-b-0 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                <div className="absolute inset-4 rounded-xl border border-white/20 backdrop-blur-md bg-white/5 flex flex-col items-center justify-center p-6 border-b-0 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
                   <div className="mt-auto text-center">
-                    <h4 className="text-2xl font-bold font-spaceGrotesk mb-1 text-blue-600">
+                    <h4 className="text-2xl font-bold font-spaceGrotesk mb-1 text-blue-600 tracking-tight">
                       {member.name}
                     </h4>
                     <p className="text-white text-sm mb-6">{member.role}</p>
-                    <button className="cursor-pointer px-6 py-2 rounded-full border border-white/30 text-xs font-bold bg-white/10 hover:bg-white hover:text-black transition-all">
+                    <button className="cursor-pointer px-6 py-2 rounded-full border border-white/30 text-xs font-bold bg-white/10 hover:bg-white hover:text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                       Let's Connect
                     </button>
                   </div>
@@ -112,7 +112,7 @@ export const TeamMagic = () => {
           className="flex flex-col md:flex-row items-center justify-between text-left gap-8 py-12 border-t border-white/5"
         >
           <div>
-            <h3 className="text-3xl font-spaceGrotesk font-bold mb-4">
+            <h3 className="text-3xl font-spaceGrotesk font-bold mb-4 tracking-tight leading-[1.12]">
               Follow us to see what we're creating.
             </h3>
             <p className="text-neutral-500 max-w-xl">
@@ -123,7 +123,7 @@ export const TeamMagic = () => {
           </div>
           <Button
             variant="outline"
-            className="flex items-center gap-4 text-white cursor-pointer hover:text-white bg-white/5 p-3 h-14 rounded-full border border-white/10 hover:bg-white/10 transition-all group"
+            className="flex items-center gap-4 text-white cursor-pointer hover:text-white bg-white/5 p-3 h-14 rounded-full border border-white/10 hover:bg-white/10 transition-colors group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
           >
             <span className="font-bold">Contact Us</span>
             <div className="w-8 h-8 bg-[#00D1FF]/20 text-[#00D1FF] rounded-full flex items-center justify-center group-hover:bg-[#00D1FF] group-hover:text-black transition-all">

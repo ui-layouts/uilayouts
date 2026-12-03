@@ -21,7 +21,7 @@ SaaS metrics mosaic defines the identity. The section should feel purposeful and
 
 ## Typography
 
-Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `font-black`, `text-6xl`, `text-7xl`, `font-bold`, `tracking-tighter`, `text-xl`, `leading-relaxed`, `text-xs`, `font-dmSans`, `font-semibold`.
+Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `font-black`, `text-7xl`, `font-bold`, `tracking-tighter`, `text-xl`, `leading-relaxed`, `text-xs`, `font-dmSans`, `font-semibold`.
 
 ## Palette and contrast
 

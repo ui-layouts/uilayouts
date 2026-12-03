@@ -124,7 +124,7 @@ export const MessengerTestimonials: React.FC = () => {
     <section className="bg-zinc-100 min-h-screen px-4 font-manrope py-10">
       {/* Header */}
       <div className="max-w-xl mx-auto text-center">
-        <h2 className="text-4xl font-bold tracking-tight text-zinc-900 mb-4">
+        <h2 className="text-4xl font-bold tracking-[-0.035em] text-zinc-900 mb-4 leading-[1.12]">
           Live Customer Conversations
         </h2>
         <p className="text-zinc-600 ">
@@ -143,7 +143,7 @@ export const MessengerTestimonials: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 font-manrope bg-white border border-zinc-200 rounded-full px-4 py-2"
           >
-            <div className="size-2 bg-green-500 rounded-full animate-pulse" />
+            <div className="size-2 bg-green-500 rounded-full animate-pulse motion-reduce:animate-none" />
             <span className="text-xs font-black uppercase tracking-[0.2em] text-zinc-600">
               Live Customer Conversations
             </span>
@@ -291,7 +291,7 @@ export const MessengerTestimonials: React.FC = () => {
                     className="size-full object-cover"
                   />
                 </div>
-                <div className="bg-white border border-zinc-200 rounded-2xl rounded-tl-sm -sm">
+                <div className="bg-white border border-zinc-200 rounded-xl rounded-tl-sm -sm">
                   <TypingIndicator />
                 </div>
               </motion.div>
@@ -308,8 +308,8 @@ export const MessengerTestimonials: React.FC = () => {
         >
           <div className="flex items-center gap-3">
             <div className="relative">
-              <div className="size-2 bg-green-500 rounded-full animate-pulse" />
-              <div className="absolute inset-0 size-2 bg-green-500 rounded-full animate-ping opacity-75" />
+              <div className="size-2 bg-green-500 rounded-full animate-pulse motion-reduce:animate-none" />
+              <div className="absolute inset-0 size-2 bg-green-500 rounded-full animate-ping opacity-75 motion-reduce:animate-none" />
             </div>
             <div className="flex flex-col">
               <p className="text-xs font-bold font-manrope text-zinc-900">
@@ -321,7 +321,7 @@ export const MessengerTestimonials: React.FC = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="text-xs font-semibold uppercase tracking-widest text-zinc-900 bg-white border border-zinc-300 px-4 py-2 rounded-lg transition-all"
+            className="text-xs font-semibold uppercase tracking-widest text-zinc-900 bg-white border border-zinc-300 px-4 py-2 rounded-lg transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             View Feed →
           </motion.button>

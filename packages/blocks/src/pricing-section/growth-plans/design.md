@@ -26,23 +26,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-Dark featured pricing tier defines the identity. The section should feel purposeful and visually specific; new sections should inherit its visual mechanism, not merely its colors.
+Three equal-width plans compare price and features. The featured plan uses an accent edge and the primary action.
 
 ## Typography
 
-Prices are large and tabular-looking; plan names are medium weight, descriptions muted, and feature lists compact. The source’s concrete type anchors are `font-dmSans`, `text-4xl`, `font-semibold`, `tracking-tight`, `text-sm`, `font-medium`, `font-bold`, `text-lg`, `text-2xl`, `text-5xl`.
+Prices use large tabular figures; plan names are medium weight, descriptions muted, and feature lists compact. The source’s concrete type anchors are `text-4xl`, `font-semibold`, `tracking-tight`, `text-sm`, `font-medium`, `text-lg`, `text-3xl`, `text-xs`.
 
 ## Palette and contrast
 
-Core palette: `bg-white`, `text-black`, `text-neutral-500`, `bg-neutral-100`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-muted/50`, `text-blue-700`, `text-blue-300`, `bg-card`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Keep tier cards comparable with aligned prices, features and CTAs; featured-tier offset must disappear safely on mobile.
+Align all plan names, figures, buttons, and features. Keep the billing control above the comparison and stack cards on narrow screens.
 
 ## Background construction
 
-Use neutral pricing cards with one neutral-950 tier enlarged to 105%; retain crisp borders and give lighter cards a neutral hover shadow while prices flow numerically.
+Use one border on each card with an accent border on the featured plan. A quieter billing surface groups the labels and switch.
 
 ## Imagery and iconography
 
@@ -50,8 +50,8 @@ Use tiny product icons or abstract glow only; never distract from price, billing
 
 ## Unique components and signature effects
 
-1. **Dark featured pricing tier.** Use neutral pricing cards with one neutral-950 tier enlarged to 105%; retain crisp borders and give lighter cards a neutral hover shadow while prices flow numerically.
-   - **Use it for:** making the recommended plan obvious through mass and contrast
+1. **Featured pricing tier.** Use one border on each card with an accent border on the featured plan. A quieter billing surface groups the labels and switch.
+   - **Use it for:** making the featured plan clear while keeping prices aligned
    - **Implementation:** use the audited GitHub ranges below.
 
 <!-- source-audit:start -->
@@ -61,15 +61,15 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 1. Structural border treatment
 
-[Open the exact implementation (lines 108–114)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/pricing-section/growth-plans.tsx#L108-L114) — The border placement creates the block’s visual grouping and alignment.
+[Open the exact implementation (lines 102–108)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/pricing-section/growth-plans.tsx#L102-L108) — The border placement creates the block’s visual grouping and alignment.
 
-### 2. Depth and glow treatment
+### 2. Structural border treatment
 
-[Open the exact implementation (lines 161–168)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/pricing-section/growth-plans.tsx#L161-L168) — These exact shadows and blur layers distinguish foreground from atmosphere.
+[Open the exact implementation (lines 109–116)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/pricing-section/growth-plans.tsx#L109-L116) — The border placement creates the block’s visual grouping and alignment.
 
-### 3. Depth and glow treatment
+### 3. Structural border treatment
 
-[Open the exact implementation (lines 211–218)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/pricing-section/growth-plans.tsx#L211-L218) — These exact shadows and blur layers distinguish foreground from atmosphere.
+[Open the exact implementation (lines 127–133)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/pricing-section/growth-plans.tsx#L127-L133) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons
@@ -82,7 +82,7 @@ Animate numeric billing changes and press states; avoid gratuitous card movement
 
 ## Rules for extending this design
 
-1. Carry the **Dark featured pricing tier** into at least one meaningful focal area; reproduce its layer recipe rather than substituting a generic gradient.
+1. Carry the **Featured pricing tier** into at least one meaningful focal area; reproduce its layer recipe rather than substituting a generic gradient.
 2. Preserve the same responsive hierarchy and provide keyboard-visible focus and reduced-motion behavior.
 
 ## Do not

@@ -18,7 +18,7 @@ export const AboutExperience = () => {
           <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl font-bold text-white tracking-tight"
+            className="text-4xl sm:text-5xl font-bold text-white tracking-[-0.035em] leading-[1.12]"
           >
             About Us
           </motion.h1>
@@ -32,7 +32,7 @@ export const AboutExperience = () => {
       </div>
 
       {/* Main Content Section */}
-      <div className="py-20 px-6 max-w-7xl mx-auto">
+      <div className="py-20 px-5 sm:px-8 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           {/* Left: Image Grid */}
           <div className="flex gap-6 lg:h-110">
@@ -86,7 +86,7 @@ export const AboutExperience = () => {
               <span className="text-xs font-black uppercase tracking-[0.2em] text-red-950">
                 About Ritaxes
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1]">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-[-0.035em] leading-[1.1]">
                 Innovative Strategies for Tax Prosperity
               </h2>
             </div>
@@ -128,7 +128,7 @@ export const AboutExperience = () => {
               ))}
             </div>
             <div className="pt-4">
-              <Button className="bg-red-900 text-white px-8 py-3.5 rounded-full text-xs font-bold transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-red-900/20">
+              <Button className="bg-red-900 text-white px-8 py-3.5 rounded-full text-xs font-bold transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-red-900/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Learn More
               </Button>
             </div>

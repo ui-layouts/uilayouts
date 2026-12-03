@@ -25,7 +25,7 @@ Warm workflow carousel defines the identity. The section should feel purposeful 
 
 ## Typography
 
-Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-manrope`, `font-bold`, `tracking-widest`, `text-5xl`, `tracking-tight`, `text-lg`, `text-sm`, `text-xl`, `leading-relaxed`.
+Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-manrope`, `font-bold`, `tracking-widest`, `text-5xl`, `text-lg`, `text-sm`, `text-xl`, `leading-relaxed`, `text-4xl`.
 
 ## Palette and contrast
 

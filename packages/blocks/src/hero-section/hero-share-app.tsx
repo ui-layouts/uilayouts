@@ -41,31 +41,31 @@ export const HeroShareApp = () => {
               </div>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 About Us
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Press
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Careers
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Contact
               </a>
             </nav>
           </MotionDrawer>
-          <button className="cursor-pointer bg-red-500 text-white px-3 py-2.5  relative z-10 rounded-full font-bold text-sm shadow-xl flex items-center gap-2 transition">
+          <button className="cursor-pointer bg-red-500 text-white px-3 py-2.5  relative z-10 rounded-full font-bold text-sm shadow-xl flex items-center gap-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
             <ArrowDownCircle size={18} /> Download the App
           </button>
         </div>
@@ -73,7 +73,7 @@ export const HeroShareApp = () => {
 
       {/* Navbar */}
       {!isMobile && (
-        <header className="relative z-10 w-full max-w-7xl mx-auto px-10 py-10 flex items-center justify-between">
+        <header className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 py-10 flex items-center justify-between">
           <TimelineAnimation
             timelineRef={timelineRef}
             animationNum={0}
@@ -96,16 +96,16 @@ export const HeroShareApp = () => {
             animationNum={1}
             className="hidden md:flex items-center gap-10 text-sm text-neutral-800 font-semibold"
           >
-            <a href="#" className="hover:text-black transition">
+            <a href="#" className="hover:text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               About Us
             </a>
-            <a href="#" className="hover:text-black transition">
+            <a href="#" className="hover:text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Press
             </a>
-            <a href="#" className="hover:text-black transition">
+            <a href="#" className="hover:text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Careers
             </a>
-            <a href="#" className="hover:text-black transition">
+            <a href="#" className="hover:text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Contact
             </a>
           </TimelineAnimation>
@@ -113,7 +113,7 @@ export const HeroShareApp = () => {
             as="button"
             timelineRef={timelineRef}
             animationNum={2}
-            className="cursor-pointer bg-red-500 text-white px-3 py-2.5 rounded-full font-bold text-sm shadow-xl flex items-center gap-2 transition"
+            className="cursor-pointer bg-red-500 text-white px-3 py-2.5 rounded-full font-bold text-sm shadow-xl flex items-center gap-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <ArrowDownCircle size={18} /> Download the App
           </TimelineAnimation>
@@ -154,7 +154,7 @@ export const HeroShareApp = () => {
           </span>
         </TimelineAnimation>
 
-        <h1 className="text-7xl md:text-9xl font-black tracking-tighter text-neutral-800 max-w-5xl leading-[0.9] mb-10">
+        <h1 className="mb-6 max-w-5xl text-balance text-4xl leading-[1.08] font-semibold tracking-[-0.04em] text-neutral-800 sm:text-5xl lg:text-7xl">
           <TimelineAnimation
             as="span"
             timelineRef={timelineRef}
@@ -187,7 +187,7 @@ export const HeroShareApp = () => {
             as="button"
             timelineRef={timelineRef}
             animationNum={7}
-            className="bg-linear-to-t from-red-400 to-red-500 cursor-pointer text-white px-4 py-4 rounded-xl font-semibold text-xl shadow-2xl flex items-center gap-3 transition"
+            className="bg-linear-to-t from-red-400 to-red-500 cursor-pointer text-white px-4 py-4 rounded-xl font-semibold text-xl shadow-2xl flex items-center gap-3 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <svg viewBox="0 0 814 1000" className="w-8 h-8">
               <path
@@ -201,7 +201,7 @@ export const HeroShareApp = () => {
             as="button"
             timelineRef={timelineRef}
             animationNum={8}
-            className="cursor-pointer bg-black text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-2xl flex items-center gap-3 transition"
+            className="cursor-pointer bg-black text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-2xl flex items-center gap-3 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <svg
               fillRule="evenodd"
@@ -241,7 +241,7 @@ export const HeroShareApp = () => {
             as="button"
             timelineRef={timelineRef}
             animationNum={9}
-            className="absolute left-0 bottom-[-100px] w-105 h-96 bg-white rounded-4xl shadow-2xl overflow-hidden transform rotate-[-15deg] translate-x-12 translate-y-12 border-4 border-white"
+            className="absolute left-0 bottom-[-100px] w-105 h-96 bg-white rounded-4xl shadow-2xl overflow-hidden transform rotate-[-15deg] translate-x-12 translate-y-12 border-4 border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <img
               src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=710&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -252,7 +252,7 @@ export const HeroShareApp = () => {
             as="button"
             timelineRef={timelineRef}
             animationNum={10}
-            className="absolute left-1/2 -translate-x-1/2 bottom-[-150px] w-100 h-[450px] bg-white rounded-4xl shadow-2xl z-20 overflow-hidden border-4 border-white"
+            className="absolute left-1/2 -translate-x-1/2 bottom-[-150px] w-100 h-[450px] bg-white rounded-4xl shadow-2xl z-20 overflow-hidden border-4 border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <img
               src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
@@ -263,7 +263,7 @@ export const HeroShareApp = () => {
             as="button"
             timelineRef={timelineRef}
             animationNum={11}
-            className="absolute right-0 bottom-[-100px] w-105 h-96 bg-white rounded-4xl shadow-2xl overflow-hidden transform rotate-15 -translate-x-12 translate-y-12 border-4 border-white"
+            className="absolute right-0 bottom-[-100px] w-105 h-96 bg-white rounded-4xl shadow-2xl overflow-hidden transform rotate-15 -translate-x-12 translate-y-12 border-4 border-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <img
               src="https://images.unsplash.com/photo-1768361435257-819e2c22f0b4?q=80&w=713&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"

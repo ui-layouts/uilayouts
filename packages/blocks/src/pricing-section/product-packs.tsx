@@ -9,7 +9,7 @@ export const ProductPacks = () => {
   return (
     <section
       ref={timelineRef}
-      className="py-24 px-6 bg-yellow-50 text-black min-h-screen"
+      className="py-12 sm:py-20 lg:py-24 px-6 bg-yellow-50 text-black min-h-screen"
     >
       <div className="max-w-4xl mx-auto ">
         <TimelineAnimation
@@ -21,7 +21,7 @@ export const ProductPacks = () => {
             animationNum={2}
             timelineRef={timelineRef}
             as="h1"
-            className="text-4xl md:text-5xl font-semibold tracking-tight mb-4"
+            className="text-4xl md:text-5xl font-semibold tracking-[-0.035em] mb-4 leading-[1.12]"
           >
             Flexible plans for every business
           </TimelineAnimation>
@@ -47,7 +47,7 @@ export const ProductPacks = () => {
             className="bg-amber-300 border border-neutral-100 rounded-4xl p-10 flex flex-col shadow-sm space-y-6"
           >
             <div className="space-y-2">
-              <h3 className="text-2xl font-semibold mb-2 flex items-center gap-2">
+              <h3 className="text-2xl font-semibold mb-2 flex items-center gap-2 tracking-tight">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -110,7 +110,7 @@ export const ProductPacks = () => {
             </div>
             <Button
               variant="outline"
-              className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md bg-neutral-200 border-2 border-black px-6 font-medium text-black transition-all duration-100 shadow-[5px_5px_rgb(0_0_0)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none "
+              className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md bg-neutral-200 border-2 border-black px-6 font-medium text-black transition-all duration-100 shadow-[5px_5px_rgb(0_0_0)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -134,7 +134,7 @@ export const ProductPacks = () => {
             className="bg-neutral-900 text-white rounded-4xl p-10 flex flex-col shadow-2xl ring-1 ring-white/10 space-y-6"
           >
             <div className="">
-              <h3 className="text-2xl font-semibold mb-2 flex items-center gap-2">
+              <h3 className="text-2xl font-semibold mb-2 flex items-center gap-2 tracking-tight">
                 <Box className="size-8 " strokeWidth={1.5} />
                 Full pack
               </h3>
@@ -193,7 +193,7 @@ export const ProductPacks = () => {
 
             <Button
               variant="outline"
-              className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md bg-neutral-50 border-2 border-amber-300 px-6 font-medium text-black transition-all duration-100 shadow-[5px_5px_rgb(255_210_48)] active:translate-x-[3px] active:translate-y-[3px] hover:bg-neutral-100 active:shadow-none "
+              className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md bg-neutral-50 border-2 border-amber-300 px-6 font-medium text-black transition-colors duration-100 shadow-[5px_5px_rgb(255_210_48)] active:translate-x-[3px] active:translate-y-[3px] hover:bg-neutral-100 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

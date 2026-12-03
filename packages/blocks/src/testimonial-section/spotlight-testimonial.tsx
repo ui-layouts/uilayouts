@@ -57,14 +57,14 @@ export const SpotlightTestimonial: React.FC = () => {
   return (
     <section
       ref={timelineRef}
-      className="bg-zinc-100 min-h-screen flex flex-col justify-center font-manrope"
+      className="flex min-h-screen flex-col justify-center bg-zinc-50 py-12 font-manrope sm:py-20"
     >
       {/* Header */}
-      <div className="max-w-7xl mx-auto px-6 mb-16 text-center">
+      <div className="mx-auto mb-8 max-w-7xl px-5 text-center sm:mb-10 sm:px-8">
         <TimelineAnimation
           animationNum={1}
           timelineRef={timelineRef}
-          className="text-5xl font-bold tracking-tight text-zinc-900 mb-4"
+          className="mb-3 text-balance text-3xl font-semibold tracking-tight text-zinc-900 sm:text-5xl"
         >
           Success Stories
         </TimelineAnimation>
@@ -82,10 +82,10 @@ export const SpotlightTestimonial: React.FC = () => {
         <TimelineAnimation
           animationNum={3}
           timelineRef={timelineRef}
-          className="size-16 rounded-full bg-zinc-200 flex items-center justify-center border border-zinc-300"
+          className="flex size-10 items-center justify-center rounded-full border border-zinc-200 bg-white"
         >
           <svg
-            className="size-8 text-zinc-400"
+            className="size-5 text-zinc-600"
             fill="currentColor"
             viewBox="0 0 24 24"
           >
@@ -156,7 +156,7 @@ export const SpotlightTestimonial: React.FC = () => {
               key={index}
               onClick={() => handleDotClick(index)}
               className={cn(
-                'h-2 rounded-full transition-all duration-300 cursor-pointer hover:bg-zinc-400',
+                'h-2 rounded-full transition-colors duration-300 cursor-pointer hover:bg-zinc-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
                 index === activeIndex ? 'bg-zinc-900 w-8' : 'bg-zinc-300 w-2'
               )}
               aria-label={`Go to testimonial ${index + 1}`}

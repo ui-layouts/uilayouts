@@ -20,23 +20,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-Photo-backed glass quote defines the identity. The section should feel purposeful and visually specific; new sections should inherit its visual mechanism, not merely its colors.
+An editorial grid pairs each quote and its attribution with a full-bleed photographic panel.
 
 ## Typography
 
-Quotes use generous readable type; names, roles and ratings use a compact supporting scale with obvious hierarchy. The source’s concrete type anchors are `font-dmSans`, `text-sm`, `font-semibold`, `tracking-widest`, `text-5xl`, `text-7xl`, `font-black`, `tracking-tighter`, `font-mono`, `text-2xl`.
+Quotes use generous readable type; names, roles and ratings use a compact supporting scale with obvious hierarchy. The source’s concrete type anchors are `text-sm`, `font-semibold`, `text-5xl`, `font-medium`, `text-4xl`, `tracking-tight`, `text-lg`, `text-xl`.
 
 ## Palette and contrast
 
-Core palette: `bg-white`, `text-black`, `border-neutral-200`, `bg-neutral-100`, `bg-[repeating-linear-gradient(45deg,#eeeeee_0px_1px,transparent_1px_8px)]`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-card`, `bg-muted`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Keep a stable reading width even when cards move; on mobile show one primary quote and retain clear navigation.
+Alternate the image side on desktop. Stack image and quote in reading order on narrow screens. Use the same inset for the rating, quote, and attribution.
 
 ## Background construction
 
-Use a diagonal paper hatch outside the card; overlay imagery with black/50 and backdrop blur, then place white copy and a restrained violet edge inside.
+Use one subtle card edge and a thin rule above attribution. Keep the photograph on its own surface and reserve amber for the star rating.
 
 ## Imagery and iconography
 
@@ -44,7 +44,7 @@ Use consistent avatar crops and genuine product/chat context; stars or platform 
 
 ## Unique components and signature effects
 
-1. **Photo-backed glass quote.** Use a diagonal paper hatch outside the card; overlay imagery with black/50 and backdrop blur, then place white copy and a restrained violet edge inside.
+1. **Photo-backed glass quote.** Use one subtle card edge and a thin rule above attribution. Keep the photograph on its own surface and reserve amber for the star rating.
    - **Use it for:** creating one cinematic, readable customer statement
    - **Implementation:** use the audited GitHub ranges below.
 
@@ -53,17 +53,13 @@ Use consistent avatar crops and genuine product/chat context; stars or platform 
 
 These linked source ranges contain the block’s highest-signal visual decisions. Treat them as part of its identity and preserve their values, stacking order, and interaction state.
 
-### 1. Patterned background layer
+### 1. Structural border treatment
 
-[Open the exact implementation (lines 53–59)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/testimonial-section/testimonial-basic.tsx#L53-L59) — The repeated line recipe gives the surface its recognizable texture.
+[Open the exact implementation (lines 44–50)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/testimonial-section/testimonial-basic.tsx#L44-L50) — The border placement creates the block’s visual grouping and alignment.
 
-### 2. Translucent glass layer
+### 2. Structural border treatment
 
-[Open the exact implementation (lines 60–66)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/testimonial-section/testimonial-basic.tsx#L60-L66) — Blur, transparency, border, and stacking work together as one glass treatment.
-
-### 3. Patterned background layer
-
-[Open the exact implementation (lines 67–76)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/testimonial-section/testimonial-basic.tsx#L67-L76) — The repeated line recipe gives the surface its recognizable texture.
+[Open the exact implementation (lines 67–73)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/testimonial-section/testimonial-basic.tsx#L67-L73) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons
