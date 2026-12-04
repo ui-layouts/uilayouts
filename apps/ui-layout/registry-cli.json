@@ -1135,6 +1135,20 @@
       ]
     },
     {
+      "name": "liquid-page-ripple",
+      "type": "registry:component",
+      "devDependencies": [],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/liquid-page-ripple.tsx",
+          "type": "registry:file",
+          "target": "components/ui/liquid-page-ripple.tsx"
+        }
+      ]
+    },
+    {
       "name": "glassformism",
       "type": "registry:component",
       "devDependencies": [],

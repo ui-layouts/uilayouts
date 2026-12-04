@@ -1641,6 +1641,23 @@ export const AllComponents: IAllComponents[] = [
     tags: ['liquid glass', 'controls'],
   },
   {
+    category: 'liquid-glass',
+    title: 'Page ripple',
+    slug: 'liquid-glass/page-ripple',
+    description: 'Double-click the page to send a refractive liquid wave outward from the pointer.',
+    href: '/components/liquid-glass',
+    componentName: 'liquid-glass-page-ripple',
+    filesrc: require('../components/ui/liquid-page-ripple.tsx?raw'),
+    filesArray: [
+      { name: 'page-ripple.tsx', filesrc: require('../registry/components/liquid-glass/page-ripple.tsx?raw') },
+      { name: 'liquid-page-ripple.tsx', filesrc: require('../components/ui/liquid-page-ripple.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/liquid-glass-page-ripple',
+    sourcePath: 'registry/components/liquid-glass/page-ripple.tsx',
+    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/page-ripple')),
+    tags: ['liquid glass', 'refraction', 'double click'],
+  },
+  {
     category: 'glassformism',
     title: 'Sidebar menu',
     slug: 'glassformism/sidebar-menu',
