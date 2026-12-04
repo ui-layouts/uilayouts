@@ -1,0 +1,29 @@
+export const metadata = {
+  title: 'Liquid Glass Page Ripple',
+  description: 'A liquid wave that bends a page starting at the point you double-click.',
+  keywords: ['liquid glass', 'page ripple', 'refraction', 'WebGL', 'React'],
+};
+
+<ComponentCodePreview name='liquid-glass-page-ripple' data-description='Double-click anywhere on the page to send a liquid wave outward from that exact spot. You can also focus the page and press Enter.' jsonName='liquid-page-ripple' isFitheight />
+
+## Installation
+
+```bash
+npx shadcn@latest add https://www.ui-layouts.com/r/liquid-page-ripple.json
+```
+
+## Usage
+
+```tsx
+import { LiquidPageRipple } from '@/components/ui/liquid-page-ripple';
+
+export default function Example() {
+  return (
+    <LiquidPageRipple aria-label='Interactive page'>
+      <h1>Double-click anywhere</h1>
+    </LiquidPageRipple>
+  );
+}
+```
+
+Wrap the content you want to ripple. Use duration to set the travel time in milliseconds and strength to adjust the amount of refraction. Focus the page and press Enter to start a ripple from the middle. The component respects reduced-motion preferences.

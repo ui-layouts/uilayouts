@@ -82,6 +82,14 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
     tags: ['liquid glass', 'refraction', 'logo lens', 'tide card', 'landscape icons', 'photo controls'],
   },
   {
+    href: '/components/liquid-glass-page-ripple',
+    name: 'Liquid Glass Page Ripple',
+    key: DOCS_CATEGORY_KEY['liquid-glass-page-ripple'],
+    group: DOCS_CATEGORY_GROUP.AppleUI,
+    new: true,
+    tags: ['liquid glass', 'refraction', 'interactive', 'double click'],
+  },
+  {
     href: '/components/swapy',
     name: 'Swapy Drag',
     key: DOCS_CATEGORY_KEY['swapy'],
@@ -1627,11 +1635,11 @@ export const AllComponents: IAllComponents[] = [
     tags: ['liquid glass', 'controls'],
   },
   {
-    category: 'liquid-glass',
-    title: 'Page ripple',
-    slug: 'liquid-glass/page-ripple',
+    category: 'liquid-glass-page-ripple',
+    title: 'Page Ripple',
+    slug: 'liquid-glass-page-ripple',
     description: 'Double-click the page to send a refractive liquid wave outward from the pointer.',
-    href: '/components/liquid-glass',
+    href: '/components/liquid-glass-page-ripple',
     componentName: 'liquid-glass-page-ripple',
     filesrc: require('../components/ui/liquid-page-ripple.tsx?raw'),
     filesArray: [

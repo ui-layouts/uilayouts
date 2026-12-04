@@ -53,6 +53,7 @@ export const DOCS_CATEGORY_KEY = {
   'iphone-duo': 'iphone-duo',
   glassformism: 'glassformism',
   'liquid-glass': 'liquid-glass',
+  'liquid-glass-page-ripple': 'liquid-glass-page-ripple',
   'color-picker': 'color-picker',
   buttons: 'buttons',
   noise: 'noise',

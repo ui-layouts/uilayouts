@@ -23,6 +23,7 @@ uniform vec2 page;
 uniform vec2 origin;
 uniform float radius;
 uniform float strength;
+uniform float launch;
 varying vec2 uv;
 
 void main() {
@@ -32,22 +33,25 @@ void main() {
   vec2 normal = normalize(ellipse + vec2(.001));
   float swell = 11. * sin(3. * atan(normal.y, normal.x) - radius * .009);
   float width = clamp(min(page.x, page.y) * .25, 105., 190.);
-  float band = (distanceFromCenter - radius + swell) / width;
+  // A young wave is shallow at the point of impact. Let its refraction build as it spreads.
+  float sourceGain = mix(smoothstep(0., width * .9, distanceFromCenter), 1., launch);
+  float localStrength = strength * sourceGain;
+  float band = (distanceFromCenter - radius + swell * launch) / width;
   float height = exp(-band * band);
   float slope = -1.414 * band * height;
   float angle = asin(clamp(slope * 1.8, -.85, .85));
   // As in Liquid Glass, bend the sampling ray according to the curved surface normal.
-  float refraction = tan(angle - asin(sin(angle) / 1.48)) * width * .92 * strength;
+  float refraction = tan(angle - asin(sin(angle) / 1.48)) * width * .92 * localStrength;
   vec2 direction = vec2(normal.x, normal.y * .76);
   vec2 samplePoint = uv - direction * refraction / page;
-  vec2 spread = direction * abs(slope) * strength * 3. / page;
+  vec2 spread = direction * abs(slope) * localStrength * 3. / page;
   vec3 color = vec3(texture2D(scene, samplePoint - spread).r,
     texture2D(scene, samplePoint).g, texture2D(scene, samplePoint + spread).b);
 
   float light = dot(direction, normalize(vec2(-.55, -.8)));
-  color += vec3(.045, .060, .079) * height * strength;
-  color += vec3(.105, .118, .136) * slope * light * strength;
-  color -= vec3(.068, .052, .033) * max(0., -slope) * strength;
+  color += vec3(.045, .060, .079) * height * localStrength;
+  color += vec3(.105, .118, .136) * slope * light * localStrength;
+  color -= vec3(.068, .052, .033) * max(0., -slope) * localStrength;
   gl_FragColor = vec4(color, 1.);
 }`;
 
@@ -89,14 +93,16 @@ function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: n
   gl.uniform2f(gl.getUniformLocation(program, 'origin'), x, y);
   const radiusUniform = gl.getUniformLocation(program, 'radius');
   const strengthUniform = gl.getUniformLocation(program, 'strength');
+  const launchUniform = gl.getUniformLocation(program, 'launch');
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
 
   return {
     canvas,
-    paint(radius: number, strength: number) {
+    paint(radius: number, strength: number, launch: number) {
       if (gl.isContextLost()) return false;
       gl.uniform1f(radiusUniform, radius);
       gl.uniform1f(strengthUniform, strength);
+      gl.uniform1f(launchUniform, launch);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       return true;
     },
@@ -117,6 +123,11 @@ interface LiquidPageRippleProps extends ComponentPropsWithoutRef<'div'> {
 }
 
 const clampUnit = (value: number) => Math.min(1, Math.max(0, value));
+function easeInOut(value: number) {
+  const t = clampUnit(value);
+  return t * t * (3 - 2 * t);
+}
+const waveLaunch = (progress: number) => easeInOut(progress / .3);
 
 export function LiquidPageRipple({
   children,
@@ -143,7 +154,10 @@ export function LiquidPageRipple({
     if (frame.current !== null) window.cancelAnimationFrame(frame.current);
     frame.current = null;
     overlay.current?.removeAttribute('data-rippling');
-    if (overlay.current) overlay.current.style.visibility = 'hidden';
+    if (overlay.current) {
+      overlay.current.style.visibility = 'hidden';
+      overlay.current.style.removeProperty('opacity');
+    }
   }
 
   useEffect(() => {
@@ -207,12 +221,14 @@ export function LiquidPageRipple({
     const start = performance.now();
     const tick = (now: number) => {
       const progress = clampUnit((now - start) / travelTime);
-      const power = opticalStrength * Math.min(1, progress * 12) * (1 - progress ** 4);
+      const launch = waveLaunch(progress);
+      const power = opticalStrength * launch * (1 - progress ** 4);
+      layer.style.opacity = String(easeInOut(progress / .06));
       if (progress >= 1 || !layer.isConnected) {
         stop();
         return;
       }
-      if (!lens.paint(reach * progress ** 1.18, power)) {
+      if (!lens.paint(reach * progress ** 1.18, power, launch)) {
         paintBackdrop(clientX, clientY);
         return;
       }
@@ -266,16 +282,18 @@ export function LiquidPageRipple({
       }
 
       const front = distance * progress ** 1.18;
-      const intensity = Math.min(1, progress * 12) * (1 - progress ** 4);
+      const launch = waveLaunch(progress);
+      const intensity = launch * (1 - progress ** 4);
       if (context && field && now - lastMap >= 30) {
         // The height profile's slope bends the sampling ray, as in Liquid Glass.
         samples.forEach(({ radius, nx, ny }, index) => {
           const swell = 11 * Math.sin(3 * Math.atan2(ny / .76, nx) - front * .009);
-          const phase = (radius - front + swell) / band;
+          const phase = (radius - front + swell * launch) / band;
           const slope = -1.414 * phase * Math.exp(-phase * phase);
           const angle = Math.asin(Math.max(-.85, Math.min(.85, slope * 1.8)));
           const ray = Math.tan(angle - Math.asin(Math.sin(angle) / 1.48)) * intensity;
-          const offset = ray * band * .92 / 72;
+          const sourceGain = launch + (1 - launch) * easeInOut(radius / (band * .9));
+          const offset = ray * sourceGain * band * .92 / 72;
           const pixel = index * 4;
           field.data[pixel] = 127.5 + nx * offset * 255;
           field.data[pixel + 1] = 127.5 + ny * offset * 255;
