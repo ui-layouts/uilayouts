@@ -44,7 +44,6 @@ export const DOCS_CATEGORY_KEY = {
   'image-effect-depth-gallery': 'image-effect-depth-gallery',
   'image-effect-square-lens': 'image-effect-square-lens',
   'image-effect-curve-gallery': 'image-effect-curve-gallery',
-  'image-effect-liquid-glass-grid': 'image-effect-liquid-glass-grid',
   'image-effect-image-tube': 'image-effect-image-tube',
   'image-effect-infinite-canvas': 'image-effect-infinite-canvas',
   'image-effect-cinematic-scroll': 'image-effect-cinematic-scroll',

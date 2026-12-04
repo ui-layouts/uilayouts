@@ -491,26 +491,6 @@
       ]
     },
     {
-      "name": "image-effect-liquid-glass-grid",
-      "type": "registry:component",
-      "title": "Liquid Glass Grid",
-      "description": "Beveled image tiles wrap around a spherical grid with edge refraction.",
-      "dependencies": [
-        "three@0.186.0"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "./components/ui/image-effect-liquid-glass-grid.tsx",
-          "type": "registry:file",
-          "target": "components/ui/image-effect-liquid-glass-grid.tsx"
-        }
-      ],
-      "devDependencies": [
-        "@types/three@0.183.1"
-      ]
-    },
-    {
       "name": "image-effect-image-tube",
       "type": "registry:component",
       "title": "Image Tube",
