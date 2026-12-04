@@ -18,11 +18,10 @@ const photos = [
 const button: CSSProperties = {
   display: 'grid',
   placeItems: 'center',
-  width: 58,
-  height: 58,
+  width: 'clamp(64px, 17vw, 86px)',
+  height: 'clamp(64px, 17vw, 86px)',
   padding: 0,
   borderRadius: '50%',
-  background: 'transparent',
   border: 0,
   color: 'inherit',
   textShadow: 'inherit',
@@ -32,7 +31,7 @@ const button: CSSProperties = {
 
 function Chevron({ previous = false }: { previous?: boolean }) {
   return (
-    <svg aria-hidden='true' width='26' height='26' viewBox='0 0 24 24' fill='none'>
+    <svg aria-hidden='true' width='36' height='36' viewBox='0 0 24 24' fill='none'>
       <path
         d={previous ? 'M15 5 8 12l7 7' : 'm9 5 7 7-7 7'}
         stroke='currentColor'
@@ -45,15 +44,12 @@ function Chevron({ previous = false }: { previous?: boolean }) {
 }
 
 export default function PhotoControls() {
-  const stage = useRef<HTMLElement>(null);
-  const wasDragged = useRef(false);
   const photo = useRef<HTMLImageElement>(null);
   const [index, setIndex] = useState(0);
   const change = (offset: number) => setIndex((i) => (i + offset + photos.length) % photos.length);
 
   return (
     <figure
-      ref={stage}
       aria-label='Architectural photo gallery'
       style={{
         position: 'relative',
@@ -71,25 +67,12 @@ export default function PhotoControls() {
         style={{ height: '100%', width: '100%', objectFit: 'cover', display: 'block' }}
       />
       <div
-        style={{ position: 'absolute', bottom: '8%', left: '50%', transform: 'translateX(-50%)' }}
+        style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }}
       >
         <LiquidGlass
           role='group'
           aria-label='Photo controls'
           backdropImage={photo}
-          dragWithin={stage}
-          dragSnapToOrigin
-          dragTransition={{ bounceStiffness: 300, bounceDamping: 10, power: 0.3 }}
-          whileDrag={{ scale: 1.02, cursor: 'grabbing', zIndex: 4 }}
-          onPointerDownCapture={() => {
-            wasDragged.current = false;
-          }}
-          onDragStart={() => {
-            wasDragged.current = true;
-          }}
-          onClickCapture={(event) => {
-            if (event.detail > 0 && wasDragged.current) event.stopPropagation();
-          }}
           onKeyDown={(event) => {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
@@ -104,7 +87,8 @@ export default function PhotoControls() {
           style={{
             display: 'flex',
             alignItems: 'center',
-            padding: '3px 7px',
+            padding: '4px 8px',
+            userSelect: 'none',
             color: 'white',
             textShadow: '0 1px 4px #111',
           }}
@@ -112,6 +96,7 @@ export default function PhotoControls() {
           <button
             type='button'
             aria-label='Previous photo'
+            className='hover:bg-white/15 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white'
             style={button}
             onClick={() => change(-1)}
           >
@@ -120,15 +105,21 @@ export default function PhotoControls() {
           <output
             aria-live='polite'
             style={{
-              font: '600 15px system-ui',
-              minWidth: 52,
+              font: '700 clamp(22px, 5vw, 30px) system-ui',
+              minWidth: 76,
               textAlign: 'center',
               fontVariantNumeric: 'tabular-nums',
             }}
           >
             {index + 1} / {photos.length}
           </output>
-          <button type='button' aria-label='Next photo' style={button} onClick={() => change(1)}>
+          <button
+            type='button'
+            aria-label='Next photo'
+            className='hover:bg-white/15 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white'
+            style={button}
+            onClick={() => change(1)}
+          >
             <Chevron />
           </button>
         </LiquidGlass>

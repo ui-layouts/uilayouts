@@ -1,6 +1,19 @@
 'use client';
+import { Camera } from 'lucide-react';
 import { useRef } from 'react';
 import { LiquidGlass } from '@/components/ui/liquid-glass';
+
+function HomeIcon() {
+  return (
+    <svg viewBox='0 0 32 32' width='35%' fill='currentColor' aria-hidden='true'>
+      <path d='m3 14 12-11a1.5 1.5 0 0 1 2 0l12 11v14a1 1 0 0 1-1 1h-8v-9h-8v9H4a1 1 0 0 1-1-1z' />
+    </svg>
+  );
+}
+
+function CameraIcon() {
+  return <Camera aria-hidden='true' style={{ width: '35%', height: 'auto' }} strokeWidth={2.5} />;
+}
 
 export default function LandscapeIcons() {
   const stage = useRef<HTMLDivElement>(null);
@@ -9,7 +22,7 @@ export default function LandscapeIcons() {
     <div
       ref={stage}
       role='group'
-      aria-label='Clear and frosted Home icons'
+      aria-label='Clear glass Home and Camera icons'
       style={{
         position: 'relative',
         isolation: 'isolate',
@@ -23,7 +36,6 @@ export default function LandscapeIcons() {
         gap: 'clamp(14px,8%,65px)',
       }}
     >
-      <style>{`[data-lens-finish="frosted"] canvas { filter: blur(5px); transform: scale(1.10); }`}</style>
       <img
         ref={photo}
         src='/image-effects/meadow-stream.webp'
@@ -36,13 +48,15 @@ export default function LandscapeIcons() {
           objectFit: 'cover',
         }}
       />
-      {[0, 2.6].map((frost, i) => (
+      {[
+        { label: 'Home', Icon: HomeIcon },
+        { label: 'Camera', Icon: CameraIcon },
+      ].map(({ label, Icon }) => (
         <LiquidGlass
-          key={frost}
+          key={label}
           dragWithin={stage}
           dragSnapToOrigin
           dragTransition={{ bounceStiffness: 420, bounceDamping: 34 }}
-          data-lens-finish={i ? 'frosted' : 'clear'}
           role='group'
           aria-roledescription='movable lens'
           title='Drag and release to return. Use arrow keys to nudge or Home to reset.'
@@ -52,14 +66,14 @@ export default function LandscapeIcons() {
           borderRadius='50%'
           bevel={0.17}
           refraction={1.1}
-          frost={frost}
+          frost={0}
           style={{
             flexShrink: 0,
             boxShadow: '0 3px 5px #192b2429, 0 7px 14px #1328221c',
           }}
           shadowIntensity='md'
           glowIntensity='lg'
-          aria-label={i ? 'Frosted Home icon' : 'Clear Home icon'}
+          aria-label={label}
         >
           <span
             aria-hidden='true'
@@ -67,11 +81,7 @@ export default function LandscapeIcons() {
               position: 'absolute',
               zIndex: 2,
               borderRadius: 'inherit',
-              boxShadow:
-                'inset 0 1.5px 2px #ffffffce, inset 0 -2px 2px #ffffff7d, inset -2px -4px 5px #17251c39',
-              background: i
-                ? 'linear-gradient(155deg,#ffffff12 5%,transparent 40%,#09232155 90%)'
-                : undefined,
+              boxShadow: 'inset 0 0 0 1px #ffffffa6',
               inset: 0,
               display: 'grid',
               alignContent: 'center',
@@ -82,15 +92,8 @@ export default function LandscapeIcons() {
               font: '500 clamp(15px,3vw,21px)/1.2 system-ui',
             }}
           >
-            <svg
-              viewBox='0 0 32 32'
-              width='35%'
-              fill='currentColor'
-              aria-hidden='true'
-            >
-              <path d='m3 14 12-11a1.5 1.5 0 0 1 2 0l12 11v14a1 1 0 0 1-1 1h-8v-9h-8v9H4a1 1 0 0 1-1-1z' />
-            </svg>
-            Home
+            <Icon />
+            {label}
           </span>
         </LiquidGlass>
       ))}

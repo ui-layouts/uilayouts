@@ -58,7 +58,7 @@ const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 /** The normal of a rounded-rectangle signed distance field feeds Snell's law.
  * The same displacement field drives live DOM backdrops and the image sampler.
  * Glass Photo Controls supplies the 1.48 IOR and interior magnification.
- * Liquid Glass Grid supplies the directional reflection and Fresnel profile.
+ * The rim uses a Fresnel profile to brighten the bevel evenly.
  */
 function displacement(
   width: number,
@@ -108,13 +108,7 @@ function displacement(
       const i = y * w + x;
       const dx = -nx * bend - px * 0.04 * refraction,
         dy = -ny * bend - py * 0.04 * refraction;
-      // Reflect an overhead softbox about the bevel normal, as in the grid shader.
       const nz = Math.sqrt(Math.max(0, 1 - curve * curve));
-      const alignment =
-        -0.65 * (2 * nz * nx * curve) -
-        0.5 * (2 * nz * ny * curve) +
-        0.57 * (2 * nz * nz - 1);
-      const panel = clamp((alignment - 0.82) / 0.15, 0, 1);
       const fresnel = 0.045 + 0.955 * (1 - nz) ** 5;
       highlights.data.set(
         [
@@ -123,7 +117,7 @@ function displacement(
           255,
           255 *
             curve *
-            (0.52 * fresnel + 0.42 * panel * panel * (3 - 2 * panel)),
+            0.65 * fresnel,
         ],
         4 * i
       );
@@ -195,21 +189,19 @@ function createOpticsRenderer() {
           +samplePhoto(transmit+f.yx)+samplePhoto(transmit-f.yx)).rgb;
       }
 
-      // Liquid Glass Grid: reflect the overhead panel around the continuously curved normal.
+      // Reflect the scene around the curved rim.
       vec3 normal = normalize(vec3(outward*bevel - .22*well*delta/max(1.,bevelWidth),
                                    sqrt(max(.001,1.-bevel*bevel))));
       vec3 view = normalize(vec3(local/pane*.16,1.));
       vec3 reflected = reflect(-view,normal);
       float fresnel = .045+.955*pow(1.-max(0.,dot(normal,view)),5.);
-      float panel = smoothstep(.82,.97,dot(reflected,normalize(vec3(-.65,-.5,.57))));
-      float sheen = pow(abs(dot(outward,normalize(vec2(-.65,-.8)))),4.);
       float rimDistance = (depth-1.2)/1.25;
       float edge = exp(-rimDistance*rimDistance);
       // Environment reflections carry color from the same photograph around the meniscus.
       vec3 environment = samplePhoto(point+reflected.xy*min(pane.x,pane.y)*.55).rgb;
       rgb = mix(rgb*(.89+.06*bevel)+.025, environment, fresnel*.72);
-      rgb += edge*(.13+.62*sheen) + panel*bevel*.45;
-      float opacity = max(center.a, clamp(edge + panel*bevel, 0., 1.));
+      rgb += edge*.34;
+      float opacity = max(center.a, edge);
       gl_FragColor = vec4(rgb,opacity*smoothstep(-.6,.6,depth));
     }`;
 
@@ -747,7 +739,7 @@ export function LiquidGlass({
           backgroundImage: field ? `url("${field.reflection}")` : undefined,
           backgroundSize: '100% 100%',
           boxShadow: rim
-            ? `inset 0 0 0 1px rgba(27,38,39,${rim * 0.19}), inset 1px 1.8px 1.4px rgba(255,255,255,${0.45 + rim * 0.4}),inset -1px -1.6px 1.5px rgba(255,255,255,${0.25 + rim * 0.54}),inset 0 -1px 2px rgba(23,31,28,${rim * 0.16})`
+            ? `inset 0 0 0 1px rgba(255,255,255,${0.25 + rim * 0.5}), inset 0 0 3px rgba(255,255,255,${rim * 0.36})`
             : undefined,
         }}
       />
