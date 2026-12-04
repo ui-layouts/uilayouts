@@ -2730,7 +2730,7 @@
       "name": "liquid-page-ripple",
       "type": "registry:component",
       "devDependencies": [],
-      "dependencies": [],
+      "dependencies": ["html-to-image"],
       "registryDependencies": [],
       "files": [
         {

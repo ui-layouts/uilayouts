@@ -7,6 +7,108 @@ import {
   useRef,
 } from 'react';
 
+// Optical renderer ported from the UI Icons Curve and Drag transition.
+const vertex = `
+attribute vec2 corner;
+varying vec2 uv;
+void main() {
+  uv = vec2(corner.x * .5 + .5, .5 - corner.y * .5);
+  gl_Position = vec4(corner, 0., 1.);
+}`;
+
+const fragment = `
+precision mediump float;
+uniform sampler2D scene;
+uniform vec2 page;
+uniform vec2 origin;
+uniform float radius;
+uniform float strength;
+varying vec2 uv;
+
+void main() {
+  vec2 offset = uv * page - origin;
+  vec2 ellipse = vec2(offset.x, offset.y / .76);
+  float distanceFromCenter = length(ellipse);
+  vec2 normal = normalize(ellipse + vec2(.001));
+  float swell = 11. * sin(3. * atan(normal.y, normal.x) - radius * .009);
+  float width = clamp(min(page.x, page.y) * .25, 105., 190.);
+  float band = (distanceFromCenter - radius + swell) / width;
+  float height = exp(-band * band);
+  float slope = -1.414 * band * height;
+  float angle = asin(clamp(slope * 1.8, -.85, .85));
+  // As in Liquid Glass, bend the sampling ray according to the curved surface normal.
+  float refraction = tan(angle - asin(sin(angle) / 1.48)) * width * .92 * strength;
+  vec2 direction = vec2(normal.x, normal.y * .76);
+  vec2 samplePoint = uv - direction * refraction / page;
+  vec2 spread = direction * abs(slope) * strength * 3. / page;
+  vec3 color = vec3(texture2D(scene, samplePoint - spread).r,
+    texture2D(scene, samplePoint).g, texture2D(scene, samplePoint + spread).b);
+
+  float light = dot(direction, normalize(vec2(-.55, -.8)));
+  color += vec3(.045, .060, .079) * height * strength;
+  color += vec3(.105, .118, .136) * slope * light * strength;
+  color -= vec3(.068, .052, .033) * max(0., -slope) * strength;
+  gl_FragColor = vec4(color, 1.);
+}`;
+
+function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: number, x: number, y: number) {
+  const canvas = document.createElement('canvas');
+  canvas.width = scene.width;
+  canvas.height = scene.height;
+  Object.assign(canvas.style, { display: 'block', width: '100%', height: '100%' });
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+  if (!gl) return;
+  const program = gl.createProgram();
+  const buffer = gl.createBuffer();
+  const texture = gl.createTexture();
+  if (!program || !buffer || !texture) return;
+
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    const shader = gl.createShader(type);
+    if (!shader) return;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const corner = gl.getAttribLocation(program, 'corner');
+  gl.enableVertexAttribArray(corner);
+  gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+  gl.uniform2f(gl.getUniformLocation(program, 'page'), width, height);
+  gl.uniform2f(gl.getUniformLocation(program, 'origin'), x, y);
+  const radiusUniform = gl.getUniformLocation(program, 'radius');
+  const strengthUniform = gl.getUniformLocation(program, 'strength');
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
+
+  return {
+    canvas,
+    paint(radius: number, strength: number) {
+      if (gl.isContextLost()) return false;
+      gl.uniform1f(radiusUniform, radius);
+      gl.uniform1f(strengthUniform, strength);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      return true;
+    },
+    dispose() {
+      canvas.remove();
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+    },
+  };
+}
+
 interface LiquidPageRippleProps extends ComponentPropsWithoutRef<'div'> {
   /** Time for the wave to cross the surface, in milliseconds. */
   duration?: number;
@@ -18,7 +120,7 @@ const clampUnit = (value: number) => Math.min(1, Math.max(0, value));
 
 export function LiquidPageRipple({
   children,
-  duration = 2700,
+  duration = 2650,
   strength = 72,
   onDoubleClick,
   onKeyDown,
@@ -32,7 +134,12 @@ export function LiquidPageRipple({
   const displacement = useRef<SVGFEDisplacementMapElement>(null);
   const frame = useRef<number | null>(null);
 
+  const request = useRef(0);
+  const disposeLens = useRef<(() => void) | null>(null);
   function stop() {
+    request.current++;
+    disposeLens.current?.();
+    disposeLens.current = null;
     if (frame.current !== null) window.cancelAnimationFrame(frame.current);
     frame.current = null;
     overlay.current?.removeAttribute('data-rippling');
@@ -51,7 +158,70 @@ export function LiquidPageRipple({
     };
   }, []);
 
-  function ripple(clientX: number, clientY: number) {
+  async function ripple(clientX: number, clientY: number) {
+    const host = surface.current, layer = overlay.current;
+    if (!host || !layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stop();
+    const current = request.current;
+    const bounds = host.getBoundingClientRect();
+    const width = host.offsetWidth, height = host.offsetHeight;
+    if (!width || !height || !bounds.width || !bounds.height || strength <= 0) return;
+    const x = clampUnit((clientX - bounds.left) / bounds.width) * width;
+    const y = clampUnit((clientY - bounds.top) / bounds.height) * height;
+    let lens: ReturnType<typeof createRefractiveWave>;
+    try {
+      const { toCanvas } = await import('html-to-image');
+      const resolution = Math.min(window.devicePixelRatio || 1, 2048 / Math.max(width, height));
+      let backdrop: HTMLElement = host;
+      while (backdrop.parentElement && !getComputedStyle(backdrop).backgroundColor.startsWith('rgb(')) {
+        backdrop = backdrop.parentElement;
+      }
+      const color = getComputedStyle(backdrop).backgroundColor;
+      const scene = await toCanvas(host, {
+        width, height, pixelRatio: 1,
+        canvasWidth: Math.max(1, Math.round(width * resolution)),
+        canvasHeight: Math.max(1, Math.round(height * resolution)),
+        backgroundColor: color.startsWith('rgb(') ? color : '#fff',
+        style: { margin: '0', transform: 'none' },
+        filter: node => !(node instanceof Element && node.hasAttribute('data-page-ripple-overlay')),
+      });
+      if (current !== request.current || !layer.isConnected) return;
+      lens = createRefractiveWave(scene, width, height, x, y);
+    } catch {
+      if (current !== request.current || !layer.isConnected) return;
+    }
+    if (!lens) {
+      paintBackdrop(clientX, clientY);
+      return;
+    }
+
+    disposeLens.current = lens.dispose;
+    layer.style.backdropFilter = '';
+    layer.style.backgroundImage = '';
+    layer.style.visibility = 'visible';
+    layer.dataset.rippling = 'webgl';
+    layer.append(lens.canvas);
+    const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y) / .76) + 260;
+    const travelTime = Number.isFinite(duration) ? Math.max(120, duration) : 2650;
+    const opticalStrength = Number.isFinite(strength) ? Math.min(2, strength / 72) : 1;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = clampUnit((now - start) / travelTime);
+      const power = opticalStrength * Math.min(1, progress * 12) * (1 - progress ** 4);
+      if (progress >= 1 || !layer.isConnected) {
+        stop();
+        return;
+      }
+      if (!lens.paint(reach * progress ** 1.18, power)) {
+        paintBackdrop(clientX, clientY);
+        return;
+      }
+      frame.current = requestAnimationFrame(tick);
+    };
+    tick(start);
+  }
+
+  function paintBackdrop(clientX: number, clientY: number) {
     const host = surface.current;
     const layer = overlay.current;
     const image = texture.current;
@@ -64,10 +234,10 @@ export function LiquidPageRipple({
     if (!bounds.width || !bounds.height) return;
     const x = clampUnit((clientX - bounds.left) / bounds.width) * bounds.width;
     const y = clampUnit((clientY - bounds.top) / bounds.height) * bounds.height;
-    const band = Math.min(170, Math.max(65, Math.min(bounds.width, bounds.height) * .24));
-    const distance = Math.hypot(Math.max(x, bounds.width - x), Math.max(y, bounds.height - y)) + band * 2;
+    const band = Math.min(190, Math.max(105, Math.min(bounds.width, bounds.height) * .25));
+    const distance = Math.hypot(Math.max(x, bounds.width - x), Math.max(y, bounds.height - y) / .76) + 260;
     const opticalStrength = Number.isFinite(strength) ? Math.max(0, Math.min(140, strength)) : 72;
-    const travelTime = Number.isFinite(duration) ? Math.max(120, duration) : 2700;
+    const travelTime = Number.isFinite(duration) ? Math.max(120, duration) : 2650;
     const supportsDisplacement = opticalStrength > 0 && CSS.supports('backdrop-filter', 'url(#ripple)');
     const canvas = document.createElement('canvas');
     const resolution = 144 / Math.max(bounds.width, bounds.height);
@@ -78,7 +248,7 @@ export function LiquidPageRipple({
     const samples = field ? Array.from({ length: canvas.width * canvas.height }, (_, index) => {
       const dx = (index % canvas.width + .5) * bounds.width / canvas.width - x;
       const dy = (Math.floor(index / canvas.width) + .5) * bounds.height / canvas.height - y;
-      const radius = Math.hypot(dx, dy);
+      const radius = Math.hypot(dx, dy / .76);
       return { radius, nx: radius ? dx / radius : 0, ny: radius ? dy / radius : 0 };
     }) : [];
     map.setAttribute('scale', String(opticalStrength));
@@ -95,18 +265,20 @@ export function LiquidPageRipple({
         return;
       }
 
-      const front = distance * progress ** 1.13;
-      const intensity = Math.min(1, progress * 12) * (1 - progress ** 3);
+      const front = distance * progress ** 1.18;
+      const intensity = Math.min(1, progress * 12) * (1 - progress ** 4);
       if (context && field && now - lastMap >= 30) {
         // The height profile's slope bends the sampling ray, as in Liquid Glass.
         samples.forEach(({ radius, nx, ny }, index) => {
-          const phase = (radius - front) / band;
+          const swell = 11 * Math.sin(3 * Math.atan2(ny / .76, nx) - front * .009);
+          const phase = (radius - front + swell) / band;
           const slope = -1.414 * phase * Math.exp(-phase * phase);
-          const angle = Math.asin(Math.max(-.88, Math.min(.88, slope * 1.9)));
+          const angle = Math.asin(Math.max(-.85, Math.min(.85, slope * 1.8)));
           const ray = Math.tan(angle - Math.asin(Math.sin(angle) / 1.48)) * intensity;
+          const offset = ray * band * .92 / 72;
           const pixel = index * 4;
-          field.data[pixel] = 127.5 + nx * ray * 255;
-          field.data[pixel + 1] = 127.5 + ny * ray * 255;
+          field.data[pixel] = 127.5 + nx * offset * 255;
+          field.data[pixel + 1] = 127.5 + ny * offset * 255;
           field.data[pixel + 3] = 255;
         });
         context.putImageData(field, 0, 0);
@@ -134,13 +306,13 @@ export function LiquidPageRipple({
       style={{ position: 'relative', isolation: 'isolate', ...style }}
       onDoubleClick={event => {
         onDoubleClick?.(event);
-        if (!event.defaultPrevented) ripple(event.clientX, event.clientY);
+        if (!event.defaultPrevented) void ripple(event.clientX, event.clientY);
       }}
       onKeyDown={event => {
         onKeyDown?.(event);
         if (event.defaultPrevented || event.target !== event.currentTarget || event.key !== 'Enter' || event.repeat) return;
         const bounds = event.currentTarget.getBoundingClientRect();
-        ripple(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+        void ripple(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
       }}
     >
       {children}
@@ -154,8 +326,9 @@ export function LiquidPageRipple({
       </svg>
       <div
         ref={overlay}
+        data-page-ripple-overlay=''
         aria-hidden='true'
-        style={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none', visibility: 'hidden' }}
+        style={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none', visibility: 'hidden', overflow: 'hidden' }}
       />
     </div>
   );
