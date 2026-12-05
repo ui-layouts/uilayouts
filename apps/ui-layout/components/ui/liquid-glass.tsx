@@ -81,8 +81,9 @@ function displacement(
   const highlights = reflectionCtx.createImageData(w, h);
   const pixels = ctx.createImageData(w, h),
     offsets = new Float32Array(w * h * 2);
-  const r = clamp(radius, 1, Math.min(width, height) / 2);
-  const rim = Math.max(1.5, Math.min(width, height) * bevel);
+  const shortSide = Math.min(width, height);
+  const r = clamp(radius, 1, shortSide / 2);
+  const rim = Math.max(1.5, shortSide * bevel);
   const extent = Math.max(
     1,
     (rim * 2.4 + Math.max(width, height) * 0.025) * refraction
@@ -106,8 +107,13 @@ function displacement(
         rim *
         refraction;
       const i = y * w + x;
-      const dx = -nx * bend - px * 0.04 * refraction,
-        dy = -ny * bend - py * 0.04 * refraction;
+      // Fade the interior curves out before they reach the existing bevel.
+      const t = clamp((inside - rim) / (shortSide * .16), 0, 1);
+      const interior = t * t * (3 - 2 * t) * shortSide * .055 * refraction;
+      const flowX = Math.sin((7 * py + 2 * px) / shortSide + .65);
+      const flowY = Math.sin((6 * px - 2 * py) / shortSide - .42);
+      const dx = -nx * bend - px * .04 * refraction + interior * flowX;
+      const dy = -ny * bend - py * .04 * refraction + interior * flowY;
       const nz = Math.sqrt(Math.max(0, 1 - curve * curve));
       const fresnel = 0.045 + 0.955 * (1 - nz) ** 5;
       highlights.data.set(
@@ -178,8 +184,13 @@ function createOpticsRenderer() {
       // Glass Photo Controls: magnification, Snell refraction, pressure well and RGB spread.
       vec2 delta = point - finger;
       float well = exp(-dot(delta,delta)/max(540.,.11*pane.y*pane.y)) * pressure;
+      float shortSide = min(pane.x,pane.y);
+      float interior = smoothstep(bevelWidth,bevelWidth + shortSide*.16,depth);
+      vec2 flow = sin(vec2(7.*local.y + 2.*local.x,6.*local.x - 2.*local.y)/shortSide
+        + vec2(.65,-.42));
       vec2 transmit = .5*pane + local*(1.-(.04+.025*well)*strength)
-        - strength*(outward*ray*bevelWidth*1.11 + delta*well*.14);
+        - strength*(outward*ray*bevelWidth*1.11 + delta*well*.14)
+        + flow*(interior*shortSide*.055*strength);
       vec2 spread = outward*bevel*1.4*strength;
       vec4 center = samplePhoto(transmit);
       vec3 rgb = vec3(samplePhoto(transmit-spread).r,center.g,samplePhoto(transmit+spread).b);
