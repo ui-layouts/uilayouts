@@ -73,9 +73,9 @@ export function CreativeExperience() {
     },
   }
   return (
-    <div className="sm:p-10 p-5 mx-auto bg-zinc-100 min-h-screen w-full">
+    <div className="min-h-screen w-full bg-zinc-100 px-5 py-12 sm:px-8 sm:py-20">
       <div className="mt-3 max-w-7xl mx-auto" ref={heroRef}>
-        <h1 className="md:text-7xl text-5xl font-manrope font-semibold pb-10">
+        <h1 className="pb-8 text-4xl leading-[1.12] font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
           My Experience
         </h1>
         <Accordion defaultValue={['item-2']}>
@@ -107,7 +107,7 @@ export function CreativeExperience() {
                     </span>
                   </div>
                   <p className="flex flex-col">
-                    <span className="font-medium lg:text-8xl md:text-6xl text-4xl uppercase">
+                    <span className="text-2xl font-medium tracking-tight sm:text-4xl lg:text-6xl">
                       {item.company}
                     </span>
                     <span className="lg:text-xl text-zinc-800 text-end md:text-base text-sm uppercase font-medium">

@@ -20,14 +20,14 @@ export const PricingOverview = () => {
   return (
     <section
       ref={timelineRef}
-      className="py-20 px-6 max-w-5xl mx-auto font-dmSans"
+      className="py-12 sm:py-20 lg:py-24 px-5 sm:px-8 max-w-5xl mx-auto font-dmSans"
     >
       <div className="text-left mb-12">
         <TimelineAnimation
           animationNum={1}
           timelineRef={timelineRef}
           as="h1"
-          className="text-4xl md:text-5xl font-bold tracking-tight text-balance mb-4"
+          className="text-4xl md:text-5xl font-bold tracking-[-0.035em] text-balance mb-4 leading-[1.12]"
         >
           Flexible plans for every business
         </TimelineAnimation>
@@ -102,7 +102,7 @@ export const PricingOverview = () => {
         >
           <div className="bg-white p-1.5 rounded-lg">
             <div className="p-4 bg-neutral-100 border border-zinc-100 rounded-lg space-y-2">
-              <h3 className="text-3xl font-bold mb-2">Landing Page</h3>
+              <h3 className="text-3xl font-bold mb-2 tracking-tight leading-[1.12]">Landing Page</h3>
               <p className="text-neutral-500 text-sm font-medium">
                 Get a high quality landing page for your product.
               </p>
@@ -119,7 +119,7 @@ export const PricingOverview = () => {
                 </span>
               </div>
               <TimelineAnimation animationNum={6} timelineRef={timelineRef}>
-                <Button className="w-full gap-2 mt-2 text-lg" size="lg">
+                <Button className="w-full gap-2 mt-2 text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" size="lg">
                   Book a call <Calendar className="size-4" />
                 </Button>
               </TimelineAnimation>
@@ -166,7 +166,7 @@ export const PricingOverview = () => {
           <div className="bg-white p-1.5 rounded-lg">
             <div className="p-4 bg-neutral-100 border border-zinc-100 rounded-lg relative overflow-hidden space-y-2">
               <div className="absolute top-0 right-0 size-32 bg-red-500/40 blur-3xl -mr-16 -mt-16 group-hover:bg-[#FF7777]/20 transition-colors" />
-              <h3 className="text-3xl font-bold mb-2">Product design</h3>
+              <h3 className="text-3xl font-bold mb-2 tracking-tight leading-[1.12]">Product design</h3>
               <p className="text-neutral-500 text-sm">
                 Let's bring your idea to life.
               </p>
@@ -183,7 +183,7 @@ export const PricingOverview = () => {
                 </span>
               </div>
               <TimelineAnimation animationNum={8} timelineRef={timelineRef}>
-                <Button className="w-full mt-2 gap-2 text-lg" size="lg">
+                <Button className="w-full mt-2 gap-2 text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" size="lg">
                   Book a call <Calendar className="size-4" />
                 </Button>
               </TimelineAnimation>
@@ -233,10 +233,10 @@ export const PricingOverview = () => {
       >
         <div className="flex-1 space-y-3 relative z-10">
           <div className="flex items-center gap-2 text-lime-400 text-sm font-medium">
-            <div className="size-2 rounded-full bg-lime-500 animate-pulse" />
+            <div className="size-2 rounded-full bg-lime-500 animate-pulse motion-reduce:animate-none" />
             Limited availability
           </div>
-          <h3 className="text-3xl font-bold">Product Partnership</h3>
+          <h3 className="text-3xl font-bold tracking-tight leading-[1.12]">Product Partnership</h3>
           <p className="text-neutral-400 text-pretty">
             Get full-product team, according to your needs. No long-term
             commitment.
@@ -256,7 +256,7 @@ export const PricingOverview = () => {
           <TimelineAnimation animationNum={10} timelineRef={timelineRef}>
             <Button
               variant="outline"
-              className="w-fit text-black bg-white hover:bg-neutral-100 gap-2 px-8 text-lg"
+              className="w-fit text-black bg-white hover:bg-neutral-100 gap-2 px-8 text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               Book a call <Calendar className="size-5" />
             </Button>

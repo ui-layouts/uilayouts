@@ -5,7 +5,7 @@ import { motion } from 'motion/react'
 
 export const AboutArchitecture = () => {
   return (
-    <section className="py-32 px-6 bg-white overflow-hidden text-black">
+    <section className="py-12 sm:py-20 lg:py-24 px-6 bg-white overflow-hidden text-black">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-12 items-end mb-24">
           <div className="lg:col-span-8">
@@ -22,7 +22,7 @@ export const AboutArchitecture = () => {
                 About the Studio
               </span>
             </motion.div>
-            <h2 className="text-7xl md:text-9xl font-spaceGrotesk font-bold tracking-tighter leading-none text-balance">
+            <h2 className="text-4xl md:text-9xl font-spaceGrotesk font-bold tracking-tighter leading-none text-balance">
               Building <br /> <span className="italic">Modernity</span>.
             </h2>
           </div>
@@ -50,7 +50,7 @@ export const AboutArchitecture = () => {
               </div>
             </div>
             <div className="max-w-md">
-              <h3 className="text-2xl font-bold mb-2 font-spaceGrotesk">
+              <h3 className="text-2xl font-bold mb-2 font-spaceGrotesk tracking-tight">
                 Material First
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed text-pretty">
@@ -63,7 +63,7 @@ export const AboutArchitecture = () => {
 
           <div className="space-y-12 pt-24">
             <div className="max-w-md ml-auto text-right">
-              <h3 className="text-2xl font-bold mb-2 font-spaceGrotesk">
+              <h3 className="text-2xl font-bold mb-2 font-spaceGrotesk tracking-tight">
                 Environmental Flow
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed text-pretty">

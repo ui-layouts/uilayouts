@@ -27,7 +27,7 @@ A red sunrise background and tilted photo fan define the identity. The section s
 
 ## Typography
 
-A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `font-bold`, `text-sm`, `font-semibold`, `text-7xl`, `text-9xl`, `font-black`, `tracking-tighter`, `text-xl`, `text-2xl`, `text-lg`.
+A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `font-bold`, `text-sm`, `font-semibold`, `text-7xl`, `text-xl`, `text-2xl`, `text-lg`, `text-4xl`, `text-5xl`.
 
 ## Palette and contrast
 

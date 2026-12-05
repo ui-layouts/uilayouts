@@ -4,44 +4,48 @@ import { Github, Linkedin, Twitter } from '@repo/ui'
 
 export const MinimalFooter = () => {
   return (
-    <footer className="w-full bg-white border-t border-zinc-200 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="w-full border-t border-border bg-background text-foreground">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
         {/* Main Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <div className="mb-8 grid gap-8 md:grid-cols-3">
           {/* Brand Section */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className="size-6 rounded-sm bg-zinc-900" />
-              <span className="text-sm font-semibold tracking-tight uppercase">
+              <div aria-hidden="true" className="size-5 rounded bg-foreground" />
+              <span className="text-sm font-semibold tracking-tight">
                 Minimal Inc.
               </span>
             </div>
-            <p className="text-sm text-zinc-600 leading-relaxed max-w-xs">
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               Creating beautiful, functional digital experiences with attention
               to detail and user-centric design.
             </p>
             <div className="flex items-center gap-3">
               <a
                 href="#"
-                className="text-zinc-400 hover:text-zinc-900 transition-colors"
+                aria-label="X"
+                className="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Twitter className="size-4" />
               </a>
               <a
                 href="#"
-                className="text-zinc-400 hover:text-zinc-900 transition-colors"
+                aria-label="GitHub"
+                className="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Github className="size-4" />
               </a>
               <a
                 href="#"
-                className="text-zinc-400 hover:text-zinc-900 transition-colors"
+                aria-label="LinkedIn"
+                className="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Linkedin className="size-4" />
               </a>
               <a
                 href="#"
-                className="text-zinc-400 hover:text-zinc-900 transition-colors"
+                aria-label="Email"
+                className="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Mail className="size-4" />
               </a>
@@ -50,43 +54,43 @@ export const MinimalFooter = () => {
 
           {/* Navigation Links */}
           <div className="space-y-4">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-900">
+            <h4 className="text-sm font-semibold">
               Explore
             </h4>
-            <nav className="grid grid-cols-2 gap-2">
+            <nav aria-label="Explore" className="grid grid-cols-2 gap-2">
               <a
                 href="#"
-                className="text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 About
               </a>
               <a
                 href="#"
-                className="text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 Journal
               </a>
               <a
                 href="#"
-                className="text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 Works
               </a>
               <a
                 href="#"
-                className="text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 Services
               </a>
               <a
                 href="#"
-                className="text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 Contact
               </a>
               <a
                 href="#"
-                className="text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 Careers
               </a>
@@ -95,19 +99,20 @@ export const MinimalFooter = () => {
 
           {/* Newsletter */}
           <div className="space-y-4">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-900">
+            <h4 className="text-sm font-semibold">
               Stay Updated
             </h4>
-            <p className="text-sm text-zinc-600">
+            <p className="text-sm text-muted-foreground">
               Get the latest insights and updates delivered to your inbox.
             </p>
             <div className="relative">
               <input
                 type="email"
+                aria-label="Email address"
                 placeholder="Enter your email"
-                className="w-full bg-zinc-50 border border-zinc-200 rounded-lg px-3 py-2 pr-10 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-400 transition-all"
+                className="h-11 w-full rounded-md border border-input bg-background px-3 pr-12 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
-              <button className="absolute right-1 top-1/2 -translate-y-1/2 bg-zinc-900 text-white size-6 rounded flex items-center justify-center hover:bg-zinc-800 transition-colors">
+              <button type="button" aria-label="Subscribe" className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded bg-primary text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                 <svg
                   className="size-3"
                   fill="none"
@@ -127,31 +132,31 @@ export const MinimalFooter = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-zinc-200 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-6">
-            <span className="text-xs text-zinc-400">© 2026 Minimal Inc.</span>
-            <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-3 border-t border-border pt-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="text-xs text-muted-foreground">© 2026 Minimal Inc.</span>
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#"
-                className="text-xs text-zinc-400 hover:text-zinc-900 transition-colors"
+                className="text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 Privacy
               </a>
               <a
                 href="#"
-                className="text-xs text-zinc-400 hover:text-zinc-900 transition-colors"
+                className="text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 Terms
               </a>
               <a
                 href="#"
-                className="text-xs text-zinc-400 hover:text-zinc-900 transition-colors"
+                className="text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 Cookies
               </a>
             </div>
           </div>
-          <span className="text-xs text-zinc-400">Crafted with intention</span>
+          <span className="text-xs text-muted-foreground">Crafted with intention</span>
         </div>
       </div>
     </footer>

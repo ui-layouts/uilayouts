@@ -67,7 +67,7 @@ export const SubscriptionDetails = () => {
   return (
     <section
       ref={timelineRef}
-      className="py-24 md:px-16 px-10 font-dmSans min-h-screen bg-white text-black"
+      className="py-12 sm:py-20 lg:py-24 md:px-16 px-10 font-dmSans min-h-screen bg-white text-black"
     >
       <div className="container mx-auto">
         <div className="flex justify-between items-center mb-16">
@@ -75,7 +75,7 @@ export const SubscriptionDetails = () => {
             animationNum={1}
             timelineRef={timelineRef}
             as="h2"
-            className="md:text-4xl text-2xl font-bold"
+            className="md:text-4xl text-2xl font-bold tracking-tight leading-[1.12]"
           >
             Subscription
           </TimelineAnimation>
@@ -87,7 +87,7 @@ export const SubscriptionDetails = () => {
             <Button
               onClick={() => setBilling('monthly')}
               className={cn(
-                'px-4 py-1.5 text-sm font-medium rounded-full transition-all',
+                'px-4 py-1.5 text-sm font-medium rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
                 billing === 'monthly'
                   ? 'bg-white shadow-sm text-black'
                   : 'text-neutral-500 hover:text-neutral-900 bg-transparent border-none'
@@ -98,7 +98,7 @@ export const SubscriptionDetails = () => {
             <Button
               onClick={() => setBilling('yearly')}
               className={cn(
-                'px-4 py-1.5 text-sm font-medium rounded-full transition-all',
+                'px-4 py-1.5 text-sm font-medium rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
                 billing === 'yearly'
                   ? 'bg-white shadow-sm text-black'
                   : 'text-neutral-500 hover:text-neutral-900 bg-transparent border-none'
@@ -119,7 +119,7 @@ export const SubscriptionDetails = () => {
                 timelineRef={timelineRef}
                 key={idx}
                 className={cn(
-                  'xl:p-8 md:p-4 p-6 rounded-2xl relative border transition-all flex flex-col',
+                  'xl:p-8 md:p-4 p-6 rounded-xl relative border transition-all flex flex-col',
                   plan.featured
                     ? 'bg-black text-white shadow-2xl relative overflow-hidden border-none'
                     : 'bg-neutral-100 border-neutral-300 border-2 border-dashed'
@@ -178,7 +178,7 @@ export const SubscriptionDetails = () => {
                 <Button
                   variant="outline"
                   className={cn(
-                    'relative z-10 gap-2 h-12 border-neutral-200 mt-auto transition-transform',
+                    'relative z-10 gap-2 h-12 border-neutral-200 mt-auto transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
                     plan.featured
                       ? 'bg-white text-black hover:bg-neutral-100 border-none shadow-lg active:scale-95'
                       : 'text-neutral-600 active:scale-95 hover:bg-white '

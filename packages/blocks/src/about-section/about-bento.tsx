@@ -7,7 +7,7 @@ export function AboutBento() {
     <section className="bg-slate-50 py-16 px-6 font-dmSans min-h-screen">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-5xl font-bold text-slate-900 mb-4">
+          <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-4 tracking-tight leading-[1.12]">
             About Our Impact
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
@@ -17,7 +17,7 @@ export function AboutBento() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="md:col-span-2 md:row-span-2 bg-white rounded-xl p-12 flex flex-col justify-between border border-slate-200 relative overflow-hidden group">
+          <Card className="md:col-span-2 md:row-span-2 bg-white rounded-xl p-12 flex flex-col justify-between border border-neutral-200 relative overflow-hidden group">
             <svg
               width="377"
               height="368"
@@ -32,7 +32,7 @@ export function AboutBento() {
               <div className="inline-flex px-4 py-2 rounded-full bg-violet-600 text-white text-[10px] font-black uppercase tracking-widest">
                 Global Reach
               </div>
-              <h3 className="text-5xl font-black text-gray-900 tracking-tighter leading-tight">
+              <h3 className="text-4xl sm:text-5xl font-black text-gray-900 tracking-tighter leading-tight">
                 IMPACT WITHOUT
                 <br />
                 BOUNDARIES.
@@ -62,13 +62,13 @@ export function AboutBento() {
             <div className="size-10 rounded-lg bg-violet-500 flex items-center justify-center">
               <div className="size-4 bg-white rounded-full" />
             </div>
-            <h4 className="text-xl font-bold leading-tight">Atomic Habits</h4>
+            <h4 className="text-xl font-bold leading-tight tracking-tight">Atomic Habits</h4>
             <p className="text-xs text-gray-500 font-mono">System Stable V4</p>
           </Card>
 
-          <Card className="md:col-span-2 rounded-xl p-6 border flex-row border-gray-100 flex items-center justify-between cursor-pointer bg-violet-600 transition-all duration-500 overflow-hidden">
+          <Card className="md:col-span-2 rounded-xl p-6 border flex-row border-neutral-100 flex items-center justify-between cursor-pointer bg-violet-600 transition-all duration-500 overflow-hidden">
             <div className="space-y-2 relative z-10 transition-colors text-white">
-              <h4 className="text-3xl font-black uppercase tracking-tighter">
+              <h4 className="text-3xl font-black uppercase tracking-tighter leading-[1.12]">
                 Join the community
               </h4>
               <p className="text-white/70">

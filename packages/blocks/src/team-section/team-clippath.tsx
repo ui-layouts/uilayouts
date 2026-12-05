@@ -44,15 +44,15 @@ export function TeamClipPath() {
 
   return (
     <section
-      className="py-20 bg-neutral-100 min-h-screen relative"
+      className="py-12 sm:py-20 lg:py-24 bg-neutral-100 min-h-screen relative"
       ref={timelineRef}
     >
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <TimelineAnimation
           as="h1"
           animationNum={0}
           timelineRef={timelineRef}
-          className="text-5xl font-semibold text-neutral-900 mb-4 text-center"
+          className="text-4xl sm:text-5xl font-semibold text-neutral-900 mb-4 text-center tracking-tight leading-[1.12]"
         >
           Meet Our Team
         </TimelineAnimation>
@@ -122,7 +122,7 @@ export function TeamClipPath() {
                 {/* Content */}
                 <div className="absolute inset-0 p-6 flex flex-col justify-end text-white z-10">
                   <motion.h2
-                    className="text-2xl font-semibold mb-2 whitespace-nowrap overflow-hidden"
+                    className="text-2xl font-semibold mb-2 whitespace-nowrap overflow-hidden tracking-tight"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{
                       opacity: isHovered ? 1 : 0,

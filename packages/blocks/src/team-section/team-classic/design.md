@@ -26,11 +26,11 @@ Floating profile note defines the identity. The section should feel purposeful a
 
 ## Typography
 
-Use a strong team heading, readable names, muted roles, and 10–12px metadata only for tags/status. The source’s concrete type anchors are `text-5xl`, `font-cursive`, `text-sm`, `tracking-wide`, `text-xl`, `font-bold`, `tracking-wider`, `font-spaceGrotesk`, `font-medium`, `text-xs`.
+Use a strong team heading, readable names, muted roles, and 10–12px metadata only for tags/status. The source’s concrete type anchors are `text-5xl`, `text-sm`, `text-xl`, `font-bold`, `tracking-wider`, `font-spaceGrotesk`, `font-medium`, `text-xs`, `text-4xl`.
 
 ## Palette and contrast
 
-Core palette: `bg-[#FFF0F5]`, `text-neutral-800`, `text-neutral-500`, `bg-white`, `text-green-500`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `text-neutral-800`, `text-neutral-500`, `bg-white`, `text-green-500`, `text-neutral-900`, `text-neutral-600`, `text-black`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
@@ -57,7 +57,7 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 1. Structural border treatment
 
-[Open the exact implementation (lines 101–107)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/team-section/team-classic.tsx#L101-L107) — The border placement creates the block’s visual grouping and alignment.
+[Open the exact implementation (lines 101–111)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/team-section/team-classic.tsx#L101-L111) — The border placement creates the block’s visual grouping and alignment.
 
 ### 2. Low-opacity icon pattern
 

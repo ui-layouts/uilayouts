@@ -64,7 +64,7 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 2. Structural border treatment
 
-[Open the exact implementation (lines 131–137)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-journey.tsx#L131-L137) — The border placement creates the block’s visual grouping and alignment.
+[Open the exact implementation (lines 125–131)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-journey.tsx#L125-L131) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons

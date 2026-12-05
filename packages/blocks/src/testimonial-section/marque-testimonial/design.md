@@ -21,7 +21,7 @@ Endless review ribbons defines the identity. The section should feel purposeful 
 
 ## Typography
 
-Quotes use generous readable type; names, roles and ratings use a compact supporting scale with obvious hierarchy. The source’s concrete type anchors are `font-manrope`, `text-5xl`, `font-bold`, `tracking-tight`, `text-lg`, `leading-relaxed`, `font-medium`, `text-sm`, `font-semibold`, `text-xs`.
+Quotes use generous readable type; names, roles and ratings use a compact supporting scale with obvious hierarchy. The source’s concrete type anchors are `font-manrope`, `text-5xl`, `font-bold`, `text-lg`, `leading-relaxed`, `font-medium`, `text-sm`, `font-semibold`, `text-xs`.
 
 ## Palette and contrast
 

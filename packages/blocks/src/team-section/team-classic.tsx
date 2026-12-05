@@ -32,7 +32,7 @@ export const TeamClassic = () => {
 
   return (
     <div
-      className="bg-[#FFF0F5] min-h-screen py-24 px-6 text-center"
+      className="bg-[#fff7fa] px-5 py-12 text-center sm:px-8 sm:py-20 lg:py-24"
       ref={timelineRef}
     >
       <div className="max-w-6xl mx-auto">
@@ -40,7 +40,7 @@ export const TeamClassic = () => {
           timelineRef={timelineRef}
           animationNum={1}
           as="h2"
-          className="text-5xl font-cursive text-neutral-800 mb-6"
+          className="mb-3 text-balance text-4xl leading-[1.12] font-semibold tracking-tight text-neutral-900 sm:text-5xl"
         >
           Our Team Of Professionals
         </TimelineAnimation>
@@ -48,13 +48,13 @@ export const TeamClassic = () => {
           timelineRef={timelineRef}
           animationNum={2}
           as="p"
-          className="text-neutral-500 max-w-xl mx-auto mb-20 text-sm tracking-wide"
+          className="mx-auto mb-8 max-w-md text-pretty text-sm leading-relaxed text-neutral-600 sm:mb-12"
         >
           Awesome site on the top advertising a business online includes
           assembling <br /> Having the most well-planned
         </TimelineAnimation>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
           {[
             {
               id: '1',
@@ -97,39 +97,39 @@ export const TeamClassic = () => {
               key={member.id}
               timelineRef={timelineRef}
               animationNum={3 + i}
-              className="flex flex-col items-center group"
+              className="group flex min-w-0 flex-col items-center"
             >
               <div
                 className={cn(
-                  `relative sm:w-56 w-48 sm:h-56 h-48 rounded-xl p-1 mb-5 group-hover:ring-4`,
+                  'relative mb-3 aspect-square w-full max-w-52 rounded-xl p-1 group-hover:ring-1',
                   member.borderClass
                 )}
               >
-                <div className="w-full h-full rounded-xl overflow-hidden bg-white shadow-xl">
+                <div className="h-full w-full overflow-hidden rounded-lg border border-neutral-900/10 bg-white">
                   <img
                     src={member.image}
                     className="w-full h-full object-cover"
                     alt={member.name}
                   />
                 </div>
-                <div className="absolute top-0 group-hover:opacity-100 opacity-0 right-0 w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg transform translate-x-1/4 -translate-y-1/4 text-green-500 transition-opacity duration-300">
+                <div aria-hidden="true" className="absolute top-0 right-0 flex size-9 translate-x-1/4 -translate-y-1/4 items-center justify-center rounded-full border border-neutral-200 bg-white opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
                   {member.emoji}
                 </div>
               </div>
-              <h3 className="text-xl font-bold text-neutral-800 tracking-wider mb-1 font-spaceGrotesk">
+              <h3 className="mb-1 text-sm font-semibold tracking-tight text-neutral-900 sm:text-base">
                 {member.name}
               </h3>
-              <p className="text-green-500 font-medium text-xs tracking-widest uppercase mb-4">
+              <p className="mb-3 text-xs text-neutral-600">
                 {member.role}
               </p>
-              <div className="flex gap-6 text-neutral-500">
-                <a href="#" className="hover:text-black transition-colors">
+              <div className="flex gap-3 text-neutral-600">
+                <a href="#" aria-label="Facebook" className="grid size-7 place-items-center rounded-md transition-colors duration-150 hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                   <Icons.Facebook />
                 </a>
-                <a href="#" className="hover:text-black transition-colors">
+                <a href="#" aria-label="X" className="grid size-7 place-items-center rounded-md transition-colors duration-150 hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                   <Icons.Twitter />
                 </a>
-                <a href="#" className="hover:text-black transition-colors">
+                <a href="#" aria-label="Instagram" className="grid size-7 place-items-center rounded-md transition-colors duration-150 hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                   <Icons.Instagram />
                 </a>
               </div>

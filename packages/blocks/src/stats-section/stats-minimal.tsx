@@ -9,24 +9,15 @@ const stats = [
 
 export const MinimalStats = () => {
   return (
-    <section className="bg-white min-h-screen flex flex-col justify-center font-manrope">
-      <div className="max-w-7xl mx-auto px-5">
-        <div className="flex justify-between">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col gap-1 border-l border-zinc-200 px-6 py-2 hover:bg-zinc-200"
-            >
-              <p className="text-3xl font-bold tracking-tight text-zinc-900 ">
-                {stat.value}
-              </p>
-              <p className="text-xs font-medium text-zinc-500 uppercase tracking-widest">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section className="bg-background px-5 py-12 text-foreground sm:px-8 sm:py-20">
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse gap-2 bg-card p-4 sm:p-6">
+            <dt className="text-sm font-medium text-muted-foreground">{stat.label}</dt>
+            <dd className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }

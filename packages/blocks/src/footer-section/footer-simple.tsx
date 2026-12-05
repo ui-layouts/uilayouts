@@ -2,7 +2,7 @@ import React from 'react'
 
 export const FooterSimple = () => {
   return (
-    <footer className="bg-white text-black px-6 py-20 min-h-screen">
+    <footer className="bg-white text-black px-6 py-12 sm:py-20 lg:py-24 min-h-screen">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
         <div className="space-y-6">
           <div className="text-2xl font-bold">UI-LAYOUTS.</div>
@@ -17,13 +17,13 @@ export const FooterSimple = () => {
               Social
             </div>
             <div className="flex flex-col gap-2 text-sm text-zinc-600">
-              <a href="#" className="hover:text-black">
+              <a href="#" className="hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Twitter
               </a>
-              <a href="#" className="hover:text-black">
+              <a href="#" className="hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 LinkedIn
               </a>
-              <a href="#" className="hover:text-black">
+              <a href="#" className="hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Instagram
               </a>
             </div>
@@ -33,10 +33,10 @@ export const FooterSimple = () => {
               Legal
             </div>
             <div className="flex flex-col gap-2 text-sm text-zinc-600">
-              <a href="#" className="hover:text-black">
+              <a href="#" className="hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Privacy
               </a>
-              <a href="#" className="hover:text-black">
+              <a href="#" className="hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Terms
               </a>
             </div>

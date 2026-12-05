@@ -20,7 +20,7 @@ Monumental wordmark footer defines the identity. The section should feel purpose
 
 ## Typography
 
-Use clear link-group headings, compact links and a brand statement sized to the footer’s role; legal text is smallest but readable. The source’s concrete type anchors are `font-dmSans`, `text-3xl`, `font-bold`, `tracking-tight`, `text-lg`, `font-medium`, `text-xs`, `tracking-widest`, `text-sm`, `font-black`.
+Use clear link-group headings, compact links and a brand statement sized to the footer’s role; legal text is smallest but readable. The source’s concrete type anchors are `font-dmSans`, `text-3xl`, `font-bold`, `text-lg`, `font-medium`, `text-xs`, `tracking-widest`, `text-sm`, `font-black`.
 
 ## Palette and contrast
 

@@ -4,13 +4,13 @@ import { Star, Award, Target, Zap, Shield } from 'lucide-react'
 
 export const AboutWhyUs = () => {
   return (
-    <section className="py-32 px-6 bg-slate-50 relative font-manrope min-h-screen">
+    <section className="py-12 sm:py-20 lg:py-24 px-6 bg-slate-50 relative font-manrope min-h-screen">
       <div className="absolute bottom-0 left-0 right-0 top-0 bg-[repeating-linear-gradient(45deg,#efefef_0px_1px,transparent_1px_8px)] mask-[radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20 relative z-10">
         <div className="lg:col-span-4 space-y-6">
           <div className="space-y-6">
-            <h2 className="text-7xl font-bold text-slate-900 tracking-tighter">
+            <h2 className="text-4xl sm:text-7xl font-bold text-slate-900 tracking-tighter leading-[1.12]">
               Why us
             </h2>
             <ul className="space-y-4 grid grid-cols-2 gap-2 items-center">
@@ -53,7 +53,7 @@ export const AboutWhyUs = () => {
 
         <div className="lg:col-span-8 flex flex-col gap-12">
           <div className="max-w-2xl ml-auto text-right md:text-left">
-            <h3 className="text-3xl font-medium text-slate-900 leading-tight text-pretty">
+            <h3 className="text-3xl font-medium text-slate-900 leading-tight text-pretty tracking-tight">
               We design and build tailored digital experiences that not only
               elevate your brand visually but also deliver measurable results
               that support long-term business growth.
@@ -84,7 +84,7 @@ export const AboutWhyUs = () => {
 }
 
 const StatColumn = ({ number, label, sub }: any) => (
-  <div className="bg-white p-6 rounded-3xl group relative border border-slate-100 flex flex-col justify-end gap-16 min-h-72 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+  <div className="bg-white p-6 rounded-xl group relative border border-neutral-100 flex flex-col justify-end gap-16 min-h-72 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
     <span className="text-6xl font-bold text-slate-900  tracking-tighter">
       {number}
     </span>

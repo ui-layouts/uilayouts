@@ -24,7 +24,7 @@ Live messenger simulation defines the identity. The section should feel purposef
 
 ## Typography
 
-Quotes use generous readable type; names, roles and ratings use a compact supporting scale with obvious hierarchy. The source’s concrete type anchors are `font-manrope`, `text-4xl`, `font-bold`, `tracking-tight`, `text-xs`, `font-black`, `font-medium`, `text-sm`, `font-semibold`, `tracking-widest`.
+Quotes use generous readable type; names, roles and ratings use a compact supporting scale with obvious hierarchy. The source’s concrete type anchors are `font-manrope`, `text-4xl`, `font-bold`, `text-xs`, `font-black`, `font-medium`, `text-sm`, `font-semibold`, `tracking-widest`.
 
 ## Palette and contrast
 

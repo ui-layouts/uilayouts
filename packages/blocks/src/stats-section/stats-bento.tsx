@@ -15,7 +15,7 @@ export const StatsBento = () => {
             <span className="inline-block px-3 py-1 bg-zinc-800 rounded-full text-[10px] font-semibold text-zinc-400 uppercase tracking-widest mb-6">
               Market Share
             </span>
-            <h3 className="text-6xl tracking-tighter text-white ">64%</h3>
+            <h3 className="text-4xl sm:text-6xl tracking-tighter text-white leading-[1.12] tabular-nums">64%</h3>
           </div>
           <p className="text-zinc-400 text-sm max-w-xs">
             Dominating the cloud-native infrastructure market for venture-backed
@@ -24,7 +24,7 @@ export const StatsBento = () => {
         </div>
 
         {/* Secondary Stat A */}
-        <div className="md:col-span-3 bg-zinc-50 rounded-3xl p-8 border border-zinc-200 flex items-center justify-between">
+        <div className="md:col-span-3 bg-zinc-50 rounded-xl p-8 border border-zinc-200 flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-1">
               Growth
@@ -43,7 +43,7 @@ export const StatsBento = () => {
         </div>
 
         {/* Tertiary Stat B */}
-        <div className="md:col-span-1 bg-white rounded-3xl p-6 border border-zinc-200 flex flex-col justify-center text-center">
+        <div className="md:col-span-1 bg-white rounded-xl p-6 border border-zinc-200 flex flex-col justify-center text-center">
           <p className="text-2xl text-zinc-900">12</p>
           <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">
             Awards

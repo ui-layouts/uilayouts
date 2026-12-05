@@ -32,7 +32,7 @@ export const TeamSynth = () => {
 
   return (
     <section
-      className="bg-neutral-950 min-h-screen py-24 px-6 text-white relative overflow-hidden"
+      className="bg-neutral-950 min-h-screen py-12 sm:py-20 lg:py-24 px-6 text-white relative overflow-hidden"
       ref={timelineRef}
     >
       <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#292929_1px,transparent_1px),linear-gradient(to_bottom,#292929_1px,transparent_1px)] bg-[size:6rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
@@ -43,7 +43,7 @@ export const TeamSynth = () => {
             timelineRef={timelineRef}
             animationNum={1}
             as="h2"
-            className="text-7xl font-semibold italic tracking-tighter uppercase text-transparent bg-clip-text bg-linear-to-b from-cyan-400 to-blue-600"
+            className="text-4xl sm:text-7xl font-semibold italic tracking-tighter uppercase text-transparent bg-clip-text bg-linear-to-b from-cyan-400 to-blue-600 leading-[1.12]"
           >
             The Network
           </TimelineAnimation>

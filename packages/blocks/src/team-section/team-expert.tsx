@@ -46,7 +46,7 @@ const ActivityCard = ({
   <TimelineAnimation
     timelineRef={timelineRef}
     animationNum={animationNum}
-    className="bg-white p-8 rounded-2xl shadow-sm border border-neutral-100 flex flex-col items-center text-center hover:shadow-md transition-shadow group cursor-default"
+    className="bg-white p-8 rounded-xl shadow-sm border border-neutral-100 flex flex-col items-center text-center hover:shadow-md transition-shadow group cursor-default"
   >
     <div className="w-12 h-12 bg-orange-500 rounded-2xl flex items-center justify-center text-orange-50 group-hover:scale-110 transition-transform">
       <Boxes />
@@ -62,14 +62,14 @@ export const TeamExpert = () => {
   const timelineRef = useRef<HTMLDivElement>(null)
 
   return (
-    <section className="bg-neutral-50 py-24 px-6" ref={timelineRef}>
+    <section className="bg-neutral-50 py-12 sm:py-20 lg:py-24 px-6" ref={timelineRef}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <TimelineAnimation
             timelineRef={timelineRef}
             animationNum={1}
             as="h2"
-            className="text-4xl font-light text-neutral-800 mb-4"
+            className="text-4xl font-light text-neutral-800 mb-4 tracking-tight leading-[1.12]"
           >
             Activities from{' '}
             <span className="font-bold font-spaceGrotesk">
@@ -92,7 +92,7 @@ export const TeamExpert = () => {
               key={member.id}
               timelineRef={timelineRef}
               animationNum={2 + i}
-              className="group p-6 rounded-3xl transition-all duration-300 bg-orange-100 border border-orange-200 hover:bg-[#FF6B00] hover:shadow-2xl hover:shadow-orange-200"
+              className="group p-6 rounded-xl transition-all duration-300 bg-orange-100 border border-orange-200 hover:bg-[#FF6B00] hover:shadow-2xl hover:shadow-orange-200"
             >
               <div className="aspect-square rounded-2xl overflow-hidden mb-6 border-4 border-transparent group-hover:border-white/20 transition-all">
                 <img
@@ -101,13 +101,13 @@ export const TeamExpert = () => {
                   alt={member.name}
                 />
               </div>
-              <h3 className="font-spaceGrotesk text-2xl font-semibold mb-2 text-neutral-900 group-hover:text-white transition-colors">
+              <h3 className="font-spaceGrotesk text-2xl font-semibold mb-2 text-neutral-900 group-hover:text-white transition-colors tracking-tight">
                 {member.name}
               </h3>
               <p className="text-sm mb-6 text-neutral-500 group-hover:text-white/80 transition-colors">
                 {member.role}
               </p>
-              <button className="font-spaceGrotesk text-sm font-semibold flex items-center gap-2 text-[#FF6B00] group-hover:text-white transition-colors">
+              <button className="font-spaceGrotesk text-sm font-semibold flex items-center gap-2 text-[#FF6B00] group-hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 READ MORE
                 <span className="group-hover:translate-x-1 transition-transform">
                   →

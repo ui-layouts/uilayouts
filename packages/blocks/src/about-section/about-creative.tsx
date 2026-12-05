@@ -33,10 +33,10 @@ const values = [
 
 export const AboutCreative = () => {
   return (
-    <section className="py-32 px-6 bg-white text-black overflow-hidden relative min-h-screen">
+    <section className="py-12 sm:py-20 lg:py-24 px-6 bg-white text-black overflow-hidden relative min-h-screen">
       <div className="max-w-7xl mx-auto z-10 relative">
         <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-32">
-          <h2 className="text-5xl md:text-6xl font-semibold tracking-tighter">
+          <h2 className="text-4xl md:text-6xl font-semibold tracking-tighter leading-[1.12]">
             Our Core <br />
             <span className="italic">Philosophy</span>
           </h2>
@@ -46,7 +46,7 @@ export const AboutCreative = () => {
               excellence. We're driven by the desire to build something
               meaningful.
             </p>
-            <Button className="h-12 px-6 dark:hover:bg-zinc-50 border text-black border-zinc-200 bg-zinc-100 rounded-full text-sm font-bold hover:bg-zinc-50 transition-colors active:scale-95">
+            <Button className="h-12 px-6 dark:hover:bg-zinc-50 border text-black border-zinc-200 bg-zinc-100 rounded-full text-sm font-bold hover:bg-zinc-50 transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Read our values
             </Button>
           </div>
@@ -66,7 +66,7 @@ export const AboutCreative = () => {
                 <div className="text-xs font-black text-zinc-300 mb-4 tracking-tighter  group-hover:text-black transition-colors duration-300">
                   {v.number}
                 </div>
-                <h3 className="text-xl font-bold mb-3 tracking-tight font-spaceGrotesk">
+                <h3 className="text-xl font-bold mb-3 tracking-[-0.035em] font-spaceGrotesk">
                   {v.title}
                 </h3>
                 <p className="text-zinc-500 leading-relaxed text-sm text-pretty">

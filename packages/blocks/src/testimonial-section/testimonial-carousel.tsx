@@ -42,13 +42,13 @@ const TESTIMONIALS = [
 
 export const TestimonialCarousel = () => {
   return (
-    <section className="bg-white py-24 px-6 font-dmSans text-black min-h-screen">
+    <section className="bg-white py-12 sm:py-20 lg:py-24 px-6 font-dmSans text-black min-h-screen">
       <div className="max-w-6xl mx-auto border-x border-neutral-200">
         <div className="text-center mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 text-sm text-nuetral-500 font-medium uppercase tracking-wider">
             « Testimonials »
           </div>
-          <h2 className="text-5xl md:text-6xl font-semibold text-nuetral-900 text-balance">
+          <h2 className="text-4xl md:text-6xl font-semibold text-nuetral-900 text-balance tracking-tight leading-[1.12]">
             Testimonials & Social Proof
           </h2>
         </div>
@@ -73,7 +73,7 @@ export const TestimonialCarousel = () => {
                         <img src={t.image} alt={t.name} />
                       </div>
                       <div className="relative z-10">
-                        <h4 className="text-xl font-bold">{t.name}</h4>
+                        <h4 className="text-xl font-bold tracking-tight">{t.name}</h4>
                         <p className="text-sm text-nuetral-500">{t.role}</p>
                       </div>
                       <div className="ml-auto flex gap-1 ">

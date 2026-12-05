@@ -22,7 +22,7 @@ Cinematic agency collage defines the identity. The section should feel purposefu
 
 ## Typography
 
-Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `text-7xl`, `text-8xl`, `font-bold`, `font-spaceGrotesk`, `tracking-tighter`, `text-xl`, `text-2xl`, `leading-relaxed`, `text-lg`, `text-sm`.
+Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `text-8xl`, `font-bold`, `font-spaceGrotesk`, `tracking-tighter`, `text-xl`, `text-2xl`, `leading-relaxed`, `text-lg`, `text-sm`.
 
 ## Palette and contrast
 

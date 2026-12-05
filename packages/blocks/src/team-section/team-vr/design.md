@@ -23,7 +23,7 @@ Pink-orange VR horizon defines the identity. The section should feel purposeful 
 
 ## Typography
 
-Use a strong team heading, readable names, muted roles, and 10–12px metadata only for tags/status. The source’s concrete type anchors are `tracking-widest`, `text-xs`, `font-bold`, `text-5xl`, `font-spaceGrotesk`, `text-7xl`, `tracking-tight`, `text-2xl`, `font-medium`.
+Use a strong team heading, readable names, muted roles, and 10–12px metadata only for tags/status. The source’s concrete type anchors are `tracking-widest`, `text-xs`, `font-bold`, `font-spaceGrotesk`, `text-7xl`, `tracking-tight`, `text-2xl`, `font-medium`, `text-4xl`.
 
 ## Palette and contrast
 

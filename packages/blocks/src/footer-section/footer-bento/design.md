@@ -22,7 +22,7 @@ Utility bento footer defines the identity. The section should feel purposeful an
 
 ## Typography
 
-Use clear link-group headings, compact links and a brand statement sized to the footer’s role; legal text is smallest but readable. The source’s concrete type anchors are `text-2xl`, `font-bold`, `tracking-tight`, `leading-relaxed`, `text-sm`, `font-semibold`, `text-xs`, `tracking-widest`, `font-medium`.
+Use clear link-group headings, compact links and a brand statement sized to the footer’s role; legal text is smallest but readable. The source’s concrete type anchors are `text-2xl`, `font-bold`, `leading-relaxed`, `text-sm`, `font-semibold`, `text-xs`, `tracking-widest`, `font-medium`.
 
 ## Palette and contrast
 

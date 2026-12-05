@@ -29,7 +29,7 @@ Analytical chart cockpit defines the identity. The section should feel purposefu
 
 ## Typography
 
-Numbers are the display typography; labels remain compact and muted, with descriptions clearly subordinate. The source’s concrete type anchors are `font-dmSans`, `font-bold`, `text-xl`, `tracking-tight`, `text-3xl`, `font-semibold`, `tracking-tighter`, `text-xs`, `font-medium`, `text-sm`.
+Numbers are the display typography; labels remain compact and muted, with descriptions clearly subordinate. The source’s concrete type anchors are `font-dmSans`, `font-bold`, `text-xl`, `text-3xl`, `font-semibold`, `tracking-tighter`, `text-xs`, `font-medium`, `text-sm`.
 
 ## Palette and contrast
 

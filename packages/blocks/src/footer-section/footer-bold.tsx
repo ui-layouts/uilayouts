@@ -4,12 +4,12 @@ export const BoldFooter = () => {
       <div className="max-w-7xl mx-auto px-4 py-20 sm:px-6 lg:px-8 flex flex-col items-center">
         <div className="w-full flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
           <div className="max-w-md">
-            <h2 className="text-3xl font-bold tracking-tight text-pretty mb-6">
+            <h2 className="text-3xl font-bold tracking-[-0.035em] text-pretty mb-6 leading-[1.12]">
               Have a project in mind? Let's build something exceptional.
             </h2>
             <a
               href="mailto:hello@example.com"
-              className="text-lg font-medium border-b-2 border-zinc-900 pb-1 hover:text-zinc-500 hover:border-zinc-500 transition-all"
+              className="text-lg font-medium border-b-2 border-zinc-900 pb-1 hover:text-zinc-500 hover:border-zinc-500 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
             >
               hello@example.com
             </a>
@@ -30,13 +30,13 @@ export const BoldFooter = () => {
                 Social
               </p>
               <nav className="flex flex-col gap-2">
-                <a href="#" className="text-sm font-medium hover:underline">
+                <a href="#" className="text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                   Instagram
                 </a>
-                <a href="#" className="text-sm font-medium hover:underline">
+                <a href="#" className="text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                   Dribbble
                 </a>
-                <a href="#" className="text-sm font-medium hover:underline">
+                <a href="#" className="text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                   LinkedIn
                 </a>
               </nav>
@@ -54,7 +54,7 @@ export const BoldFooter = () => {
             </span>
             <div className="flex gap-8">
               <span className="text-xs  text-zinc-400">001 — 2024</span>
-              <button className="text-xs font-bold uppercase tracking-widest hover:text-zinc-500 transition-colors">
+              <button className="text-xs font-bold uppercase tracking-widest hover:text-zinc-500 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Back to top ↑
               </button>
             </div>
