@@ -17,42 +17,49 @@ void main() {
 }`;
 
 const fragment = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform sampler2D scene;
 uniform vec2 page;
 uniform vec2 origin;
 uniform float radius;
 uniform float strength;
-uniform float launch;
 varying vec2 uv;
 
-void main() {
-  vec2 offset = uv * page - origin;
-  vec2 ellipse = vec2(offset.x, offset.y / .76);
-  float distanceFromCenter = length(ellipse);
-  vec2 normal = normalize(ellipse + vec2(.001));
-  float swell = 11. * sin(3. * atan(normal.y, normal.x) - radius * .009);
-  float width = clamp(min(page.x, page.y) * .25, 105., 190.);
-  // A young wave is shallow at the point of impact. Let its refraction build as it spreads.
-  float sourceGain = mix(smoothstep(0., width * .9, distanceFromCenter), 1., launch);
-  float localStrength = strength * sourceGain;
-  float band = (distanceFromCenter - radius + swell * launch) / width;
-  float height = exp(-band * band);
-  float slope = -1.414 * band * height;
-  float angle = asin(clamp(slope * 1.8, -.85, .85));
-  // As in Liquid Glass, bend the sampling ray according to the curved surface normal.
-  float refraction = tan(angle - asin(sin(angle) / 1.48)) * width * .92 * localStrength;
-  vec2 direction = vec2(normal.x, normal.y * .76);
-  vec2 samplePoint = uv - direction * refraction / page;
-  vec2 spread = direction * abs(slope) * localStrength * 3. / page;
-  vec3 color = vec3(texture2D(scene, samplePoint - spread).r,
-    texture2D(scene, samplePoint).g, texture2D(scene, samplePoint + spread).b);
+// Ease the sampling ray toward the edge before it can repeat border pixels.
+vec2 limitToPage(vec2 point, vec2 shift) {
+  vec2 space = mix(point, page - point, step(vec2(0.), shift));
+  return shift * (1. - exp(-space / max(abs(shift), vec2(.001))));
+}
 
-  float light = dot(direction, normalize(vec2(-.55, -.8)));
-  color += vec3(.045, .060, .079) * height * localStrength;
-  color += vec3(.105, .118, .136) * slope * light * localStrength;
-  color -= vec3(.068, .052, .033) * max(0., -slope) * localStrength;
-  gl_FragColor = vec4(color, 1.);
+void main() {
+  vec2 point = uv * page;
+  vec2 offset = point - origin;
+  float distanceFromCenter = length(vec2(offset.x, offset.y / .76));
+  vec2 direction = offset / max(distanceFromCenter, .001);
+  float width = clamp(min(page.x, page.y) * .25, 105., 190.);
+  float band = (distanceFromCenter - radius) / width;
+  float height = exp(-band * band);
+  float center = distanceFromCenter / width;
+  float originWeight = 1. - exp(-center * center);
+  float slope = band * height;
+
+  // Bound the slope of the displacement so neighboring rays keep their order.
+  // One coordinate for all channels keeps hard image edges together.
+  float bend = width * slope * originWeight * strength * .45;
+  vec2 samplePoint = (point + limitToPage(point, direction * bend)) / page;
+  vec3 color = texture2D(scene, samplePoint).rgb;
+
+  // Catch the light on the forward face of the crest, using the image's own colors.
+  float facing = .5 + .5 * dot(direction, normalize(vec2(-.55, -.8)));
+  float luminance = dot(color, vec3(.2126, .7152, .0722));
+  float reflection = smoothstep(.18, .82, luminance) * max(slope, 0.);
+  float glint = reflection * facing * originWeight * min(strength, 1.) * .22;
+  vec3 reflectedColor = mix(color, vec3(1.), .34);
+  gl_FragColor = vec4(color + (1. - color) * reflectedColor * glint, 1.);
 }`;
 
 function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: number, x: number, y: number) {
@@ -93,16 +100,14 @@ function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: n
   gl.uniform2f(gl.getUniformLocation(program, 'origin'), x, y);
   const radiusUniform = gl.getUniformLocation(program, 'radius');
   const strengthUniform = gl.getUniformLocation(program, 'strength');
-  const launchUniform = gl.getUniformLocation(program, 'launch');
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
 
   return {
     canvas,
-    paint(radius: number, strength: number, launch: number) {
+    paint(radius: number, strength: number) {
       if (gl.isContextLost()) return false;
       gl.uniform1f(radiusUniform, radius);
       gl.uniform1f(strengthUniform, strength);
-      gl.uniform1f(launchUniform, launch);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       return true;
     },
@@ -228,7 +233,7 @@ export function LiquidPageRipple({
         stop();
         return;
       }
-      if (!lens.paint(reach * progress ** 1.18, power, launch)) {
+      if (!lens.paint(reach * progress ** 1.18, power)) {
         paintBackdrop(clientX, clientY);
         return;
       }
@@ -265,8 +270,12 @@ export function LiquidPageRipple({
       const dx = (index % canvas.width + .5) * bounds.width / canvas.width - x;
       const dy = (Math.floor(index / canvas.width) + .5) * bounds.height / canvas.height - y;
       const radius = Math.hypot(dx, dy / .76);
-      return { radius, nx: radius ? dx / radius : 0, ny: radius ? dy / radius : 0 };
+      return { x: dx + x, y: dy + y, radius, nx: radius ? dx / radius : 0, ny: radius ? dy / radius : 0 };
     }) : [];
+    const limitToBounds = (shift: number, point: number, size: number) => {
+      const space = shift < 0 ? point : size - point;
+      return shift * -Math.expm1(-space / Math.max(Math.abs(shift), .001));
+    };
     map.setAttribute('scale', String(opticalStrength));
     layer.style.backdropFilter = field ? 'url("#' + filterId + '")' : '';
     layer.dataset.rippling = '';
@@ -285,18 +294,14 @@ export function LiquidPageRipple({
       const launch = waveLaunch(progress);
       const intensity = launch * (1 - progress ** 4);
       if (context && field && now - lastMap >= 30) {
-        // The height profile's slope bends the sampling ray, as in Liquid Glass.
-        samples.forEach(({ radius, nx, ny }, index) => {
-          const swell = 11 * Math.sin(3 * Math.atan2(ny / .76, nx) - front * .009);
-          const phase = (radius - front + swell * launch) / band;
-          const slope = -1.414 * phase * Math.exp(-phase * phase);
-          const angle = Math.asin(Math.max(-.85, Math.min(.85, slope * 1.8)));
-          const ray = Math.tan(angle - Math.asin(Math.sin(angle) / 1.48)) * intensity;
-          const sourceGain = launch + (1 - launch) * easeInOut(radius / (band * .9));
-          const offset = ray * sourceGain * band * .92 / 72;
+        samples.forEach(({ x, y, radius, nx, ny }, index) => {
+          const phase = (radius - front) / band;
+          const center = radius / band;
+          const originWeight = 1 - Math.exp(-center * center);
+          const bend = band * phase * Math.exp(-phase * phase) * originWeight * intensity * opticalStrength / 160;
           const pixel = index * 4;
-          field.data[pixel] = 127.5 + nx * offset * 255;
-          field.data[pixel + 1] = 127.5 + ny * offset * 255;
+          field.data[pixel] = 127.5 + limitToBounds(nx * bend, x, bounds.width) / opticalStrength * 255;
+          field.data[pixel + 1] = 127.5 + limitToBounds(ny * bend, y, bounds.height) / opticalStrength * 255;
           field.data[pixel + 3] = 255;
         });
         context.putImageData(field, 0, 0);
@@ -306,9 +311,9 @@ export function LiquidPageRipple({
       // The wide highlight and soft shadow remain visible on browsers without SVG backdrop filters.
       const inner = Math.max(0, front - band * .95);
       const light = Math.max(inner, front - band * .32);
-      layer.style.backgroundImage = 'radial-gradient(circle at ' + x + 'px ' + y + 'px, transparent ' +
-        inner + 'px, rgba(235, 248, 255,' + intensity * .24 + ') ' + light +
-        'px, rgba(131, 163, 177,' + intensity * .18 + ') ' + (front + band * .27) +
+      layer.style.backgroundImage = 'radial-gradient(ellipse ' + band + 'px ' + band * .76 + 'px at ' + x + 'px ' + y + 'px, transparent ' +
+        inner + 'px, rgba(235, 248, 255,' + intensity * .12 + ') ' + light +
+        'px, rgba(131, 163, 177,' + intensity * .08 + ') ' + (front + band * .27) +
         'px, transparent ' + (front + band) + 'px)';
       frame.current = requestAnimationFrame(tick);
     };
