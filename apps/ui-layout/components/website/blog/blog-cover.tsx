@@ -107,6 +107,7 @@ const covers: Record<string, string | StaticImageData> = {
   'mdx-code-tabs-nextjs': '/blog/covers/mdx-code-tabs-nextjs.svg',
   'react-multi-language-code-tabs': '/blog/covers/react-multi-language-code-tabs.svg',
   'animated-gradient-border-css-react': '/blog/covers/animated-gradient-border-css-react.svg',
+  'frosted-glass-card-react': '/blog/covers/liquid-glass.svg',
   'liquid-glass-react': '/blog/covers/liquid-glass.svg',
   'mac-genie-animation': '/blog/covers/mac-genie.svg',
   'progressive-blur-css': '/blog/covers/progressive-blur.svg',

@@ -2071,80 +2071,215 @@
     {
       "name": "liquid-glass",
       "type": "registry:component",
+      "title": "Liquid Glass",
+      "description": "A glass surface that bends the image behind its rounded edges.",
+      "dependencies": [
+        "motion"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
           "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass-logo-lens",
+      "type": "registry:component",
+      "title": "Liquid Glass logo lens",
+      "description": "Drag a clear circular lens across the UI Layouts wordmark.",
+      "dependencies": [
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/liquid-glass/logo-lens.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "liquid-glass-weather",
+      "name": "liquid-glass-tide-card",
       "type": "registry:component",
+      "title": "Liquid Glass tide card",
+      "description": "Move a refractive tide card across a photograph of water.",
+      "dependencies": [
+        "motion"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
-          "path": "./registry/components/liquid-glass/weather-liquid.tsx",
-          "type": "registry:component"
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
         },
         {
-          "path": "./components/ui/liquid-glass.tsx",
+          "path": "./registry/components/liquid-glass/tide-card.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "liquid-glass-mobile-icons",
+      "name": "liquid-glass-landscape-icons",
       "type": "registry:component",
+      "title": "Liquid Glass landscape icons",
+      "description": "Drag two glass icons across a landscape and release them to spring back.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
-          "path": "./registry/components/liquid-glass/mobile-icons-liquid.tsx",
-          "type": "registry:component"
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
         },
         {
-          "path": "./components/ui/liquid-glass.tsx",
+          "path": "./registry/components/liquid-glass/landscape-icons.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "liquid-glass-notification",
+      "name": "liquid-glass-photo-controls",
       "type": "registry:component",
+      "title": "Liquid Glass photo controls",
+      "description": "Navigate a three-photo gallery with a refractive glass pager.",
+      "dependencies": [
+        "motion"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
-          "path": "./registry/components/liquid-glass/notification.tsx",
-          "type": "registry:component"
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui"
         },
         {
-          "path": "./components/ui/liquid-glass.tsx",
+          "path": "./registry/components/liquid-glass/photo-controls.tsx",
           "type": "registry:component"
         }
       ]
     },
     {
-      "name": "liquid-glass-sidebar-menu",
+      "name": "glassmorphism",
       "type": "registry:component",
+      "title": "Glassmorphism",
+      "description": "A frosted glass panel with adjustable blur, highlights, drag and expansion.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
-          "path": "./registry/components/liquid-glass/sidebar-menu.tsx",
-          "type": "registry:component"
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism-sidebar-menu",
+      "type": "registry:component",
+      "title": "Glassmorphism sidebar menu",
+      "description": "A navigation sidebar inside a frosted glass panel.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
         },
         {
-          "path": "./components/ui/liquid-glass.tsx",
+          "path": "./registry/components/glassmorphism/sidebar-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism-weather",
+      "type": "registry:component",
+      "title": "Glassmorphism weather",
+      "description": "A weather forecast in a translucent glass card.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/glassmorphism/weather.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism-mobile-icons",
+      "type": "registry:component",
+      "title": "Glassmorphism mobile icons",
+      "description": "A collection of mobile controls set in frosted glass.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/glassmorphism/mobile-icons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism-notification",
+      "type": "registry:component",
+      "title": "Glassmorphism notification",
+      "description": "A notification with a thumbnail and expandable frosted surface.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "./registry/components/glassmorphism/notification.tsx",
           "type": "registry:component"
         }
       ]

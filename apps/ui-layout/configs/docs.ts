@@ -33,24 +33,18 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
     ],
   },
   {
+    href: '/components/glassmorphism',
+    name: 'Glassmorphism',
+    key: DOCS_CATEGORY_KEY.glassmorphism,
+    group: DOCS_CATEGORY_GROUP.AppleUI,
+    tags: ['glassmorphism', 'frosted glass', 'sidebar', 'weather', 'mobile icons', 'notification'],
+  },
+  {
     href: '/components/liquid-glass',
-    name: 'Liquid-Glass',
+    name: 'Liquid Glass',
     key: DOCS_CATEGORY_KEY['liquid-glass'],
     group: DOCS_CATEGORY_GROUP.AppleUI,
-    tags: [
-      'Liquid-Glass',
-      'liquid glass',
-      'liquid glass component',
-      'liquid glass card',
-      'liquid glass weather',
-      'liquid glass weather component',
-      'liquid glass notification',
-      'liquid glass notification component',
-      'liquid glass mobile icons',
-      'liquid glass mobile icons component',
-      'liquid glass sidebar menu',
-      'liquid glass sidebar menu component',
-    ],
+    tags: ['liquid glass', 'refraction', 'logo lens', 'tide card', 'landscape icons', 'photo controls'],
   },
   {
     href: '/components/swapy',
@@ -1047,6 +1041,16 @@ const imageTrailPreviews = [
   { variant: 'motion-innerscape', name: 'innerscape', title: 'Innerscape' },
 ] as const;
 
+// Use the site's local artwork in previews. Installed examples default to the hosted artwork.
+function liquidGlassPreview(load: () => Promise<{
+  default: React.ComponentType<{ assetBase?: string }>;
+}>) {
+  return React.lazy(async () => {
+    const { default: Demo } = await load();
+    return { default: () => React.createElement(Demo, { assetBase: '/image-effects' }) };
+  });
+}
+
 export const AllComponents: IAllComponents[] = [
   {
     category: DOCS_CATEGORY_KEY['iphone-duo'],
@@ -1081,83 +1085,133 @@ export const AllComponents: IAllComponents[] = [
     tags: ['iphone', 'foldable', 'threejs', '3d'],
   },
   {
-    category: DOCS_CATEGORY_KEY['liquid-glass'],
-    title: humanize(COMPONENT_KEYS.LIQUID_GLASS_SIDEBAR_MENU),
-    slug: 'liquid-glass/sidebar-menu',
-    description: 'LIQUID GLASS SIDEBAR MENU component with liquid-like animations',
+    category: 'liquid-glass',
+    title: 'Logo lens',
+    slug: 'liquid-glass/logo-lens',
+    description: 'A movable glass lens over a logo.',
     href: '/components/liquid-glass',
-    componentName: COMPONENT_KEYS.LIQUID_GLASS_SIDEBAR_MENU,
-    filesrc: require('../registry/components/liquid-glass/sidebar-menu.tsx?raw'),
-    iframeSrc: 'live-components/liquid-glass-sidebar-menu',
-    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/sidebar-menu')),
-    tags: [
-      'liquid-glass',
-      'liquid glass',
-      'liquid glass component',
-      'reactjs liquid glass components',
-      'nextjs liquid glass components',
+    componentName: 'liquid-glass-logo-lens',
+    filesrc: require('../registry/components/liquid-glass/logo-lens.tsx?raw'),
+    filesArray: [
+      { name: 'logo-lens.tsx', filesrc: require('../registry/components/liquid-glass/logo-lens.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
     ],
+    iframeSrc: 'live-components/liquid-glass-logo-lens',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/logo-lens')),
+    tags: ['liquid glass', 'controls'],
   },
-
   {
     category: 'liquid-glass',
-    title: humanize(COMPONENT_KEYS.LIQUID_GLASS_MOBILE_ICONS),
-    slug: 'liquid-glass/mobile-icons',
-    description: 'LIQUID GLASS MOBILE ICONS component with liquid-like animations',
+    title: 'Tide card',
+    slug: 'liquid-glass/tide-card',
+    description: 'A tide card with a refractive glass surface.',
     href: '/components/liquid-glass',
-    componentName: COMPONENT_KEYS.LIQUID_GLASS_MOBILE_ICONS,
-    filesrc: require('../registry/components/liquid-glass/mobile-icons-liquid.tsx?raw'),
-    iframeSrc: 'live-components/liquid-glass-mobile-icons',
-    componentSrc: React.lazy(
-      () => import('@/registry/components/liquid-glass/mobile-icons-liquid')
-    ),
-    tags: [
-      'liquid-glass',
-      'liquid glass',
-      'liquid glass component',
-      'reactjs liquid glass components',
-      'nextjs liquid glass components',
+    componentName: 'liquid-glass-tide-card',
+    filesrc: require('../registry/components/liquid-glass/tide-card.tsx?raw'),
+    filesArray: [
+      { name: 'tide-card.tsx', filesrc: require('../registry/components/liquid-glass/tide-card.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
     ],
+    iframeSrc: 'live-components/liquid-glass-tide-card',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/tide-card')),
+    tags: ['liquid glass', 'controls'],
   },
-
   {
     category: 'liquid-glass',
-    title: humanize(COMPONENT_KEYS.LIQUID_GLASS_WEATHER),
-    slug: 'liquid-glass/weather',
-    description: 'LIQUID GLASS WEATHER component with liquid-like animations',
+    title: 'Landscape icons',
+    slug: 'liquid-glass/landscape-icons',
+    description: 'Landscape icons built with Liquid Glass.',
     href: '/components/liquid-glass',
-    componentName: COMPONENT_KEYS.LIQUID_GLASS_WEATHER,
-    filesrc: require('../registry/components/liquid-glass/weather-liquid.tsx?raw'),
-    iframeSrc: 'live-components/liquid-glass-weather',
-    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/weather-liquid')),
-    tags: [
-      'liquid-glass',
-      'liquid glass',
-      'liquid glass component',
-      'reactjs liquid glass components',
-      'nextjs liquid glass components',
+    componentName: 'liquid-glass-landscape-icons',
+    filesrc: require('../registry/components/liquid-glass/landscape-icons.tsx?raw'),
+    filesArray: [
+      { name: 'landscape-icons.tsx', filesrc: require('../registry/components/liquid-glass/landscape-icons.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
     ],
+    iframeSrc: 'live-components/liquid-glass-landscape-icons',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/landscape-icons')),
+    tags: ['liquid glass', 'controls'],
   },
-
   {
     category: 'liquid-glass',
-    title: humanize(COMPONENT_KEYS.LIQUID_GLASS_NOTIFICATION),
-    slug: 'liquid-glass/notification',
-    description: 'LIQUID GLASS NOTIFICATION component with liquid-like animations',
+    title: 'Photo controls',
+    slug: 'liquid-glass/photo-controls',
+    description: 'Photo controls built with Liquid Glass.',
     href: '/components/liquid-glass',
-    componentName: COMPONENT_KEYS.LIQUID_GLASS_NOTIFICATION,
-    filesrc: require('../registry/components/liquid-glass/notification.tsx?raw'),
-    iframeSrc: 'live-components/liquid-glass-notification',
-    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/notification')),
-    tags: [
-      'liquid-glass',
-      'liquid glass',
-      'liquid glass component',
-      'reactjs liquid glass components',
-      'nextjs liquid glass components',
+    componentName: 'liquid-glass-photo-controls',
+    filesrc: require('../registry/components/liquid-glass/photo-controls.tsx?raw'),
+    filesArray: [
+      { name: 'photo-controls.tsx', filesrc: require('../registry/components/liquid-glass/photo-controls.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
     ],
+    iframeSrc: 'live-components/liquid-glass-photo-controls',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/photo-controls')),
+    tags: ['liquid glass', 'controls'],
   },
-
+  {
+    category: 'glassmorphism',
+    title: 'Sidebar menu',
+    slug: 'glassmorphism/sidebar-menu',
+    description: 'Sidebar menu with frosted Glassmorphism panels.',
+    href: '/components/glassmorphism',
+    componentName: COMPONENT_KEYS.GLASSMORPHISM_SIDEBAR_MENU,
+    filesrc: require('../registry/components/glassmorphism/sidebar-menu.tsx?raw'),
+    filesArray: [
+      { name: 'sidebar-menu.tsx', filesrc: require('../registry/components/glassmorphism/sidebar-menu.tsx?raw') },
+      { name: 'glassmorphism.tsx', filesrc: require('../components/ui/glassmorphism.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glassmorphism-sidebar-menu',
+    componentSrc: React.lazy(() => import('@/registry/components/glassmorphism/sidebar-menu')),
+    tags: ['glassmorphism', 'frosted glass'],
+  },
+  {
+    category: 'glassmorphism',
+    title: 'Mobile icons',
+    slug: 'glassmorphism/mobile-icons',
+    description: 'Mobile icons with frosted Glassmorphism panels.',
+    href: '/components/glassmorphism',
+    componentName: COMPONENT_KEYS.GLASSMORPHISM_MOBILE_ICONS,
+    filesrc: require('../registry/components/glassmorphism/mobile-icons.tsx?raw'),
+    filesArray: [
+      { name: 'mobile-icons.tsx', filesrc: require('../registry/components/glassmorphism/mobile-icons.tsx?raw') },
+      { name: 'glassmorphism.tsx', filesrc: require('../components/ui/glassmorphism.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glassmorphism-mobile-icons',
+    componentSrc: React.lazy(() => import('@/registry/components/glassmorphism/mobile-icons')),
+    tags: ['glassmorphism', 'frosted glass'],
+  },
+  {
+    category: 'glassmorphism',
+    title: 'Weather',
+    slug: 'glassmorphism/weather',
+    description: 'Weather with frosted Glassmorphism panels.',
+    href: '/components/glassmorphism',
+    componentName: COMPONENT_KEYS.GLASSMORPHISM_WEATHER,
+    filesrc: require('../registry/components/glassmorphism/weather.tsx?raw'),
+    filesArray: [
+      { name: 'weather.tsx', filesrc: require('../registry/components/glassmorphism/weather.tsx?raw') },
+      { name: 'glassmorphism.tsx', filesrc: require('../components/ui/glassmorphism.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glassmorphism-weather',
+    componentSrc: React.lazy(() => import('@/registry/components/glassmorphism/weather')),
+    tags: ['glassmorphism', 'frosted glass'],
+  },
+  {
+    category: 'glassmorphism',
+    title: 'Notification',
+    slug: 'glassmorphism/notification',
+    description: 'Notification with frosted Glassmorphism panels.',
+    href: '/components/glassmorphism',
+    componentName: COMPONENT_KEYS.GLASSMORPHISM_NOTIFICATION,
+    filesrc: require('../registry/components/glassmorphism/notification.tsx?raw'),
+    filesArray: [
+      { name: 'notification.tsx', filesrc: require('../registry/components/glassmorphism/notification.tsx?raw') },
+      { name: 'glassmorphism.tsx', filesrc: require('../components/ui/glassmorphism.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glassmorphism-notification',
+    componentSrc: React.lazy(() => import('@/registry/components/glassmorphism/notification')),
+    tags: ['glassmorphism', 'frosted glass'],
+  },
   {
     category: DOCS_CATEGORY_KEY['color-picker'],
     componentName: COMPONENT_KEYS.DEFAULT_COLOR_PICKER,

@@ -1,43 +1,36 @@
 export const metadata = {
-  title: "Liquid Glass",
-  description: "Create a React glass surface with SVG displacement, backdrop blur, and edge lighting. Preview and tune the effect.",
-  keywords: [
-    "Liquid glass component",
-    "Glassmorphism effect",
-    "Glass UI component",
-    "Frosted glass effect",
-    "Backdrop blur-sm component",
-    "Glass morphism design",
-    "Transparent glass UI",
-    "Modern glass effect",
-    "CSS glass component",
-    "Figma Glassmorphism Effect",
-    "Apple Vision Pro Glassmorphism Effect",
-    "Glass card component",
-    "Blurred glass effect",
-    "Glass overlay component",
-    "Liquid glass design",
-    "Glass aesthetic UI",
-    "Translucent component",
-    "Glass panel effect",
-    "Modern UI glass",
-    "Glass background effect",
-    "CSS backdrop filter",
-    "Glass surface component",
-    "Frosted UI element",
-    "Glass texture effect",
-    "Liquid interface design",
-    "Glass material design",
-    "Transparent overlay",
-    "Glass blur-sm effect",
-    "Modern glassmorphism",
-    "CSS glass filter",
-    "Glass animation effect",
-    "Contemporary glass UI"
-  ],
+  title: 'Liquid Glass',
+  description: 'A rounded glass surface that bends the backdrop along its edges.',
+  keywords: ['liquid glass', 'refraction', 'logo lens', 'React', 'photo controls'],
 };
 
-<ComponentCodePreview name='liquid-glass-sidebar-menu' jsonName='liquid-glass-sidebar-menu.json' isFitheight/>
+Liquid Glass bends the content behind its rounded edges. Drag a lens across a logo or photograph to see the edge shift the backdrop.
+
+## Logo lens
+
+Drag the lens across the UI Layouts wordmark to see its edges shift beneath the glass. With the lens focused, use the arrow keys to move it and Home to reset it.
+
+<ComponentCodePreview name='liquid-glass-logo-lens' jsonName='liquid-glass-logo-lens' isFit />
+
+## Tide card
+
+Drag the tide card over the water, then release it to return it to its starting position.
+
+<ComponentCodePreview name='liquid-glass-tide-card' jsonName='liquid-glass-tide-card' isFit />
+
+## Landscape icons
+
+Drag the Home and Camera icons across the landscape to see the same clear lens bend the backdrop. Both spring back when released.
+
+<ComponentCodePreview name='liquid-glass-landscape-icons' jsonName='liquid-glass-landscape-icons' isFit />
+
+## Photo controls
+
+Use the centered previous and next buttons to change photos. With either button focused, you can also use the left and right arrow keys.
+
+<ComponentCodePreview name='liquid-glass-photo-controls' jsonName='liquid-glass-photo-controls' isFit />
+
+The original frosted sidebar, weather widgets, mobile icons and notifications are available under [Glassmorphism](/components/glassmorphism).
 
 ## Installation
 
@@ -68,35 +61,40 @@ npm install motion
 </TabsContent>
 </Tabs>
 
+## Usage
 
-## Props
+With the UI Layouts CLI, import from `@/components/uilayouts/liquid-glass`. The example below uses the shadcn install path, `@/components/ui/liquid-glass`.
 
-| Prop            | Type      | Default | Description                                                                 |
-| --------------- | --------- | ------- | --------------------------------------------------------------------------- |
-| children        | ReactNode | -       | The content to be wrapped inside the liquid glass card                     |
-| className       | string    | ''      | Additional CSS classes to apply to the card wrapper                        |
-| draggable       | boolean   | false   | Enable drag functionality with elastic bounce-back animation              |
-| expandable      | boolean   | false   | Enable click-to-expand functionality with smooth size transitions         |
-| width           | string    | -       | Initial/collapsed width (e.g., '200px', '100%', 'auto')                   |
-| height          | string    | -       | Initial/collapsed height (e.g., '120px', 'auto')                          |
-| expandedWidth   | string    | -       | Width when expanded (falls back to width or 'auto' if not provided)       |
-| expandedHeight  | string    | -       | Height when expanded (falls back to height or 'auto' if not provided)     |
-| blurIntensity   | string    | 'sm'    | Backdrop blur strength: 'sm', 'md', 'lg', 'xl'                           |
-| borderRadius    | string    | '32px'  | Custom border radius for the glass card                                   |
-| glowIntensity   | string    | 'sm'    | Outer glow effect: 'none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'           |
-| shadowIntensity | string    | 'md'    | Inner shadow depth: 'none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'          |
-| ...props        | object    | -       | Any additional props are passed through to the root element 
+```tsx
+'use client';
+import { useRef } from 'react';
+import { LiquidGlass } from '@/components/ui/liquid-glass';
 
-## Example
+export function GlassSurface({ src }: { src: string }) {
+  const photo = useRef<HTMLImageElement>(null);
+  return (
+    <div style={{ position: 'relative' }}>
+      <img ref={photo} src={src} alt="" style={{ width: '100%', display: 'block' }} />
+      <div style={{ position: 'absolute', inset: '20%' }}>
+        <LiquidGlass backdropImage={photo} borderRadius="24px" width="100%" height="100%" />
+      </div>
+    </div>
+  );
+}
+```
 
-### Weather 
+| Prop | Purpose |
+| --- | --- |
+| `borderRadius` | Shape of the glass surface, such as `"50%"` for a circle or `"999px"` for a pill. |
+| `refraction` | Strength of the optical displacement, from 0 to 3. Defaults to 1.15. |
+| `bevel` | Width of the curved rim relative to the shorter side. Defaults to 0.16. |
+| `frost` | Blur radius in CSS pixels. Use zero for clear glass. |
+| `backdropImage` | Optional ref to an underlying centered, cover-fit image. This enables a pixel-sampled lens across browsers. The image must be same-origin or permit canvas access. |
+| `width`, `height`, `className`, `style` | Size and placement of the surface. |
+| `dragWithin` | Pass a ref to the scene to keep the draggable lens inside it. |
+| `draggable`, `expandable` | Enable elastic dragging or click-to-expand sizing with `expandedWidth` and `expandedHeight`. |
+| `glowIntensity`, `shadowIntensity`, `blurIntensity` | Outer shadow, rim highlights and preset blur levels. An explicit `frost` takes precedence over the blur preset. |
 
-<ComponentCodePreview name='liquid-glass-weather' jsonName='liquid-glass-weather.json' isFitheight/>
+With `backdropImage`, the WebGL shader samples the photograph under the control and bends its colors along the curved rim. Pressing the control distorts the image near the pointer. A Canvas 2D renderer supplies image refraction when WebGL is unavailable. Without an accessible image, the component uses the browser’s backdrop filter.
 
-### Mobile Icons 
-
-<ComponentCodePreview name='liquid-glass-mobile-icons' jsonName='liquid-glass-mobile-icons.json' isFitheight/>
-
-### Notification
-
-<ComponentCodePreview name='liquid-glass-notification' jsonName='liquid-glass-notification.json' isFitheight/>
+[Glass icon study](https://github.com/phileeppov/glass) · [WebGPU refraction study](https://github.com/jeantimex/glass-effect-webgpu)

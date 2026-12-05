@@ -2,7 +2,7 @@ import { noIndexMetadata } from '@/lib/seo';
 
 export const metadata = noIndexMetadata;
 
-import NotificationLiquid from '@/registry/components/liquid-glass/notification';
+import GlassNotification from '@/registry/components/glassmorphism/notification';
 // import * as SwitchPrimitive from '@radix-ui/react-switch';
 import React from 'react';
 
@@ -17,7 +17,7 @@ function page() {
         <h1 className='text-5xl'>hello</h1>
         <h1 className='xl:block hidden'>Test Heading</h1>
       </div>
-      <NotificationLiquid />
+      <GlassNotification />
     </div>
   );
 }

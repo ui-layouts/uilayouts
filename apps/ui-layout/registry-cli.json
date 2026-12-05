@@ -451,13 +451,40 @@
     {
       "name": "liquid-glass",
       "type": "registry:component",
+      "title": "Liquid Glass",
+      "description": "A glass surface that bends the image behind its rounded edges.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
       "devDependencies": [],
-      "dependencies": ["motion"],
       "registryDependencies": [],
       "files": [
         {
           "path": "./components/ui/liquid-glass.tsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "components/uilayouts/liquid-glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glassmorphism",
+      "type": "registry:component",
+      "title": "Glassmorphism",
+      "description": "A frosted glass panel with adjustable blur, highlights, drag and expansion.",
+      "dependencies": [
+        "motion",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/glassmorphism.tsx",
+          "type": "registry:ui",
+          "target": "components/uilayouts/glassmorphism.tsx"
         }
       ]
     },

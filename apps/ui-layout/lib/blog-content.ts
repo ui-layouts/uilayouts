@@ -1,6 +1,7 @@
 import 'server-only';
 
 export const blogContent = {
+  'frosted-glass-card-react': () => import('@/content/blog/frosted-glass-card-react.mdx'),
   'liquid-glass-react': () => import('@/content/blog/liquid-glass-react.mdx'),
   'mac-genie-animation': () => import('@/content/blog/mac-genie-animation.mdx'),
   'progressive-blur-css': () => import('@/content/blog/progressive-blur-css.mdx'),

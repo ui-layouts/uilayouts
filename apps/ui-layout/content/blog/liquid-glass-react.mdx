@@ -1,42 +1,45 @@
 import { LiquidGlassFlow } from '@/components/website/blog/liquid-glass-flow';
 import { LiquidGlassPlayground } from '@/components/website/blog/liquid-glass-playground';
 
-We built Liquid Glass so a control could pick up the image behind it and still keep its icon legible. Try the effect on a single surface, then see how the layers fit together.
+Look at the white surf where it crosses the rim of the panel below. The Liquid Glass lens bends the shoreline while the icon and label stay sharp.
 
 ## Change the values
 
-Switch between **Frosted** and **Liquid glass** over the same backdrop. Change the blur, edge highlight, or radius to see what each prop does. The JSX updates alongside the preview. Browsers without backdrop-filter support get an opaque fill so the label stays readable.
+Switch between **Frosted** and **Liquid glass** to see both materials over the same photograph. In Liquid Glass, move refraction from zero to three. Watch the rim as you change the corner radius. In Frosted, use the edge highlight to give the blurred panel a sharper outline.
 
 <LiquidGlassPlayground />
 
-## Understand the three visual layers
+## Connect the photograph to the lens
+
+Use the same image element for the visible backdrop and the lens source. Give the photograph a centered, cover-sized box so the pixels sampled by the lens line up with the shoreline around it.
+
+```tsx
+'use client';
+
+import { useRef } from 'react';
+import { LiquidGlass } from '@/components/ui/liquid-glass';
+
+export function ShorelineLens() {
+  const photo = useRef<HTMLImageElement>(null);
+  return (
+    <div className="relative isolate grid h-64 place-items-center overflow-hidden">
+      <img ref={photo} src="/shoreline.webp" alt="" className="absolute inset-0 size-full object-cover" />
+      <LiquidGlass backdropImage={photo} refraction={1.3} borderRadius="32px" className="px-8 py-6">
+        <span className="rounded bg-black/70 px-2 py-1 text-white">High tide</span>
+      </LiquidGlass>
+    </div>
+  );
+}
+```
+
+Replace `/shoreline.webp` with a photograph from your site. The example uses an empty alt because the photo serves as decoration. Give the image an informative description when it carries meaning of its own.
+
+## Follow a line through the glass
 
 <LiquidGlassFlow />
 
-Start with a backdrop that has a clear edge. The **bend** layer blurs it, then uses red and green channels from an SVG noise map to shift pixels horizontally and vertically. The **face** casts a soft shadow around the control. The **edge** adds an inset highlight along the same radius. The icon sits above all three layers and stays sharp.
+The lens calculates how far each sample lies from the rounded edge. The bevel sets the width of the curved area and refraction controls how far it shifts a sample. The surface picks up the color from that position in the photo. The component renders the photograph with WebGL when available and can sample it with Canvas 2D as a fallback.
 
-In the filter, `scale='0'` leaves the pixels where they are. Increasing `scale` lets the same noise map push them farther.
+The label is a child rendered above the lens. Check its contrast over the brightest and darkest parts of your photo, especially for a draggable control.
 
-```tsx
-<feTurbulence
-  type='fractalNoise'
-  baseFrequency='0.003 0.007'
-  numOctaves='1'
-  result='turbulence'
-/>
-<feDisplacementMap
-  in='SourceGraphic'
-  in2='turbulence'
-  scale='200'
-  xChannelSelector='R'
-  yChannelSelector='G'
-/>
-```
-
-## Why choose liquid glass?
-
-A solid fill gives controls predictable contrast. Frosted glass softens the detail behind a label. We added displacement because we wanted the backdrop to take part in the effect. A line changes direction as it passes through the surface, while the inset highlight makes the rim visible over both light and dark areas. The same layer stack can follow a circle or a rectangular card by changing the radius.
-
-## Explore the component
-
-[Explore Liquid Glass](/components/liquid-glass) for the source, installation instructions, and the full set of examples.
+[Explore the Liquid Glass examples and source](/components/liquid-glass). For the blur and inset highlights used in notification cards, see [Glassmorphism](/components/glassmorphism).

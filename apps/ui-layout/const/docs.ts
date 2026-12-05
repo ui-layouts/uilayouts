@@ -17,6 +17,7 @@ export const DOCS_CATEGORY_GROUP = {
 export const DOCS_CATEGORY_KEY = {
   'iphone-duo': 'iphone-duo',
   'liquid-glass': 'liquid-glass',
+  glassmorphism: 'glassmorphism',
   'color-picker': 'color-picker',
   buttons: 'buttons',
   noise: 'noise',
@@ -98,10 +99,10 @@ export const COMPONENT_KEYS = {
   IPHONE_DUO_SLIDER: 'iphone-duo-slider',
   // Default category
   MAC_GENIE: 'mac-genie',
-  LIQUID_GLASS_SIDEBAR_MENU: 'liquid-glass-sidebar-menu',
-  LIQUID_GLASS_MOBILE_ICONS: 'liquid-glass-mobile-icons',
-  LIQUID_GLASS_WEATHER: 'liquid-glass-weather',
-  LIQUID_GLASS_NOTIFICATION: 'liquid-glass-notification',
+  GLASSMORPHISM_SIDEBAR_MENU: 'glassmorphism-sidebar-menu',
+  GLASSMORPHISM_MOBILE_ICONS: 'glassmorphism-mobile-icons',
+  GLASSMORPHISM_WEATHER: 'glassmorphism-weather',
+  GLASSMORPHISM_NOTIFICATION: 'glassmorphism-notification',
   DRAG_ITEMS: 'drag-items',
   CARD_GLOBE_DEFAULT: 'card-globe-default',
   CARD_GLOBE_WHITE: 'card-globe-white',
