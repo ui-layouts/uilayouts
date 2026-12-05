@@ -57,7 +57,7 @@
   box-sizing: border-box;
   background: var(--panel-shell);
   box-shadow: var(--panel-rim);
-  --shell-radius: 12px;
+  --shell-radius: var(--site-surface-radius);
   --control-radius: max(0px, var(--shell-radius) - var(--shell-inset));
   border-radius: var(--shell-radius);
 }
@@ -82,7 +82,7 @@
 .toolbar a:focus-visible,
 .manager:focus-within,
 .drawer :focus-visible {
-  outline: 2px solid #4164ff;
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 .launcher {
@@ -208,7 +208,7 @@
   .toolbar .pager :is(a, button:enabled):hover,
   .launcher:hover > span,
   .toolbar .pro:hover {
-    background: color-mix(in srgb, var(--foreground) 2.5%, var(--background));
+    background: var(--site-control-hover);
   }
 }
 .overlay {
@@ -225,10 +225,11 @@
   flex-direction: column;
   width: min(280px, calc(100% - 28px));
   padding-block: 10px 14px;
-  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--site-overlay-radius);
   background: var(--background);
   color: var(--foreground);
-  box-shadow: 0 8px 32px #0002, 0 1px 8px #0001;
+  box-shadow: var(--site-overlay-shadow);
 }
 .drawerHeader {
   display: flex;
@@ -396,7 +397,7 @@
 }
 
 
-.drawer { --nav-size: 37px; --shell-inset: 5px; }
+.drawer { --nav-size: var(--site-control-size); --shell-inset: 5px; }
 @media (max-width: 500px) {
   .drawer { --nav-size: 30px; }
 }

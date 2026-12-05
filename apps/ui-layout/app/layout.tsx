@@ -165,7 +165,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       >
         <Analytics />
         <Progressbar>
-          <ThemeProvider attribute='class'>
+          <ThemeProvider attribute='class' defaultTheme='light'>
             <div className='isolate min-h-screen' vaul-drawer-wrapper=''>
               {/* <SocialShareModal /> */}
               {children}
