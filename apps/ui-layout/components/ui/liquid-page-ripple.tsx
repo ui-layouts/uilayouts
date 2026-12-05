@@ -141,6 +141,52 @@ function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: n
   };
 }
 
+function restoreSnapshotFontSizes(source: Element, snapshot: Element) {
+  if (source.localName !== snapshot.localName || !(snapshot instanceof HTMLElement)) return;
+  snapshot.style.fontSize = getComputedStyle(source).fontSize;
+
+  // The snapshot library inserts style elements for pseudo-elements and embedded fonts.
+  const layoutChildren = (parent: ParentNode) =>
+    Array.from(parent.children).filter(child =>
+      child.localName !== 'style' && !child.hasAttribute('data-page-ripple-overlay')
+    );
+  const originals = layoutChildren(source.shadowRoot ?? source);
+  const copies = layoutChildren(snapshot);
+  if (originals.length !== copies.length) return;
+  originals.forEach((child, index) => restoreSnapshotFontSizes(child, copies[index]));
+}
+
+async function capturePage(host: HTMLElement, width: number, height: number, backgroundColor: string) {
+  const { toSvg } = await import('html-to-image');
+  await document.fonts.ready;
+  const snapshot = await toSvg(host, {
+    width, height,
+    style: { margin: '0', transform: 'none' },
+    filter: node => !(node instanceof Element && node.hasAttribute('data-page-ripple-overlay')),
+  });
+
+  // html-to-image rounds down computed font sizes when copying styles in Chromium.
+  const markup = decodeURIComponent(snapshot.slice(snapshot.indexOf(',') + 1));
+  const documentCopy = new DOMParser().parseFromString(markup, 'image/svg+xml');
+  const content = documentCopy.querySelector('foreignObject')?.firstElementChild;
+  if (!content) throw new Error('Could not capture the ripple surface');
+  restoreSnapshotFontSizes(host, content);
+  const image = new Image();
+  image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(documentCopy));
+  await image.decode();
+
+  const resolution = Math.min(window.devicePixelRatio || 1, 2048 / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(width * resolution));
+  canvas.height = Math.max(1, Math.round(height * resolution));
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Could not create the ripple snapshot canvas');
+  context.fillStyle = backgroundColor;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 interface LiquidPageRippleProps extends ComponentPropsWithoutRef<'div'> {
   /** Time for the wave to cross the surface, in milliseconds. */
   duration?: number;
@@ -210,21 +256,12 @@ export function LiquidPageRipple({
     const y = clampUnit((clientY - bounds.top) / bounds.height) * height;
     let lens: ReturnType<typeof createRefractiveWave>;
     try {
-      const { toCanvas } = await import('html-to-image');
-      const resolution = Math.min(window.devicePixelRatio || 1, 2048 / Math.max(width, height));
       let backdrop: HTMLElement = host;
       while (backdrop.parentElement && !getComputedStyle(backdrop).backgroundColor.startsWith('rgb(')) {
         backdrop = backdrop.parentElement;
       }
       const color = getComputedStyle(backdrop).backgroundColor;
-      const scene = await toCanvas(host, {
-        width, height, pixelRatio: 1,
-        canvasWidth: Math.max(1, Math.round(width * resolution)),
-        canvasHeight: Math.max(1, Math.round(height * resolution)),
-        backgroundColor: color.startsWith('rgb(') ? color : '#fff',
-        style: { margin: '0', transform: 'none' },
-        filter: node => !(node instanceof Element && node.hasAttribute('data-page-ripple-overlay')),
-      });
+      const scene = await capturePage(host, width, height, color.startsWith('rgb(') ? color : '#fff');
       if (current !== request.current || !layer.isConnected) return;
       lens = createRefractiveWave(scene, width, height, x, y);
     } catch {
@@ -249,7 +286,7 @@ export function LiquidPageRipple({
       const progress = clampUnit((now - start) / travelTime);
       const launch = waveLaunch(progress);
       const power = opticalStrength * launch * (1 - progress ** 4);
-      layer.style.opacity = String(easeInOut(progress / .06));
+      layer.style.opacity = String(easeInOut(progress / .06) * easeInOut((1 - progress) / .1));
       if (progress >= 1 || !layer.isConnected) {
         stop();
         return;
