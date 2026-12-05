@@ -566,6 +566,7 @@ export function LiquidGlass({
     };
   }, [backdropImage, borderRadius, bevel, refraction, frostPx, reduced]);
 
+  const toggleExpansion = () => setExpanded((previous) => !previous);
   const rim = strength[shadowIntensity],
     shadow = strength[glowIntensity];
   const effect = field
@@ -668,7 +669,7 @@ export function LiquidGlass({
           !e.defaultPrevented &&
           !(e.target as HTMLElement).closest('a,button,input,select,textarea')
         )
-          setExpanded((v) => !v);
+          toggleExpansion();
       }}
     >
       {field && (
@@ -743,6 +744,20 @@ export function LiquidGlass({
             : undefined,
         }}
       />
+      {expandable && (
+        <button
+          type='button'
+          aria-label='Toggle card details'
+          aria-expanded={expanded}
+          onClick={toggleExpansion}
+          style={{
+            ...layer,
+            zIndex: 1,
+            background: 'transparent',
+            border: 0,
+          }}
+        />
+      )}
       {children}
     </motion.div>
   );
