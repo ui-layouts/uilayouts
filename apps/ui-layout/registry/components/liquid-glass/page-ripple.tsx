@@ -6,27 +6,27 @@ export default function PageRipple() {
   return (
     <LiquidPageRipple
       role='region'
-      aria-label='Page ripple demo. Double-click anywhere or press Enter.'
-      className='relative isolate min-h-svh select-none overflow-hidden bg-[#e9eeeb] text-[#18332e]'
+      aria-label='Liquid Glass Page Ripple demo'
+      className='relative isolate min-h-svh overflow-hidden bg-[#fdfdfc] text-[#20221c] select-none'
     >
-      <header className='mx-auto flex max-w-6xl items-center justify-between px-6 py-6 sm:px-10'>
-        <span className='text-lg font-semibold tracking-tight'>Tide Atlas</span>
-        <span className='font-mono text-[10px] tracking-[.18em] uppercase sm:text-xs'>Coastal field notes</span>
-      </header>
-      <main className='mx-auto max-w-6xl px-6 pt-10 pb-10 sm:px-10'>
-        <div className='mb-8 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end'>
-          <h1 className='font-serif text-5xl leading-[.94] tracking-tight sm:text-7xl'>Where the water moves</h1>
-          <p className='max-w-48 text-sm leading-relaxed text-[#36554e]'>Double-click anywhere to send a wave across the page.</p>
-        </div>
-        <figure className='overflow-hidden rounded-2xl border border-[#18332e]/15 bg-[#c2d2ce]'>
-          {/* Existing local demo asset, rendered directly in the preview iframe. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src='/image-effects/tide-study.webp' alt='White surf washing over a dark sand beach' draggable={false}
-            className='h-64 w-full object-cover sm:h-[42vh]' />
-          <figcaption className='flex justify-between gap-4 bg-[#f1f4ee] px-4 py-3 font-mono text-[10px] tracking-widest uppercase sm:px-6 sm:text-xs'>
-            <span>Tide study</span><span>Surf and shoreline</span>
-          </figcaption>
-        </figure>
+      <div className='absolute inset-x-0 top-0 flex justify-center pt-8 sm:pt-10'>
+        <img src='/showcase-wordmark.svg' alt='UI Layouts' draggable={false} className='h-7 w-auto' />
+      </div>
+      <main className='mx-auto flex min-h-svh max-w-4xl flex-col items-center justify-center px-6 pt-36 pb-10 text-center'>
+        <img
+          src='/image-effects/page-ripple-mountain.webp'
+          alt='Illustrated mountain peaks in orange and cream against a vivid blue sky'
+          draggable={false}
+          className='aspect-[2.9] w-full max-w-[680px] rounded-[clamp(.9rem,2.1vw,1.5rem)] object-cover object-[50%_72%]'
+        />
+        <h1 className='mt-8 font-serif text-[clamp(2.2rem,5.6vw,4.25rem)] leading-none tracking-[-.065em]'>Liquid Glass Page Ripple</h1>
+        <p className='mt-4 text-[clamp(.75rem,3.5vw,1rem)] leading-relaxed text-[#585a50]'>
+          <span className='block'>Double-click anywhere to send a liquid wave</span>
+          <span className='block'>through the image, text, and color.</span>
+        </p>
+        <a href='https://pro.ui-layouts.com/blocks' className='mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#272923] px-5 text-sm font-medium text-white hover:bg-[#464940] focus-visible:outline-2 focus-visible:outline-offset-4'>
+          Explore Pro<sup className='relative -ml-1 -top-0.5 text-[.72em]'>+</sup>
+        </a>
       </main>
     </LiquidPageRipple>
   );

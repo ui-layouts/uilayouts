@@ -28,6 +28,10 @@ uniform vec2 origin;
 uniform float radius;
 uniform float strength;
 uniform float launch;
+uniform vec3 paletteA;
+uniform vec3 paletteB;
+uniform vec3 paletteC;
+uniform float paletteStrength;
 varying vec2 uv;
 
 // Ease the sampling ray toward the edge before it can repeat border pixels.
@@ -78,8 +82,49 @@ void main() {
   color += vec3(.045, .060, .079) * height * power;
   color -= vec3(.105, .118, .136) * (1.414 * slope) * light * power;
   color -= vec3(.068, .052, .033) * max(0., 1.414 * slope) * power;
+  // Carry the page's own palette along the moving crest.
+  float flow = azimuth - radius * .007 + band * 1.7;
+  vec3 weights = pow(.5 + .5 * cos(flow + vec3(0., 2.0944, 4.1888)), vec3(2.5));
+  vec3 reflected = (paletteA * weights.x + paletteB * weights.y + paletteC * weights.z) /
+    (weights.x + weights.y + weights.z);
+  float tint = paletteStrength * power * (.17 * height + .27 * abs(slope));
+  color = mix(color, mix(reflected, vec3(1.), .38), min(.36, tint));
   gl_FragColor = vec4(color, 1.);
 }`;
+
+function samplePalette(scene: HTMLCanvasElement) {
+  const sampler = document.createElement('canvas');
+  sampler.width = 56;
+  sampler.height = 40;
+  const context = sampler.getContext('2d');
+  if (!context) return [];
+  context.drawImage(scene, 0, 0, sampler.width, sampler.height);
+  const { data } = context.getImageData(0, 0, sampler.width, sampler.height);
+  const buckets = Array.from({ length: 12 }, (_, index) => ({
+    index, weight: 0, color: [0, 0, 0],
+  }));
+  for (let pixel = 0; pixel < data.length; pixel += 4) {
+    const r = data[pixel] / 255, g = data[pixel + 1] / 255, b = data[pixel + 2] / 255;
+    const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+    if (chroma < .055 || data[pixel + 3] < 128) continue;
+    const hue = Math.atan2(Math.sqrt(3) * (g - b), 2 * r - g - b);
+    const index = (Math.round(hue * 6 / Math.PI) + 12) % 12;
+    const weight = chroma * (.5 + chroma);
+    const bucket = buckets[index];
+    bucket.weight += weight;
+    bucket.color[0] += r * weight;
+    bucket.color[1] += g * weight;
+    bucket.color[2] += b * weight;
+  }
+  const ranked = buckets.filter(bucket => bucket.weight > .18).sort((a, b) => b.weight - a.weight);
+  const palette: typeof buckets = [];
+  for (const bucket of ranked) {
+    if (palette.some(color => [0, 1, 11].includes((color.index - bucket.index + 12) % 12))) continue;
+    palette.push(bucket);
+    if (palette.length === 3) break;
+  }
+  return palette.map(({ color, weight }) => color.map(channel => channel / weight));
+}
 
 function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: number, x: number, y: number) {
   const canvas = document.createElement('canvas');
@@ -120,6 +165,13 @@ function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: n
   const radiusUniform = gl.getUniformLocation(program, 'radius');
   const strengthUniform = gl.getUniformLocation(program, 'strength');
   const launchUniform = gl.getUniformLocation(program, 'launch');
+  const palette = samplePalette(scene);
+  if (palette.length) {
+    for (const [index, name] of ['paletteA', 'paletteB', 'paletteC'].entries()) {
+      gl.uniform3fv(gl.getUniformLocation(program, name), palette[index % palette.length]);
+    }
+    gl.uniform1f(gl.getUniformLocation(program, 'paletteStrength'), 1);
+  }
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
 
   return {
@@ -286,7 +338,7 @@ export function LiquidPageRipple({
       const progress = clampUnit((now - start) / travelTime);
       const launch = waveLaunch(progress);
       const power = opticalStrength * launch * (1 - progress ** 4);
-      layer.style.opacity = String(easeInOut(progress / .06) * easeInOut((1 - progress) / .1));
+      layer.style.opacity = String(easeInOut(progress / .06) * easeInOut((1 - progress) / .24));
       if (progress >= 1 || !layer.isConnected) {
         stop();
         return;
