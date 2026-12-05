@@ -41,6 +41,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/live-components/liquid-glass-:example(sidebar-menu|mobile-icons|weather|notification)',
+        destination: '/live-components/glassmorphism-:example',
+        permanent: true,
+      },
+      {
+        source: '/r/liquid-glass-:example(sidebar-menu|mobile-icons|weather|notification).json',
+        destination: '/r/glassmorphism-:example.json',
+        permanent: true,
+      },
+      {
         source: '/components/animated-slider',
         destination: '/components/range-slider',
         permanent: true,

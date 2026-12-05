@@ -1,39 +1,35 @@
 'use client';
 
 import { Aperture } from 'lucide-react';
-import { useId, useState } from 'react';
-import { LiquidGlassCard } from '@/components/ui/liquid-glass';
+import { useId, useRef, useState } from 'react';
+import { Glassmorphism } from '@/components/ui/glassmorphism';
+import { LiquidGlass } from '@/components/ui/liquid-glass';
 
-const blurClasses = {
-  sm: 'backdrop-blur-xs',
-  md: 'backdrop-blur-md',
-  lg: 'backdrop-blur-lg',
-  xl: 'backdrop-blur-xl',
-} as const;
+const blurOptions = ['sm', 'md', 'lg', 'xl'] as const;
 const edgeOptions = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
 const cardClass = 'grid h-32 w-40 place-items-center text-white';
-const solidFill = 'bg-[#193349]';
-const frostClass = `border border-white/25 ${solidFill} supports-[backdrop-filter:blur(1px)]:bg-white/10`;
-const liquidClass = `${solidFill} supports-[backdrop-filter:blur(1px)]:bg-transparent`;
+const frostClass = 'bg-[#193349] supports-[backdrop-filter:blur(1px)]:bg-black/20';
 const fieldClass = 'h-9 min-w-0 w-full rounded-md border border-input bg-background px-2 text-sm';
 
 const finishes = {
-  frosted: { label: 'Frosted', detail: 'Backdrop blur softens the lines under the panel.' },
+  frosted: { label: 'Frosted', detail: 'Backdrop blur softens the shoreline under the panel.' },
   liquid: {
     label: 'Liquid glass',
-    detail: 'Displacement bends the lines, and inset light defines the edge.',
+    detail: 'Look for the shoreline bending where it crosses the rounded rim.',
   },
 } as const;
 
 export function LiquidGlassPlayground() {
   const finishGroup = useId();
+  const photo = useRef<HTMLImageElement>(null);
   const [finish, setFinish] = useState<keyof typeof finishes>('liquid');
-  const [blur, setBlur] = useState<keyof typeof blurClasses>('sm');
+  const [blur, setBlur] = useState<(typeof blurOptions)[number]>('sm');
   const [edge, setEdge] = useState<(typeof edgeOptions)[number]>('sm');
   const [radius, setRadius] = useState(32);
+  const [refraction, setRefraction] = useState(1.3);
 
   const borderRadius = `${radius}px`;
-  const frostedClassName = `${cardClass} ${frostClass} ${blurClasses[blur]}`;
+  const frostedClassName = `${cardClass} ${frostClass}`;
   const isLiquid = finish === 'liquid';
   const sample = (
     <span className='relative z-30 grid justify-items-center gap-1.5 text-sm font-medium drop-shadow-md'>
@@ -42,26 +38,26 @@ export function LiquidGlassPlayground() {
     </span>
   );
   const code = isLiquid
-    ? `<LiquidGlassCard
-  draggable={false}
+    ? `<LiquidGlass
+  backdropImage={photo}
+  refraction={${refraction}}
   borderRadius="${borderRadius}"
   blurIntensity="${blur}"
+  className="${cardClass}"
+>
+  <span>Glass surface</span>
+</LiquidGlass>`
+    : `<Glassmorphism
+  draggable={false}
+  blurIntensity="${blur}"
   shadowIntensity="${edge}"
-  className="${cardClass}
-    ${liquidClass}"
+  borderRadius="${borderRadius}"
+  className="${frostedClassName}"
 >
   <span className="relative z-30">
     Glass surface
   </span>
-</LiquidGlassCard>`
-    : `<div
-  style={{ borderRadius: '${borderRadius}' }}
-  className="${cardClass}
-    ${frostClass}
-    ${blurClasses[blur]}"
->
-  <span>Glass surface</span>
-</div>`;
+</Glassmorphism>`;
 
   return (
     <div className='not-prose my-5 overflow-hidden rounded-xl border border-border bg-card'>
@@ -91,24 +87,32 @@ export function LiquidGlassPlayground() {
           aria-label='Glass preview'
           className='relative isolate grid min-h-56 place-items-center overflow-hidden bg-[#102c43] p-4'
         >
-          <div
-            aria-hidden='true'
-            className='absolute inset-0 -z-10 bg-[repeating-linear-gradient(135deg,transparent_0px_18px,#e8f6ff75_19px_20px),linear-gradient(125deg,#18273e_8%,#0c5666_41%,#63908b_42%,#2e5e75_64%,#654960_65%,#162641_94%)]'
+          <img
+            ref={photo}
+            src='/image-effects/tide-study.webp'
+            alt=''
+            className='absolute inset-0 -z-10 size-full object-cover'
           />
           {isLiquid ? (
-            <LiquidGlassCard
+            <LiquidGlass
+              backdropImage={photo}
+              refraction={refraction}
+              borderRadius={borderRadius}
+              blurIntensity={blur}
+              className={cardClass}
+            >
+              {sample}
+            </LiquidGlass>
+          ) : (
+            <Glassmorphism
               draggable={false}
               borderRadius={borderRadius}
               blurIntensity={blur}
               shadowIntensity={edge}
-              className={`${cardClass} ${liquidClass}`}
+              className={frostedClassName}
             >
               {sample}
-            </LiquidGlassCard>
-          ) : (
-            <div style={{ borderRadius }} className={frostedClassName}>
-              {sample}
-            </div>
+            </Glassmorphism>
           )}
         </div>
         <div className='min-w-0 border-t border-border bg-muted/35 sm:border-t-0 sm:border-l'>
@@ -131,24 +135,40 @@ export function LiquidGlassPlayground() {
             value={blur}
             onChange={(event) => setBlur(event.target.value as typeof blur)}
           >
-            {Object.keys(blurClasses).map((value) => (
+            {blurOptions.map((value) => (
               <option key={value}>{value}</option>
             ))}
           </select>
         </label>
-        <label className='grid content-start gap-1.5 text-sm'>
-          Edge highlight
-          <select
-            className={`${fieldClass} disabled:opacity-50`}
-            value={edge}
-            disabled={!isLiquid}
-            onChange={(event) => setEdge(event.target.value as typeof edge)}
-          >
-            {edgeOptions.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </label>
+        {isLiquid ? (
+          <label className='grid content-start gap-1.5 text-sm'>
+            <span className='flex justify-between gap-2'>
+              Refraction <span className='tabular-nums text-muted-foreground'>{refraction}</span>
+            </span>
+            <input
+              type='range'
+              min={0}
+              max={3}
+              step={0.1}
+              value={refraction}
+              onChange={(event) => setRefraction(event.target.valueAsNumber)}
+              className='h-9 w-full accent-primary'
+            />
+          </label>
+        ) : (
+          <label className='grid content-start gap-1.5 text-sm'>
+            Edge highlight
+            <select
+              className={fieldClass}
+              value={edge}
+              onChange={(event) => setEdge(event.target.value as typeof edge)}
+            >
+              {edgeOptions.map((value) => (
+                <option key={value}>{value}</option>
+              ))}
+            </select>
+          </label>
+        )}
         <label className='grid content-start gap-1.5 text-sm'>
           <span className='flex justify-between gap-2'>
             Corner radius <span className='tabular-nums text-muted-foreground'>{borderRadius}</span>

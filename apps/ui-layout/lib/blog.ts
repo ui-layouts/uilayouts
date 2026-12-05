@@ -14,11 +14,19 @@ export type BlogPost = {
 
 export const blogPosts: readonly BlogPost[] = [
   {
+    "slug": "frosted-glass-card-react",
+    "title": "Frosted glass cards in React with blur and inset highlights",
+    "category": "Tutorials",
+    "description": "Build a frosted panel over a photograph and adjust the blur, highlights and fill to keep labels legible.",
+    "date": "2026-12-05",
+    "href": "/components/glassmorphism"
+  },
+  {
     "slug": "liquid-glass-react",
     "title": "How to build an Apple-inspired liquid glass effect in React",
     "metaTitle": "Build a Liquid Glass Effect in React",
     "category": "Tutorials",
-    "description": "See how LiquidGlassCard layers SVG displacement, backdrop blur and edge light. Tune the effect in a live React example.",
+    "description": "Compare Liquid Glass refraction with a frosted Glassmorphism panel and tune both effects in a live React example.",
     "date": "2026-11-28",
     "href": "/components/liquid-glass",
     "showArticleCover": false
