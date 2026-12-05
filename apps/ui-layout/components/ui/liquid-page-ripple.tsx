@@ -27,6 +27,7 @@ uniform vec2 page;
 uniform vec2 origin;
 uniform float radius;
 uniform float strength;
+uniform float launch;
 varying vec2 uv;
 
 // Ease the sampling ray toward the edge before it can repeat border pixels.
@@ -41,25 +42,43 @@ void main() {
   float distanceFromCenter = length(vec2(offset.x, offset.y / .76));
   vec2 direction = offset / max(distanceFromCenter, .001);
   float width = clamp(min(page.x, page.y) * .25, 105., 190.);
-  float band = (distanceFromCenter - radius) / width;
-  float height = exp(-band * band);
   float center = distanceFromCenter / width;
   float originWeight = 1. - exp(-center * center);
+  float azimuth = atan(direction.y / .76, direction.x + .0001);
+  float swell = 11. * sin(3. * azimuth - radius * .009) * originWeight * launch;
+  float band = (distanceFromCenter - radius + swell) / width;
+  float height = exp(-band * band);
   float slope = band * height;
 
-  // Bound the slope of the displacement so neighboring rays keep their order.
-  // One coordinate for all channels keeps hard image edges together.
-  float bend = width * slope * originWeight * strength * .45;
+  // Roll off the Snell ray smoothly so the crest stretches without folding its shoulders.
+  float incident = 2.8 * slope;
+  float sine = incident * inversesqrt(1. + incident * incident);
+  float ray = tan(asin(sine) - asin(sine / 1.48));
+  float power = strength * originWeight;
+  float bend = width * ray * .92 * power;
   vec2 samplePoint = (point + limitToPage(point, direction * bend)) / page;
-  vec3 color = texture2D(scene, samplePoint).rgb;
 
-  // Catch the light on the forward face of the crest, using the image's own colors.
-  float facing = .5 + .5 * dot(direction, normalize(vec2(-.55, -.8)));
+  // Keep the small color fringe on the warped ray, including at the page boundary.
+  vec2 spread = direction * slope * slope * min(power, 1.) * 7.;
+  vec2 samplePixels = samplePoint * page;
+  vec3 color = vec3(
+    texture2D(scene, (samplePixels + limitToPage(samplePixels, -spread)) / page).r,
+    texture2D(scene, samplePoint).g,
+    texture2D(scene, (samplePixels + limitToPage(samplePixels, spread)) / page).b
+  );
+
+  // Carry the old crest light and shadow with the wave, plus the image's own highlights.
+  float light = dot(direction, normalize(vec2(-.55, -.8)));
+  float facing = .5 + .5 * light;
   float luminance = dot(color, vec3(.2126, .7152, .0722));
   float reflection = smoothstep(.18, .82, luminance) * max(slope, 0.);
   float glint = reflection * facing * originWeight * min(strength, 1.) * .22;
   vec3 reflectedColor = mix(color, vec3(1.), .34);
-  gl_FragColor = vec4(color + (1. - color) * reflectedColor * glint, 1.);
+  color += (1. - color) * reflectedColor * glint;
+  color += vec3(.045, .060, .079) * height * power;
+  color -= vec3(.105, .118, .136) * (1.414 * slope) * light * power;
+  color -= vec3(.068, .052, .033) * max(0., 1.414 * slope) * power;
+  gl_FragColor = vec4(color, 1.);
 }`;
 
 function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: number, x: number, y: number) {
@@ -100,14 +119,16 @@ function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: n
   gl.uniform2f(gl.getUniformLocation(program, 'origin'), x, y);
   const radiusUniform = gl.getUniformLocation(program, 'radius');
   const strengthUniform = gl.getUniformLocation(program, 'strength');
+  const launchUniform = gl.getUniformLocation(program, 'launch');
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
 
   return {
     canvas,
-    paint(radius: number, strength: number) {
+    paint(radius: number, strength: number, launch: number) {
       if (gl.isContextLost()) return false;
       gl.uniform1f(radiusUniform, radius);
       gl.uniform1f(strengthUniform, strength);
+      gl.uniform1f(launchUniform, launch);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       return true;
     },
@@ -233,7 +254,7 @@ export function LiquidPageRipple({
         stop();
         return;
       }
-      if (!lens.paint(reach * progress ** 1.18, power)) {
+      if (!lens.paint(reach * progress ** 1.18, power, launch)) {
         paintBackdrop(clientX, clientY);
         return;
       }
@@ -295,10 +316,15 @@ export function LiquidPageRipple({
       const intensity = launch * (1 - progress ** 4);
       if (context && field && now - lastMap >= 30) {
         samples.forEach(({ x, y, radius, nx, ny }, index) => {
-          const phase = (radius - front) / band;
           const center = radius / band;
           const originWeight = 1 - Math.exp(-center * center);
-          const bend = band * phase * Math.exp(-phase * phase) * originWeight * intensity * opticalStrength / 160;
+          const azimuth = Math.atan2(ny / .76, nx + .0001);
+          const swell = 11 * Math.sin(3 * azimuth - front * .009) * originWeight * launch;
+          const phase = (radius - front + swell) / band;
+          const incident = 2.8 * phase * Math.exp(-phase * phase);
+          const sine = incident / Math.hypot(1, incident);
+          const ray = Math.tan(Math.asin(sine) - Math.asin(sine / 1.48));
+          const bend = band * ray * originWeight * intensity * .92 * opticalStrength / 72;
           const pixel = index * 4;
           field.data[pixel] = 127.5 + limitToBounds(nx * bend, x, bounds.width) / opticalStrength * 255;
           field.data[pixel + 1] = 127.5 + limitToBounds(ny * bend, y, bounds.height) / opticalStrength * 255;
