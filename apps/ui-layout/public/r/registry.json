@@ -2727,6 +2727,26 @@
       ]
     },
     {
+      "name": "liquid-glass-controls",
+      "type": "registry:component",
+      "title": "Liquid Glass Controls",
+      "description": "A slider, switch, and tabs with compact thumbs that expand into glass on press.",
+      "dependencies": [
+        "motion",
+        "@radix-ui/react-tabs"
+      ],
+      "registryDependencies": [
+        "https://www.ui-layouts.com/r/liquid-glass.json"
+      ],
+      "files": [
+        {
+          "path": "./components/ui/liquid-glass-controls.tsx",
+          "type": "registry:file",
+          "target": "components/ui/liquid-glass-controls.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-page-ripple",
       "type": "registry:component",
       "devDependencies": [],

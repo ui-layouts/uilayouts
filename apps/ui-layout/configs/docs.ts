@@ -1635,6 +1635,23 @@ export const AllComponents: IAllComponents[] = [
     tags: ['liquid glass', 'controls'],
   },
   {
+    category: 'liquid-glass',
+    title: 'Glass controls',
+    slug: 'liquid-glass/controls',
+    description: 'Drag the slider or press the switch and tabs to see the thumbs expand into glass.',
+    href: '/components/liquid-glass',
+    componentName: 'liquid-glass-controls',
+    filesrc: require('../components/ui/liquid-glass-controls.tsx?raw'),
+    filesArray: [
+      { name: 'glass-controls.tsx', filesrc: require('../registry/components/liquid-glass/glass-controls.tsx?raw') },
+      { name: 'liquid-glass-controls.tsx', filesrc: require('../components/ui/liquid-glass-controls.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/liquid-glass-controls',
+    sourcePath: 'registry/components/liquid-glass/glass-controls.tsx',
+    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/glass-controls')),
+    tags: ['liquid glass', 'controls', 'slider', 'switch', 'tabs'],
+  },
+  {
     category: 'liquid-glass-page-ripple',
     title: 'Page Ripple',
     slug: 'liquid-glass-page-ripple',
