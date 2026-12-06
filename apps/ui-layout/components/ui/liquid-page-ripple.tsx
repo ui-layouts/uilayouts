@@ -32,6 +32,7 @@ uniform vec3 paletteA;
 uniform vec3 paletteB;
 uniform vec3 paletteC;
 uniform float paletteStrength;
+uniform float dispersion;
 varying vec2 uv;
 
 // Ease the sampling ray toward the edge before it can repeat border pixels.
@@ -63,7 +64,7 @@ void main() {
   vec2 samplePoint = (point + limitToPage(point, direction * bend)) / page;
 
   // Keep the small color fringe on the warped ray, including at the page boundary.
-  vec2 spread = direction * slope * slope * min(power, 1.) * 7.;
+  vec2 spread = direction * slope * slope * min(power, 1.) * 7. * dispersion;
   vec2 samplePixels = samplePoint * page;
   vec3 color = vec3(
     texture2D(scene, (samplePixels + limitToPage(samplePixels, -spread)) / page).r,
@@ -126,7 +127,7 @@ function samplePalette(scene: HTMLCanvasElement) {
   return palette.map(({ color, weight }) => color.map(channel => channel / weight));
 }
 
-function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: number, x: number, y: number) {
+function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: number, x: number, y: number, dispersion: number) {
   const canvas = document.createElement('canvas');
   canvas.width = scene.width;
   canvas.height = scene.height;
@@ -165,6 +166,7 @@ function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: n
   const radiusUniform = gl.getUniformLocation(program, 'radius');
   const strengthUniform = gl.getUniformLocation(program, 'strength');
   const launchUniform = gl.getUniformLocation(program, 'launch');
+  gl.uniform1f(gl.getUniformLocation(program, 'dispersion'), dispersion);
   const palette = samplePalette(scene);
   if (palette.length) {
     for (const [index, name] of ['paletteA', 'paletteB', 'paletteC'].entries()) {
@@ -193,7 +195,76 @@ function createRefractiveWave(scene: HTMLCanvasElement, width: number, height: n
   };
 }
 
-function restoreSnapshotFontSizes(source: Element, snapshot: Element) {
+// The SVG clone can wrap a word differently at an intrinsic width, even with the
+// same font size. Keep the line breaks the browser already laid out on the page.
+function preserveSnapshotLines(source: HTMLElement, snapshot: HTMLElement) {
+  const style = getComputedStyle(source);
+  if (style.writingMode !== 'horizontal-tb' ||
+      !['block', 'inline-block', 'flow-root', 'list-item'].includes(style.display) ||
+      !['normal', 'pre-line', 'pre-wrap', 'break-spaces'].includes(style.whiteSpace)) return;
+
+  const pairs: Array<{ original: Text; copy: Text }> = [];
+  let hasText = false;
+  function collect(original: Node, copy: Node): boolean {
+    if (original.nodeType === Node.TEXT_NODE && copy.nodeType === Node.TEXT_NODE) {
+      if (original.textContent !== copy.textContent) return false;
+      pairs.push({ original: original as Text, copy: copy as Text });
+      hasText ||= /\S/.test(original.textContent ?? '');
+      return true;
+    }
+    if (!(original instanceof HTMLElement) || !(copy instanceof HTMLElement)) return false;
+    if (original !== source && !['inline', 'contents'].includes(getComputedStyle(original).display)) return false;
+    const children = (node: Node) => Array.from(node.childNodes).filter(child =>
+      child.nodeType !== Node.COMMENT_NODE &&
+      !(child instanceof Element && (child.localName === 'style' || child.hasAttribute('data-page-ripple-overlay')))
+    );
+    const from = children(original), to = children(copy);
+    return from.length === to.length && from.every((node, index) => collect(node, to[index]));
+  }
+  if (!collect(source, snapshot) || !hasText) return;
+
+  const range = document.createRange();
+  let previous: DOMRect | undefined;
+  for (const { original, copy } of pairs) {
+    const breaks: number[] = [];
+    const text = original.data;
+    function record(rect: DOMRect, offset: number) {
+      if (!rect.width || !rect.height) return;
+      const overlapsPrevious = previous && Math.min(previous.bottom, rect.bottom) - Math.max(previous.top, rect.top);
+      if (previous && overlapsPrevious !== undefined && overlapsPrevious < Math.min(previous.height, rect.height) * .2) {
+        // Preformatted newlines and existing BR elements already survive the clone.
+        const hasNewline = style.whiteSpace !== 'normal' && /\n[^\S\n]*$/.test(text.slice(0, offset));
+        if (!hasNewline && !(offset === 0 && original.previousSibling?.nodeName === 'BR')) breaks.push(offset);
+      }
+      previous = rect;
+    }
+    for (const match of text.matchAll(/\S+/gu)) {
+      const start = match.index;
+      range.setStart(original, start);
+      range.setEnd(original, start + match[0].length);
+      const rects = range.getClientRects();
+      if (rects.length === 1) record(rects[0], start);
+      else if (rects.length > 1) {
+        let offset = start;
+        for (const character of match[0]) {
+          range.setStart(original, offset);
+          range.setEnd(original, offset + character.length);
+          const rect = range.getClientRects()[0];
+          if (rect) record(rect, offset);
+          offset += character.length;
+        }
+      }
+    }
+    for (const offset of breaks.reverse()) {
+      const nextLine = copy.splitText(offset);
+      nextLine.before(snapshot.ownerDocument.createElementNS('http://www.w3.org/1999/xhtml', 'br'));
+    }
+  }
+  snapshot.style.setProperty('text-wrap-mode', 'nowrap');
+  if (style.whiteSpace === 'normal') snapshot.style.whiteSpace = 'nowrap';
+}
+
+function restoreSnapshotLayout(source: Element, snapshot: Element) {
   if (source.localName !== snapshot.localName || !(snapshot instanceof HTMLElement)) return;
   snapshot.style.fontSize = getComputedStyle(source).fontSize;
 
@@ -205,7 +276,8 @@ function restoreSnapshotFontSizes(source: Element, snapshot: Element) {
   const originals = layoutChildren(source.shadowRoot ?? source);
   const copies = layoutChildren(snapshot);
   if (originals.length !== copies.length) return;
-  originals.forEach((child, index) => restoreSnapshotFontSizes(child, copies[index]));
+  originals.forEach((child, index) => restoreSnapshotLayout(child, copies[index]));
+  if (source instanceof HTMLElement) preserveSnapshotLines(source, snapshot);
 }
 
 async function capturePage(host: HTMLElement, width: number, height: number, backgroundColor: string) {
@@ -222,7 +294,7 @@ async function capturePage(host: HTMLElement, width: number, height: number, bac
   const documentCopy = new DOMParser().parseFromString(markup, 'image/svg+xml');
   const content = documentCopy.querySelector('foreignObject')?.firstElementChild;
   if (!content) throw new Error('Could not capture the ripple surface');
-  restoreSnapshotFontSizes(host, content);
+  restoreSnapshotLayout(host, content);
   const image = new Image();
   image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(documentCopy));
   await image.decode();
@@ -244,6 +316,8 @@ interface LiquidPageRippleProps extends ComponentPropsWithoutRef<'div'> {
   duration?: number;
   /** Peak refraction range, in CSS pixels. */
   strength?: number;
+  /** Controls the separation of colors along the moving wave. */
+  dispersion?: number;
 }
 
 const clampUnit = (value: number) => Math.min(1, Math.max(0, value));
@@ -257,6 +331,7 @@ export function LiquidPageRipple({
   children,
   duration = 2650,
   strength = 72,
+  dispersion = 1,
   onDoubleClick,
   onKeyDown,
   style,
@@ -315,7 +390,8 @@ export function LiquidPageRipple({
       const color = getComputedStyle(backdrop).backgroundColor;
       const scene = await capturePage(host, width, height, color.startsWith('rgb(') ? color : '#fff');
       if (current !== request.current || !layer.isConnected) return;
-      lens = createRefractiveWave(scene, width, height, x, y);
+      const colorSpread = Number.isFinite(dispersion) ? Math.max(0, Math.min(5, dispersion)) : 1;
+      lens = createRefractiveWave(scene, width, height, x, y, colorSpread);
     } catch {
       if (current !== request.current || !layer.isConnected) return;
     }

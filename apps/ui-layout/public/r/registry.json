@@ -2746,6 +2746,20 @@
       ]
     },
     {
+      "name": "morphing-liquid-glass",
+      "type": "registry:component",
+      "devDependencies": [],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/morphing-liquid-glass.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morphing-liquid-glass.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-page-ripple",
       "type": "registry:component",
       "devDependencies": [],

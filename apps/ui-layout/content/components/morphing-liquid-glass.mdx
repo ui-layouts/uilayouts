@@ -1,0 +1,25 @@
+export const metadata = {
+  title: 'Morphing Liquid Glass',
+  description: 'A bottom-up liquid transition between images, shown in a Risograph carousel.',
+  keywords: ['liquid glass', 'morphing', 'React', 'canvas', 'carousel'],
+};
+
+<ComponentCodePreview name='morphing-liquid-glass' jsonName='morphing-liquid-glass' data-description='Use the arrows to switch icons. A liquid front blends the two images from bottom to top.' isFitheight />
+
+## Installation
+
+```bash
+npx shadcn@latest add https://www.ui-layouts.com/r/morphing-liquid-glass.json
+```
+
+## Usage
+
+```tsx
+import { MorphingLiquidGlass } from '@/components/ui/morphing-liquid-glass';
+
+export function IconPreview({ src, title }: { src: string; title: string }) {
+  return <MorphingLiquidGlass src={src} alt={title} className='w-64' />;
+}
+```
+
+Change the src prop to start a morph. Use duration to control the animation time in milliseconds. The component respects reduced-motion preferences.

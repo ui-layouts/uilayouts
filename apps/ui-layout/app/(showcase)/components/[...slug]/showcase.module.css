@@ -205,7 +205,20 @@
   display: grid;
   place-items: center;
   border-radius: 10px;
-  color: var(--muted-foreground);
-  background: var(--muted);
-  box-shadow: var(--panel-rim);
+  color: #111;
+  background: #f4f4f4;
 }
+
+
+.exampleBreadcrumb {
+  margin-bottom: 10px;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.exampleBreadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.exampleBreadcrumb a:hover { text-decoration: underline; }

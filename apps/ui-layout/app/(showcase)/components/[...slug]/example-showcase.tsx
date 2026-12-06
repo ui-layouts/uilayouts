@@ -135,7 +135,7 @@ export default function ExampleShowcase({ slug, title, examples, neighbors, chil
     </nav>
   );
   if (!current) return <>{children}<div className={toolbarStyles.toolbar}>{pager}</div></>;
-  const name = index === 0 ? title : title + ' / ' + current.label;
+  const name = index === 0 ? title : current.label;
   const usage = <section className={documentation.source} aria-label="Example source">
     <ClientPreCode raw={current.usageCode} html={current.usageHtml} />
   </section>;
@@ -182,6 +182,16 @@ export default function ExampleShowcase({ slug, title, examples, neighbors, chil
       <div className={styles.notes} data-showcase-notes>
         <ScrollArea type="hover" className={styles.notesScroll}>
           {index === 0 ? children : <article id="component-details" tabIndex={-1} className={styles.details} aria-labelledby="component-title">
+            <nav aria-label="Parent component" className={styles.exampleBreadcrumb}>
+              <Link href={'/components/' + slug} onClick={event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                select(0);
+              }}>
+                <ChevronLeft size={14} aria-hidden />
+                {title}
+              </Link>
+            </nav>
             <ComponentHeading title={name} />
             <p className={styles.description}>{current.description}</p>
             {usage}
