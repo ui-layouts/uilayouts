@@ -87,8 +87,23 @@ function displacement(
     1,
     (rim * 2.4 + Math.max(width, height) * 0.025) * refraction
   );
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
+  function write(x: number, y: number, dx: number, dy: number, alpha: number) {
+    const i = y * w + x;
+    offsets[2 * i] = dx;
+    offsets[2 * i + 1] = dy;
+    pixels.data[4 * i] = clamp(128 + (127 * dx) / extent, 0, 255);
+    pixels.data[4 * i + 1] = clamp(128 + (127 * dy) / extent, 0, 255);
+    pixels.data[4 * i + 2] = 128;
+    pixels.data[4 * i + 3] = 255;
+    highlights.data[4 * i] = 244;
+    highlights.data[4 * i + 1] = 249;
+    highlights.data[4 * i + 2] = 255;
+    highlights.data[4 * i + 3] = alpha;
+  }
+
+  // A rounded lens is symmetric. Only the signs of the reflected offsets change.
+  for (let y = 0; y < Math.ceil(h / 2); y++)
+    for (let x = 0; x < Math.ceil(w / 2); x++) {
       const px = ((x + 0.5) / w) * width - width / 2,
         py = ((y + 0.5) / h) * height - height / 2;
       const qx = Math.abs(px) - width / 2 + r,
@@ -105,28 +120,19 @@ function displacement(
         Math.tan(incident - Math.asin(Math.sin(incident) / 1.48)) *
         rim *
         refraction;
-      const i = y * w + x;
-      const dx = -nx * bend - px * 0.04 * refraction,
-        dy = -ny * bend - py * 0.04 * refraction;
+      const dx = -nx * bend - px * 0.04 * refraction;
+      const dy = -ny * bend - py * 0.04 * refraction;
       const nz = Math.sqrt(Math.max(0, 1 - curve * curve));
       const fresnel = 0.045 + 0.955 * (1 - nz) ** 5;
-      highlights.data.set(
-        [
-          244,
-          249,
-          255,
-          255 *
-            curve *
-            0.65 * fresnel,
-        ],
-        4 * i
-      );
-      offsets[2 * i] = dx;
-      offsets[2 * i + 1] = dy;
-      pixels.data[4 * i] = clamp(128 + (127 * dx) / extent, 0, 255);
-      pixels.data[4 * i + 1] = clamp(128 + (127 * dy) / extent, 0, 255);
-      pixels.data[4 * i + 2] = 128;
-      pixels.data[4 * i + 3] = 255;
+      const alpha = 255 * curve * 0.65 * fresnel;
+      const oppositeX = w - 1 - x;
+      const oppositeY = h - 1 - y;
+      write(x, y, dx, dy, alpha);
+      if (oppositeX !== x) write(oppositeX, y, -dx, dy, alpha);
+      if (oppositeY !== y) {
+        write(x, oppositeY, dx, -dy, alpha);
+        if (oppositeX !== x) write(oppositeX, oppositeY, -dx, -dy, alpha);
+      }
     }
   ctx.putImageData(pixels, 0, 0);
   reflectionCtx.putImageData(highlights, 0, 0);
@@ -200,7 +206,8 @@ function createOpticsRenderer() {
       // Environment reflections carry color from the same photograph around the meniscus.
       vec3 environment = samplePhoto(point+reflected.xy*min(pane.x,pane.y)*.55).rgb;
       rgb = mix(rgb*(.89+.06*bevel)+.025, environment, fresnel*.72);
-      rgb += edge*.34;
+      // Pressure catches a small reflection where the pointer meets the curved edge.
+      rgb += edge*(.34 + .14*well) + environment*(bevel*well*.045);
       float opacity = max(center.a, edge);
       gl_FragColor = vec4(rgb,opacity*smoothstep(-.6,.6,depth));
     }`;
@@ -508,6 +515,7 @@ export function LiquidGlass({
     function queue() {
       if (!task) task = requestAnimationFrame(paint);
     }
+    let measuredWidth = 0, measuredHeight = 0;
     function measure() {
       const box = node!.getBoundingClientRect();
       if (box.width <= 0 || box.height <= 0) return;
@@ -515,6 +523,12 @@ export function LiquidGlass({
       const r = value.includes('%')
         ? (Math.min(box.width, box.height) * parseFloat(value)) / 100
         : parseFloat(value) || 0;
+      if (optics && box.width === measuredWidth && box.height === measuredHeight && r === radius) {
+        queue();
+        return;
+      }
+      measuredWidth = box.width;
+      measuredHeight = box.height;
       radius = r;
       optics = displacement(
         box.width,
