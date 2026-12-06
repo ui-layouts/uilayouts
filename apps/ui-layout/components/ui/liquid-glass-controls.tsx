@@ -1,8 +1,7 @@
 'use client';
 
-import * as Tabs from '@radix-ui/react-tabs';
 import { useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { LiquidGlass } from '@/components/ui/liquid-glass';
 
 const accent = '#63bda8';
@@ -28,10 +27,10 @@ function usePress() {
   return {
     pressed,
     events: {
-      onPointerDown: (event: React.PointerEvent) => {
+      onPointerDown: (event: PointerEvent) => {
         if (event.isPrimary && event.button === 0) setPressed(true);
       },
-      onKeyDown: (event: React.KeyboardEvent) => {
+      onKeyDown: (event: KeyboardEvent) => {
         if (event.key === ' ' || event.key === 'Enter') setPressed(true);
       },
       onKeyUp: () => setPressed(false),
@@ -58,11 +57,12 @@ function Track({ image, width, height, children }: {
   );
 }
 
-function Thumb({ image, left, pressed, follow = false, width = '36px' }: {
+function Thumb({ image, left, pressed, follow = false, glide = false, width = '42px' }: {
   image: RefObject<HTMLImageElement | null>;
   left: string;
   pressed: boolean;
   follow?: boolean;
+  glide?: boolean;
   width?: string;
 }) {
   const reduced = useReducedMotion();
@@ -72,13 +72,23 @@ function Thumb({ image, left, pressed, follow = false, width = '36px' }: {
       backdropImage={image}
       borderRadius='999px'
       width={width}
-      height='22px'
+      height='24px'
       frost={0}
+      edgeHighlight={0.32}
       bevel={0.23}
       refraction={1.15}
       initial={false}
-      animate={{ left, scaleX: pressed ? 1.34 : 1, scaleY: pressed ? 1.38 : 1 }}
-      transition={reduced ? { duration: 0 } : { ...spring, left: follow ? { duration: 0 } : spring }}
+      animate={{
+        left: glide && !reduced ? [null, '50%', '50%', left] : left,
+        scaleX: pressed ? 1.25 : 1,
+        scaleY: pressed ? 1.24 : 1,
+      }}
+      transition={reduced ? { duration: 0 } : {
+        ...spring,
+        left: glide
+          ? { duration: .38, times: [0, .42, .56, 1], ease: 'easeInOut' }
+          : follow ? { duration: 0 } : spring,
+      }}
       style={{
         position: 'absolute',
         top: '50%',
@@ -90,7 +100,7 @@ function Thumb({ image, left, pressed, follow = false, width = '36px' }: {
     >
       <span
         data-glass-thumb={pressed ? 'pressed' : 'rest'}
-        className='absolute inset-0 rounded-full bg-white transition-opacity duration-150 motion-reduce:transition-none'
+        className='absolute inset-0 rounded-full bg-[#fafdfe] transition-opacity duration-150 motion-reduce:transition-none'
         style={{ opacity: pressed ? 0 : 1 }}
       />
     </LiquidGlass>
@@ -105,18 +115,18 @@ export function GlassSlider({ label, value, onValueChange }: {
   const image = useRef<HTMLImageElement>(null);
   const { pressed, events } = usePress();
   const progress = Math.min(100, Math.max(0, value));
-  const thumbX = 18 + 204 * progress / 100;
+  const thumbX = 21 + 218 * progress / 100;
 
   return (
-    <div className='relative h-11 w-full max-w-[240px]'>
-      <Track image={image} width={240} height={44}>
-        {`<rect x="18" y="19" width="204" height="6" rx="3" fill="${rail}"/><rect x="18" y="19" width="${thumbX - 18}" height="6" rx="3" fill="${accent}"/>`}
+    <div className='relative h-12 w-full max-w-[260px]'>
+      <Track image={image} width={260} height={48}>
+        {`<rect x="21" y="21" width="218" height="6" rx="3" fill="${rail}"/><rect x="21" y="21" width="${thumbX - 21}" height="6" rx="3" fill="${accent}"/>`}
       </Track>
-      <Thumb image={image} left={`${thumbX / 2.4}%`} pressed={pressed} follow={pressed} />
+      <Thumb image={image} left={`${thumbX / 2.6}%`} pressed={pressed} follow={pressed} />
       <input
         {...events}
         aria-label={label}
-        className='absolute inset-0 size-full cursor-ew-resize appearance-none rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 [&::-moz-range-thumb]:w-9 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:w-9 [&::-webkit-slider-thumb]:appearance-none'
+        className='absolute inset-0 size-full cursor-ew-resize appearance-none rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 [&::-moz-range-thumb]:w-[42px] [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:w-[42px] [&::-webkit-slider-thumb]:appearance-none'
         type='range'
         min={0}
         max={100}
@@ -145,56 +155,12 @@ export function GlassSwitch({ label, checked, onCheckedChange, disabled }: {
       aria-checked={checked}
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
-      className='relative h-11 w-[84px] cursor-pointer overflow-visible rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50'
+      className='relative h-12 w-[104px] cursor-pointer overflow-visible rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50'
     >
-      <Track image={image} width={84} height={44}>
-        {`<rect x="2" y="8" width="80" height="28" rx="14" fill="${checked ? accent : rail}"/>`}
+      <Track image={image} width={104} height={48}>
+        {`<rect x="3" y="8" width="98" height="32" rx="16" fill="${checked ? accent : rail}"/>`}
       </Track>
-      <Thumb image={image} left={checked ? '71%' : '29%'} pressed={pressed} />
+      <Thumb image={image} left={checked ? '72%' : '28%'} pressed={pressed} glide />
     </button>
-  );
-}
-
-export function GlassTabs({ label, value, onValueChange, items }: {
-  label: string;
-  value: string;
-  onValueChange: (value: string) => void;
-  items: { value: string; label: string; content: ReactNode }[];
-}) {
-  const image = useRef<HTMLImageElement>(null);
-  const { pressed, events } = usePress();
-  const selected = items.findIndex((item) => item.value === value);
-  if (!items.length) return null;
-  const segment = 100 / items.length;
-
-  return (
-    <Tabs.Root value={value} onValueChange={onValueChange} className='w-full'>
-      <Tabs.List
-        {...events}
-        aria-label={label}
-        className='relative isolate flex h-11 rounded-full'
-      >
-        <Track image={image} width={240} height={44}>
-          {`<rect x="2" y="8" width="236" height="28" rx="14" fill="${rail}"/><path d="M4 26 Q64 14 120 23 T236 19" fill="none" stroke="${accent}" stroke-width="9"/>`}
-        </Track>
-        {selected >= 0 && (
-          <Thumb image={image} width={`calc(${segment}% - 8px)`} left={`${(selected + .5) * segment}%`} pressed={pressed} />
-        )}
-        {items.map((item) => (
-          <Tabs.Trigger
-            key={item.value}
-            value={item.value}
-            className='relative z-10 min-w-0 flex-1 cursor-pointer truncate rounded-full px-1 text-xs font-semibold text-teal-950 focus-visible:outline-2 focus-visible:outline-teal-700'
-          >
-            {item.label}
-          </Tabs.Trigger>
-        ))}
-      </Tabs.List>
-      {items.map((item) => (
-        <Tabs.Content key={item.value} value={item.value} className='mt-3 text-sm text-teal-950'>
-          {item.content}
-        </Tabs.Content>
-      ))}
-    </Tabs.Root>
   );
 }

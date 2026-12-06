@@ -31,6 +31,8 @@ export interface LiquidGlassProps extends Omit<
   refraction?: number;
   /** Frost radius in CSS pixels. Use zero for clear glass. */
   frost?: number;
+  /** Rim highlight intensity from 0 to 1. */
+  edgeHighlight?: number;
   /** Optional object-fit: cover photograph under the glass. Supplies exact image refraction across browsers. */
   backdropImage?: RefObject<HTMLImageElement | null>;
   draggable?: boolean;
@@ -65,7 +67,8 @@ function displacement(
   height: number,
   radius: number,
   bevel: number,
-  refraction: number
+  refraction: number,
+  edgeHighlight: number
 ) {
   const factor = Math.min(1, 420 / Math.max(width, height));
   const w = Math.max(2, Math.round(width * factor)),
@@ -124,7 +127,7 @@ function displacement(
       const dy = -ny * bend - py * 0.04 * refraction;
       const nz = Math.sqrt(Math.max(0, 1 - curve * curve));
       const fresnel = 0.045 + 0.955 * (1 - nz) ** 5;
-      const alpha = 255 * curve * 0.65 * fresnel;
+      const alpha = 255 * curve * 0.65 * fresnel * edgeHighlight;
       const oppositeX = w - 1 - x;
       const oppositeY = h - 1 - y;
       write(x, y, dx, dy, alpha);
@@ -162,7 +165,7 @@ function createOpticsRenderer() {
     precision highp float;
     uniform sampler2D photo;
     uniform vec2 pane, resolution, scene, offset, imageSize, finger;
-    uniform float radius, bevelWidth, strength, pressure, frost;
+    uniform float radius, bevelWidth, strength, pressure, frost, edgeHighlight;
 
     vec4 samplePhoto(vec2 p) {
       vec2 fitted = imageSize * max(scene.x/imageSize.x, scene.y/imageSize.y);
@@ -207,7 +210,7 @@ function createOpticsRenderer() {
       vec3 environment = samplePhoto(point+reflected.xy*min(pane.x,pane.y)*.55).rgb;
       rgb = mix(rgb*(.89+.06*bevel)+.025, environment, fresnel*.72);
       // Pressure catches a small reflection where the pointer meets the curved edge.
-      rgb += edge*(.34 + .14*well) + environment*(bevel*well*.045);
+      rgb += (edge*(.34 + .14*well) + environment*(bevel*well*.045))*edgeHighlight;
       float opacity = max(center.a, edge);
       gl_FragColor = vec4(rgb,opacity*smoothstep(-.6,.6,depth));
     }`;
@@ -257,6 +260,7 @@ function createOpticsRenderer() {
       'strength',
       'pressure',
       'frost',
+      'edgeHighlight',
     ].map((name) => [name, gl.getUniformLocation(program, name)])
   );
   return { gl, surface, uniform };
@@ -272,6 +276,7 @@ export function LiquidGlass({
   bevel = 0.16,
   refraction = 1.15,
   frost,
+  edgeHighlight = 1,
   backdropImage,
   draggable = false,
   dragWithin,
@@ -300,6 +305,7 @@ export function LiquidGlass({
   const reduced = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  const edgeLight = clamp(edgeHighlight, 0, 1);
   const frostPx = clamp(
     frost ??
       (blurIntensity ? { sm: 1, md: 3, lg: 6, xl: 10 }[blurIntensity] : 0),
@@ -436,6 +442,7 @@ export function LiquidGlass({
           gl.uniform1f(uniform.strength, clamp(refraction, 0, 3));
           gl.uniform1f(uniform.pressure, pressure);
           gl.uniform1f(uniform.frost, frostPx);
+          gl.uniform1f(uniform.edgeHighlight, edgeLight);
           gl.drawArrays(gl.TRIANGLES, 0, 3);
           if (canvas!.width !== w) canvas!.width = w;
           if (canvas!.height !== h) canvas!.height = h;
@@ -535,7 +542,8 @@ export function LiquidGlass({
         box.height,
         r,
         clamp(bevel, 0.01, 0.49),
-        clamp(refraction, 0, 3)
+        clamp(refraction, 0, 3),
+        edgeLight
       );
       setField({
         url: optics.map,
@@ -578,7 +586,7 @@ export function LiquidGlass({
       cancelAnimationFrame(task);
       refresh.current = () => {};
     };
-  }, [backdropImage, borderRadius, bevel, refraction, frostPx, reduced]);
+  }, [backdropImage, borderRadius, bevel, refraction, frostPx, edgeLight, reduced]);
 
   const rim = strength[shadowIntensity],
     shadow = strength[glowIntensity];
@@ -753,7 +761,7 @@ export function LiquidGlass({
           backgroundImage: field ? `url("${field.reflection}")` : undefined,
           backgroundSize: '100% 100%',
           boxShadow: rim
-            ? `inset 0 0 0 1px rgba(255,255,255,${0.25 + rim * 0.5}), inset 0 0 3px rgba(255,255,255,${rim * 0.36})`
+            ? `inset 0 0 0 1px rgba(255,255,255,${(0.25 + rim * 0.5) * edgeLight}), inset 0 0 3px rgba(255,255,255,${rim * 0.36 * edgeLight})`
             : undefined,
         }}
       />

@@ -1638,7 +1638,7 @@ export const AllComponents: IAllComponents[] = [
     category: 'liquid-glass',
     title: 'Glass controls',
     slug: 'liquid-glass/controls',
-    description: 'Drag the slider or press the switch and tabs to see the thumbs expand into glass.',
+    description: 'Drag the slider or press the switch to see the thumbs expand into glass.',
     href: '/components/liquid-glass',
     componentName: 'liquid-glass-controls',
     filesrc: require('../components/ui/liquid-glass-controls.tsx?raw'),
@@ -1649,7 +1649,7 @@ export const AllComponents: IAllComponents[] = [
     iframeSrc: 'live-components/liquid-glass-controls',
     sourcePath: 'registry/components/liquid-glass/glass-controls.tsx',
     componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/glass-controls')),
-    tags: ['liquid glass', 'controls', 'slider', 'switch', 'tabs'],
+    tags: ['liquid glass', 'controls', 'slider', 'switch'],
   },
   {
     category: 'liquid-glass-page-ripple',

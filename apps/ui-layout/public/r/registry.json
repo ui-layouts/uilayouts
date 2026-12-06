@@ -2730,10 +2730,9 @@
       "name": "liquid-glass-controls",
       "type": "registry:component",
       "title": "Liquid Glass Controls",
-      "description": "A slider, switch, and tabs with compact thumbs that expand into glass on press.",
+      "description": "A slider and switch with compact thumbs that expand into glass on press.",
       "dependencies": [
-        "motion",
-        "@radix-ui/react-tabs"
+        "motion"
       ],
       "registryDependencies": [
         "https://www.ui-layouts.com/r/liquid-glass.json"

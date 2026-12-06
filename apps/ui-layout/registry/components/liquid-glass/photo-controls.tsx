@@ -6,12 +6,12 @@ import { LiquidGlass } from '@/components/ui/liquid-glass';
 const photos = [
   { src: '/image-effects/pager-01.webp', alt: 'Looking down an orange spiral staircase' },
   {
-    src: '/image-effects/pager-02.webp',
-    alt: 'Blue stairs crossing a cobalt courtyard at La Muralla Roja',
+    src: '/image-effects/tide-study.webp',
+    alt: 'White surf breaking over a dark sand shore',
   },
   {
-    src: '/image-effects/pager-03.webp',
-    alt: 'Pink terraces and a rooftop pool overlooking the sea',
+    src: '/image-effects/meadow-stream.webp',
+    alt: 'A stream winding through sunlit green hills',
   },
 ];
 
@@ -44,13 +44,16 @@ function Chevron({ previous = false }: { previous?: boolean }) {
 }
 
 export default function PhotoControls() {
+  const stage = useRef<HTMLElement>(null);
+  const dragged = useRef(false);
   const photo = useRef<HTMLImageElement>(null);
   const [index, setIndex] = useState(0);
   const change = (offset: number) => setIndex((i) => (i + offset + photos.length) % photos.length);
 
   return (
     <figure
-      aria-label='Architectural photo gallery'
+      ref={stage}
+      aria-label='Photo gallery'
       style={{
         position: 'relative',
         width: '100%',
@@ -73,6 +76,14 @@ export default function PhotoControls() {
           role='group'
           aria-label='Photo controls'
           backdropImage={photo}
+          dragWithin={stage}
+          dragSnapToOrigin
+          dragTransition={{ bounceStiffness: 390, bounceDamping: 31 }}
+          onPointerDownCapture={() => { dragged.current = false; }}
+          onDragStart={() => { dragged.current = true; }}
+          onClickCapture={(event) => {
+            if (dragged.current && event.detail > 0) event.stopPropagation();
+          }}
           onKeyDown={(event) => {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
