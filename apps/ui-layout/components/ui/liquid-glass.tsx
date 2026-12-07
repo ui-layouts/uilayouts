@@ -35,6 +35,8 @@ export interface LiquidGlassProps extends Omit<
   edgeHighlight?: number;
   /** Optional object-fit: cover photograph under the glass. Supplies exact image refraction across browsers. */
   backdropImage?: RefObject<HTMLImageElement | null>;
+  /** Resample the backdrop while this ancestor transitions its horizontal position. */
+  backdropMotion?: RefObject<HTMLElement | null>;
   draggable?: boolean;
   /** Allow free positioning inside this element with a pointer, touch, or arrow keys. */
   dragWithin?: RefObject<HTMLElement | null>;
@@ -211,7 +213,8 @@ function createOpticsRenderer() {
       rgb = mix(rgb*(.89+.06*bevel)+.025, environment, fresnel*.72);
       // Pressure catches a small reflection where the pointer meets the curved edge.
       rgb += (edge*(.34 + .14*well) + environment*(bevel*well*.045))*edgeHighlight;
-      // Composite the highlight separately so transparent track pixels never paint a dark rim.
+      // A transparent track has no backdrop color for the rim to pick up.
+      // Composite its highlight separately so transparent texels never paint a dark ring.
       float rimAlpha = (1. - center.a) * edge * .55 * edgeHighlight;
       float opacity = center.a + rimAlpha;
       vec3 color = (rgb * center.a + vec3(.90,.97,1.) * rimAlpha) / max(opacity,.0001);
@@ -281,6 +284,7 @@ export function LiquidGlass({
   frost,
   edgeHighlight = 1,
   backdropImage,
+  backdropMotion,
   draggable = false,
   dragWithin,
   expandable = false,
@@ -401,8 +405,16 @@ export function LiquidGlass({
       }
       queue();
     }
+    let moving = false;
+    const movingAncestor = backdropMotion?.current;
+    function updateBackdropMotion(event: TransitionEvent) {
+      if (event.target !== movingAncestor || event.propertyName !== 'left') return;
+      moving = event.type === 'transitionrun';
+      queue();
+    }
     function paint(now: number) {
       task = 0;
+      if (moving) queue();
       const dt = Math.min((now - last) / 1000, 1 / 30);
       last = now;
       velocity += ((target - pressure) * 190 - velocity * 22) * dt;
@@ -556,6 +568,9 @@ export function LiquidGlass({
       queue();
     }
     refresh.current = queue;
+    movingAncestor?.addEventListener('transitionrun', updateBackdropMotion);
+    movingAncestor?.addEventListener('transitionend', updateBackdropMotion);
+    movingAncestor?.addEventListener('transitioncancel', updateBackdropMotion);
     const resize = new ResizeObserver(measure);
     resize.observe(node);
     if (img) resize.observe(img);
@@ -576,6 +591,9 @@ export function LiquidGlass({
     measure();
     return () => {
       resize.disconnect();
+      movingAncestor?.removeEventListener('transitionrun', updateBackdropMotion);
+      movingAncestor?.removeEventListener('transitionend', updateBackdropMotion);
+      movingAncestor?.removeEventListener('transitioncancel', updateBackdropMotion);
       renderer?.surface.removeEventListener('webglcontextlost', contextLost);
       renderer?.gl.deleteTexture(texture ?? null);
       interaction.removeEventListener('pointerdown', touch);
@@ -589,7 +607,7 @@ export function LiquidGlass({
       cancelAnimationFrame(task);
       refresh.current = () => {};
     };
-  }, [backdropImage, borderRadius, bevel, refraction, frostPx, edgeLight, reduced]);
+  }, [backdropImage, backdropMotion, borderRadius, bevel, refraction, frostPx, edgeLight, reduced]);
 
   const rim = strength[shadowIntensity],
     shadow = strength[glowIntensity];

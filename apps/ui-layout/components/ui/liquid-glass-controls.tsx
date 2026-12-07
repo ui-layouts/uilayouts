@@ -7,11 +7,11 @@ import { LiquidGlass } from '@/components/ui/liquid-glass';
 const accent = '#171717';
 const rail = '#e7e7e7';
 const switchOn = '#30ba72';
-const thumbWidth = 52;
-const controlHeight = 60;
-const sliderMaxWidth = 340;
-const switchWidth = 112;
-const switchThumbWidth = 46;
+const thumbWidth = 60;
+const controlHeight = 68;
+const sliderMaxWidth = 380;
+const switchWidth = 128;
+const switchThumbWidth = 52;
 const switchTravel = 0.28;
 const switchRailInset = 3;
 const switchThumbInset = switchRailInset + 5 + switchThumbWidth / 2;
@@ -80,7 +80,7 @@ function Thumb({ image, left, pressed, follow = false, glide = false, width = th
       backdropImage={image}
       borderRadius='999px'
       width={`${width}px`}
-      height='30px'
+      height='34px'
       frost={0}
       edgeHighlight={0.32}
       bevel={0.23}
@@ -141,13 +141,13 @@ export function GlassSlider({ label, value, onValueChange }: {
   return (
     <div ref={track} className='relative w-full' style={{ height: controlHeight, maxWidth: sliderMaxWidth }}>
       <Track image={image} width={width} height={controlHeight}>
-        {`<rect x="${inset}" y="26" width="${railWidth}" height="8" rx="4" fill="${rail}"/><rect x="${inset}" y="26" width="${filled}" height="8" rx="4" fill="${accent}"/>`}
+        {`<rect x="${inset}" y="29" width="${railWidth}" height="10" rx="5" fill="${rail}"/><rect x="${inset}" y="29" width="${filled}" height="10" rx="5" fill="${accent}"/>`}
       </Track>
       <Thumb image={image} left={`${(inset + filled) / width * 100}%`} pressed={pressed} follow={pressed} />
       <input
         {...events}
         aria-label={label}
-        className='absolute inset-0 size-full cursor-ew-resize appearance-none rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-moz-range-thumb]:w-[52px] [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:w-[52px] [&::-webkit-slider-thumb]:appearance-none'
+        className='absolute inset-0 size-full cursor-ew-resize appearance-none rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current [&::-moz-range-thumb]:w-[60px] [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:w-[60px] [&::-webkit-slider-thumb]:appearance-none'
         type='range'
         min={0}
         max={100}
@@ -190,10 +190,10 @@ export function GlassSwitch({ label, checked, onCheckedChange, disabled }: {
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       style={{ width: switchWidth, height: controlHeight }}
-      className='relative cursor-pointer overflow-visible rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50'
+      className='relative cursor-pointer overflow-visible rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50'
     >
       <Track image={image} width={switchWidth} height={controlHeight}>
-        {`<rect x="${switchRailInset}" y="10" width="${switchWidth - 2 * switchRailInset}" height="40" rx="20" fill="${checked ? switchOn : rail}"/>`}
+        {`<rect x="${switchRailInset}" y="12" width="${switchWidth - 2 * switchRailInset}" height="44" rx="22" fill="${checked ? switchOn : rail}"/>`}
       </Track>
       <Thumb image={image} left={`${checked ? switchWidth - switchThumbInset : switchThumbInset}px`} pressed={traveling} width={switchThumbWidth} glide />
     </button>
