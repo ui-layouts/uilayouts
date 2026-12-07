@@ -8,16 +8,16 @@ export default function GlassControls() {
   const [enabled, setEnabled] = useState(false);
 
   return (
-    <div className='grid min-h-96 place-items-center bg-[#e6f2ef] px-5 py-8 text-teal-950'>
-      <div className='grid w-full max-w-sm gap-4'>
-        <div className='grid justify-items-center gap-2 rounded-2xl bg-[#f3faf8] px-5 py-4'>
-          <span className='w-full text-base font-semibold'>Intensity</span>
-          <GlassSlider label='Intensity' value={level} onValueChange={setLevel} />
-        </div>
-        <div className='flex items-center justify-between rounded-2xl bg-[#f3faf8] px-5 py-3'>
-          <span className='text-base font-semibold'>Alerts</span>
-          <GlassSwitch label='Alerts' checked={enabled} onCheckedChange={setEnabled} />
-        </div>
+    <div className='relative isolate grid min-h-[440px] place-items-center overflow-hidden bg-[#375c45] px-6 py-12'>
+      <img
+        src='/image-effects/meadow-stream.webp'
+        alt=''
+        draggable={false}
+        className='pointer-events-none absolute inset-0 size-full object-cover'
+      />
+      <div className='relative grid w-full max-w-sm justify-items-center gap-14'>
+        <GlassSlider label='Adjust level' value={level} onValueChange={setLevel} />
+        <GlassSwitch label='Toggle setting' checked={enabled} onCheckedChange={setEnabled} />
       </div>
     </div>
   );

@@ -211,8 +211,11 @@ function createOpticsRenderer() {
       rgb = mix(rgb*(.89+.06*bevel)+.025, environment, fresnel*.72);
       // Pressure catches a small reflection where the pointer meets the curved edge.
       rgb += (edge*(.34 + .14*well) + environment*(bevel*well*.045))*edgeHighlight;
-      float opacity = max(center.a, edge);
-      gl_FragColor = vec4(rgb,opacity*smoothstep(-.6,.6,depth));
+      // Composite the highlight separately so transparent track pixels never paint a dark rim.
+      float rimAlpha = (1. - center.a) * edge * .55 * edgeHighlight;
+      float opacity = center.a + rimAlpha;
+      vec3 color = (rgb * center.a + vec3(.90,.97,1.) * rimAlpha) / max(opacity,.0001);
+      gl_FragColor = vec4(color,opacity*smoothstep(-.6,.6,depth));
     }`;
 
   const program = gl.createProgram();

@@ -1,12 +1,20 @@
 'use client';
 
 import { useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from 'react';
 import { LiquidGlass } from '@/components/ui/liquid-glass';
 
-const accent = '#63bda8';
-const rail = '#d6e7e3';
-const surface = '#f3faf8';
+const accent = '#171717';
+const rail = '#e7e7e7';
+const switchOn = '#30ba72';
+const thumbWidth = 52;
+const controlHeight = 60;
+const sliderMaxWidth = 340;
+const switchWidth = 112;
+const switchThumbWidth = 46;
+const switchTravel = 0.28;
+const switchRailInset = 3;
+const switchThumbInset = switchRailInset + 5 + switchThumbWidth / 2;
 const spring = { type: 'spring', stiffness: 490, damping: 30 } as const;
 
 function usePress() {
@@ -45,25 +53,25 @@ function Track({ image, width, height, children }: {
   height: number;
   children: string;
 }) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${surface}"/>${children}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${children}</svg>`;
   return (
     <img
       ref={image}
       src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)}
       alt=''
       draggable={false}
-      className='pointer-events-none absolute inset-0 size-full object-cover'
+      className='pointer-events-none absolute inset-0 size-full object-cover drop-shadow-[0_1px_2px_#00000026]'
     />
   );
 }
 
-function Thumb({ image, left, pressed, follow = false, glide = false, width = '42px' }: {
+function Thumb({ image, left, pressed, follow = false, glide = false, width = thumbWidth }: {
   image: RefObject<HTMLImageElement | null>;
   left: string;
   pressed: boolean;
   follow?: boolean;
   glide?: boolean;
-  width?: string;
+  width?: number;
 }) {
   const reduced = useReducedMotion();
   return (
@@ -71,22 +79,23 @@ function Thumb({ image, left, pressed, follow = false, glide = false, width = '4
       aria-hidden='true'
       backdropImage={image}
       borderRadius='999px'
-      width={width}
-      height='24px'
+      width={`${width}px`}
+      height='30px'
       frost={0}
       edgeHighlight={0.32}
       bevel={0.23}
       refraction={1.15}
       initial={false}
       animate={{
-        left: glide && !reduced ? [null, '50%', '50%', left] : left,
-        scaleX: pressed ? 1.25 : 1,
-        scaleY: pressed ? 1.24 : 1,
+        left,
+        scaleX: pressed ? (glide ? 1.28 : 1.25) : 1,
+        scaleY: pressed ? (glide ? 1.54 : 1.24) : 1,
       }}
       transition={reduced ? { duration: 0 } : {
         ...spring,
+        ...(glide && { scaleX: { duration: .12, ease: 'easeOut' }, scaleY: { duration: .12, ease: 'easeOut' } }),
         left: glide
-          ? { duration: .38, times: [0, .42, .56, 1], ease: 'easeInOut' }
+          ? { type: 'tween', duration: switchTravel, ease: 'easeInOut' }
           : follow ? { duration: 0 } : spring,
       }}
       style={{
@@ -95,12 +104,12 @@ function Thumb({ image, left, pressed, follow = false, glide = false, width = '4
         x: '-50%',
         y: '-50%',
         pointerEvents: 'none',
-        boxShadow: '0 1px 5px #12363035',
+        boxShadow: '0 1px 5px #00000026',
       }}
     >
       <span
         data-glass-thumb={pressed ? 'pressed' : 'rest'}
-        className='absolute inset-0 rounded-full bg-[#fafdfe] transition-opacity duration-150 motion-reduce:transition-none'
+        className='absolute inset-0 rounded-full bg-white transition-opacity duration-150 motion-reduce:transition-none'
         style={{ opacity: pressed ? 0 : 1 }}
       />
     </LiquidGlass>
@@ -113,20 +122,32 @@ export function GlassSlider({ label, value, onValueChange }: {
   onValueChange: (value: number) => void;
 }) {
   const image = useRef<HTMLImageElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(sliderMaxWidth);
+  useEffect(() => {
+    if (!track.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > thumbWidth) setWidth(entry.contentRect.width);
+    });
+    observer.observe(track.current);
+    return () => observer.disconnect();
+  }, []);
   const { pressed, events } = usePress();
   const progress = Math.min(100, Math.max(0, value));
-  const thumbX = 21 + 218 * progress / 100;
+  const inset = thumbWidth / 2;
+  const railWidth = width - thumbWidth;
+  const filled = railWidth * progress / 100;
 
   return (
-    <div className='relative h-12 w-full max-w-[260px]'>
-      <Track image={image} width={260} height={48}>
-        {`<rect x="21" y="21" width="218" height="6" rx="3" fill="${rail}"/><rect x="21" y="21" width="${thumbX - 21}" height="6" rx="3" fill="${accent}"/>`}
+    <div ref={track} className='relative w-full' style={{ height: controlHeight, maxWidth: sliderMaxWidth }}>
+      <Track image={image} width={width} height={controlHeight}>
+        {`<rect x="${inset}" y="26" width="${railWidth}" height="8" rx="4" fill="${rail}"/><rect x="${inset}" y="26" width="${filled}" height="8" rx="4" fill="${accent}"/>`}
       </Track>
-      <Thumb image={image} left={`${thumbX / 2.6}%`} pressed={pressed} follow={pressed} />
+      <Thumb image={image} left={`${(inset + filled) / width * 100}%`} pressed={pressed} follow={pressed} />
       <input
         {...events}
         aria-label={label}
-        className='absolute inset-0 size-full cursor-ew-resize appearance-none rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 [&::-moz-range-thumb]:w-[42px] [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:w-[42px] [&::-webkit-slider-thumb]:appearance-none'
+        className='absolute inset-0 size-full cursor-ew-resize appearance-none rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&::-moz-range-thumb]:w-[52px] [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:w-[52px] [&::-webkit-slider-thumb]:appearance-none'
         type='range'
         min={0}
         max={100}
@@ -144,23 +165,37 @@ export function GlassSwitch({ label, checked, onCheckedChange, disabled }: {
   disabled?: boolean;
 }) {
   const image = useRef<HTMLImageElement>(null);
-  const { pressed, events } = usePress();
+  const reduced = useReducedMotion();
+  const lastChecked = useRef(checked);
+  const [traveling, setTraveling] = useState(false);
+
+  useLayoutEffect(() => {
+    const changed = lastChecked.current !== checked;
+    lastChecked.current = checked;
+    if (reduced || !changed) {
+      setTraveling(false);
+      return;
+    }
+    setTraveling(true);
+    const reset = window.setTimeout(() => setTraveling(false), switchTravel * 1000);
+    return () => window.clearTimeout(reset);
+  }, [checked, reduced]);
 
   return (
     <button
-      {...events}
       type='button'
       role='switch'
       aria-label={label}
       aria-checked={checked}
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
-      className='relative h-12 w-[104px] cursor-pointer overflow-visible rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50'
+      style={{ width: switchWidth, height: controlHeight }}
+      className='relative cursor-pointer overflow-visible rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50'
     >
-      <Track image={image} width={104} height={48}>
-        {`<rect x="3" y="8" width="98" height="32" rx="16" fill="${checked ? accent : rail}"/>`}
+      <Track image={image} width={switchWidth} height={controlHeight}>
+        {`<rect x="${switchRailInset}" y="10" width="${switchWidth - 2 * switchRailInset}" height="40" rx="20" fill="${checked ? switchOn : rail}"/>`}
       </Track>
-      <Thumb image={image} left={checked ? '72%' : '28%'} pressed={pressed} glide />
+      <Thumb image={image} left={`${checked ? switchWidth - switchThumbInset : switchThumbInset}px`} pressed={traveling} width={switchThumbWidth} glide />
     </button>
   );
 }
