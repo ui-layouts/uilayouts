@@ -1134,6 +1134,22 @@ export const AllComponents: IAllComponents[] = [
   },
   {
     category: 'liquid-glass',
+    title: 'Glass controls',
+    slug: 'liquid-glass/controls',
+    description: 'Drag the slider or toggle the switch to see the glass thumbs expand.',
+    href: '/components/liquid-glass',
+    componentName: 'liquid-glass-controls',
+    filesrc: require('../components/ui/liquid-glass-controls.tsx?raw'),
+    filesArray: [
+      { name: 'glass-controls.tsx', filesrc: require('../registry/components/liquid-glass/glass-controls.tsx?raw') },
+      { name: 'liquid-glass-controls.tsx', filesrc: require('../components/ui/liquid-glass-controls.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/liquid-glass-controls',
+    componentSrc: liquidGlassPreview(() => import('@/registry/components/liquid-glass/glass-controls')),
+    tags: ['liquid glass', 'controls', 'slider', 'switch'],
+  },
+  {
+    category: 'liquid-glass',
     title: 'Photo controls',
     slug: 'liquid-glass/photo-controls',
     description: 'Photo controls built with Liquid Glass.',

@@ -2069,6 +2069,28 @@
       ]
     },
     {
+      "name": "liquid-glass-controls",
+      "type": "registry:component",
+      "title": "Liquid Glass Controls",
+      "description": "A slider and switch with compact thumbs that expand into glass on press.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-glass.tsx"
+        },
+        {
+          "path": "./components/ui/liquid-glass-controls.tsx",
+          "type": "registry:file",
+          "target": "components/ui/liquid-glass-controls.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-glass",
       "type": "registry:component",
       "title": "Liquid Glass",
