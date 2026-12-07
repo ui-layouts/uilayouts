@@ -1101,6 +1101,31 @@
       ]
     },
     {
+      "name": "liquid-glass-navigation-menu",
+      "type": "registry:component",
+      "title": "Liquid Glass Navigation Menu",
+      "description": "Open a Base UI navigation menu over a refractive glass backdrop.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-glass.tsx"
+        },
+        {
+          "path": "./registry/components/liquid-glass/navigation-menu.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass-navigation-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-glass",
       "type": "registry:component",
       "devDependencies": [],
