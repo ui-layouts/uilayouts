@@ -1711,6 +1711,23 @@ export const AllComponents: IAllComponents[] = [
     tags: ['liquid glass', 'refraction'],
   },
   {
+    category: 'liquid-glass-page-ripple',
+    title: 'Liquid ripple slider',
+    slug: 'liquid-glass-page-ripple/ripple-slider',
+    description: 'Use Previous or Next to reveal the adjacent photo through a directional liquid wave.',
+    href: '/components/liquid-glass-page-ripple',
+    componentName: 'liquid-ripple-slider',
+    filesrc: require('../components/ui/liquid-ripple-slider.tsx?raw'),
+    filesArray: [
+      { name: 'ripple-slider.tsx', filesrc: require('../registry/components/liquid-glass/ripple-slider.tsx?raw') },
+      { name: 'liquid-ripple-slider.tsx', filesrc: require('../components/ui/liquid-ripple-slider.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/liquid-ripple-slider',
+    sourcePath: 'registry/components/liquid-glass/ripple-slider.tsx',
+    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/ripple-slider')),
+    tags: ['liquid glass', 'refraction', 'slider'],
+  },
+  {
     category: 'morphing-liquid-glass',
     title: 'Risograph Carousel',
     slug: 'morphing-liquid-glass',
@@ -1719,7 +1736,7 @@ export const AllComponents: IAllComponents[] = [
     componentName: 'morphing-liquid-glass',
     filesrc: require('../components/ui/morphing-liquid-glass.tsx?raw'),
     filesArray: [
-      { name: 'risograph-example.tsx', filesrc: require('../registry/components/liquid-glass/morphing-liquid-glass.tsx?raw') },
+      { name: 'clay-icons-example.tsx', filesrc: require('../registry/components/liquid-glass/morphing-liquid-glass.tsx?raw') },
       { name: 'risograph-carousel.tsx', filesrc: require('../components/ui/risograph-carousel.tsx?raw') },
       { name: 'morphing-liquid-glass.tsx', filesrc: require('../components/ui/morphing-liquid-glass.tsx?raw') },
     ],

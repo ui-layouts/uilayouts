@@ -1,0 +1,175 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+export interface RippleSlide {
+  src: string;
+  alt: string;
+}
+
+function cropPhoto(image: HTMLImageElement, width: number, height: number) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+  const w = width / scale;
+  const h = height / scale;
+  ctx.drawImage(image, (image.naturalWidth - w) / 2, (image.naturalHeight - h) / 2, w, h, 0, 0, width, height);
+  return canvas;
+}
+
+function paintWave(
+  ctx: CanvasRenderingContext2D,
+  outgoing: HTMLCanvasElement,
+  incoming: HTMLCanvasElement,
+  progress: number,
+  direction: number,
+) {
+  const { width, height } = outgoing;
+  const band = width * .13;
+  const sweep = -band * 2 + (width + band * 4) * progress;
+  const energy = Math.sin(Math.PI * progress);
+  const rows = 36;
+  const columns = 24;
+  const clamp = (value: number, max: number) => Math.max(0, Math.min(max, value));
+
+  const mirror = (x: number, w: number) => direction > 0 ? width - x - w : x;
+
+  function piece(photo: HTMLCanvasElement, x: number, y: number, w: number, h: number, shift = 0) {
+    if (w <= 0 || h <= 0) return;
+    const source = clamp(x + shift, width - w);
+    ctx.drawImage(photo, mirror(source, w), y, w, h, mirror(x, w), y, w, h);
+  }
+
+  for (let row = 0; row < rows; row++) {
+    const y = Math.floor(row * height / rows);
+    const h = Math.floor((row + 1) * height / rows) - y;
+    const crest = sweep + energy * band * (.38 * Math.sin(row / rows * Math.PI * 2 - progress * 5));
+    const left = Math.floor(clamp(crest - band * 1.65, width));
+    const right = Math.ceil(clamp(crest + band * 1.65, width));
+    piece(incoming, 0, y, left, h);
+    piece(outgoing, right, y, width - right, h);
+    for (let column = 0; column < columns; column++) {
+      const x = Math.floor(left + (right - left) * column / columns);
+      const w = Math.floor(left + (right - left) * (column + 1) / columns) - x;
+      if (!w) continue;
+      const phase = (x + w / 2 - crest) / band;
+      const slope = phase * Math.exp(-phase * phase);
+      const bend = slope * band * .77 * energy;
+      const mix = clamp(.5 - phase * .9, 1);
+      ctx.globalAlpha = 1;
+      piece(outgoing, x, y, w, h, bend);
+      ctx.globalAlpha = mix * mix * (3 - 2 * mix);
+      piece(incoming, x, y, w, h, bend);
+      ctx.globalAlpha = Math.max(0, slope) * energy * .18;
+      ctx.fillStyle = '#e7f7ff';
+      ctx.fillRect(mirror(x, w), y, w, h);
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+
+export function LiquidRippleSlider({ slides, className }: {
+  slides: readonly RippleSlide[];
+  className?: string;
+}) {
+  const [index, setIndex] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const current = slides.length ? index % slides.length : 0;
+  const slide = slides[current];
+  const image = useRef<HTMLImageElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const locked = useRef(false);
+  const generation = useRef(0);
+  const frame = useRef(0);
+
+  useEffect(() => () => {
+    generation.current++;
+    cancelAnimationFrame(frame.current);
+  }, []);
+
+  async function step(direction: number) {
+    if (locked.current || slides.length < 2) return;
+    const before = image.current;
+    const layer = canvas.current;
+    if (!before || !layer) return;
+    const next = (current + direction + slides.length) % slides.length;
+    const after = new Image();
+    after.src = slides[next].src;
+    locked.current = true;
+    setBusy(true);
+    const request = ++generation.current;
+    const release = (commit: boolean) => {
+      if (request !== generation.current) return;
+      if (commit) {
+        before.src = after.src;
+        setIndex(next);
+      }
+      layer.hidden = true;
+      locked.current = false;
+      setBusy(false);
+    };
+
+    try {
+      await Promise.all([before.decode(), after.decode()]);
+    } catch {
+      release(false);
+      return;
+    }
+    if (request !== generation.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      release(true);
+      return;
+    }
+    const box = layer.parentElement?.getBoundingClientRect();
+    if (!box?.width || !box.height) {
+      release(true);
+      return;
+    }
+    const scale = Math.min(devicePixelRatio || 1, 1.5, 1200 / Math.max(box.width, box.height));
+    layer.width = Math.max(1, Math.round(box.width * scale));
+    layer.height = Math.max(1, Math.round(box.height * scale));
+    const outgoing = cropPhoto(before, layer.width, layer.height);
+    const incoming = cropPhoto(after, layer.width, layer.height);
+    const ctx = layer.getContext('2d', { alpha: false });
+    if (!ctx || !outgoing || !incoming) {
+      release(true);
+      return;
+    }
+
+    const start = performance.now();
+    const tick = (now: number) => {
+      if (request !== generation.current) return;
+      const t = Math.min(1, (now - start) / 760);
+      paintWave(ctx, outgoing, incoming, t * t * (3 - 2 * t), direction);
+      layer.hidden = false;
+      if (t >= 1) release(true);
+      else frame.current = requestAnimationFrame(tick);
+    };
+    frame.current = requestAnimationFrame(tick);
+  }
+
+  if (!slide) return null;
+  const button = 'grid size-12 place-items-center rounded-full border border-white/35 bg-black/45 text-xl text-white hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-disabled:opacity-60';
+
+  return (
+    <section aria-label='Liquid ripple photo slider' className={className}
+      onKeyDown={event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        void step(event.key === 'ArrowLeft' ? -1 : 1);
+      }}>
+      <div className='relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#152923] sm:aspect-[16/10]'>
+        <img ref={image} src={slide.src} alt={slide.alt} draggable={false} className='block size-full object-cover' />
+        <canvas ref={canvas} hidden aria-hidden className='pointer-events-none absolute inset-0 size-full' />
+        <div className='absolute inset-x-0 bottom-4 flex justify-center gap-3'>
+          <button type='button' className={button} aria-label='Previous photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(-1)}>‹</button>
+          <button type='button' className={button} aria-label='Next photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(1)}>›</button>
+        </div>
+      </div>
+      <output aria-live='polite' className='sr-only'>Photo {current + 1} of {slides.length}: {slide.alt}</output>
+    </section>
+  );
+}

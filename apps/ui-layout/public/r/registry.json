@@ -2803,6 +2803,22 @@
       ]
     },
     {
+      "name": "liquid-ripple-slider",
+      "type": "registry:component",
+      "title": "Liquid Ripple Slider",
+      "description": "Reveal the next or previous photo with a directional liquid refraction wave.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/liquid-ripple-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-ripple-slider.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-page-ripple",
       "type": "registry:component",
       "devDependencies": [],

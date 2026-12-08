@@ -97,19 +97,28 @@ interface MorphingLiquidGlassProps {
   alt: string;
   className?: string;
   duration?: number;
+  onImageSettled?: (src: string) => void;
 }
 
-export function MorphingLiquidGlass({ src, alt, className, duration = 1350 }: MorphingLiquidGlassProps) {
+export function MorphingLiquidGlass({ src, alt, className, duration = 1350, onImageSettled }: MorphingLiquidGlassProps) {
   const initialSource = useRef(src);
+  const initialAlt = useRef(alt);
   const image = useRef<HTMLImageElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const animationDuration = Number.isFinite(duration) ? Math.max(0, duration) : 1350;
   useEffect(() => {
     const current = image.current;
     const layer = canvas.current;
-    if (!current || !layer || !src || current.getAttribute('src') === src) return;
+    if (!current || !layer || !src) return;
+    if (current.getAttribute('src') === src) {
+      current.alt = alt;
+      onImageSettled?.(src);
+      return;
+    }
     if (!animationDuration || !current.complete || !current.naturalWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       current.src = src;
+      current.alt = alt;
+      onImageSettled?.(src);
       return;
     }
     const output = layer.getContext('2d');
@@ -118,6 +127,8 @@ export function MorphingLiquidGlass({ src, alt, className, duration = 1350 }: Mo
     const buffer = scratch.getContext('2d');
     if (!output || !buffer) {
       current.src = src;
+      current.alt = alt;
+      onImageSettled?.(src);
       return;
     }
     output.setTransform(resolution, 0, 0, resolution, 0, 0);
@@ -134,7 +145,9 @@ export function MorphingLiquidGlass({ src, alt, className, duration = 1350 }: Mo
     const finish = () => {
       if (!active) return;
       current!.src = src;
+      current!.alt = alt;
       restore();
+      onImageSettled?.(src);
     };
     void next.decode().then(() => {
       if (!active) return;
@@ -155,11 +168,11 @@ export function MorphingLiquidGlass({ src, alt, className, duration = 1350 }: Mo
       cancelAnimationFrame(frame);
       restore();
     };
-  }, [src, animationDuration]);
+  }, [src, alt, animationDuration, onImageSettled]);
 
   return (
     <div className={className} style={{ position: 'relative', aspectRatio: '1' }}>
-      <img ref={image} src={initialSource.current} alt={alt} draggable={false}
+      <img ref={image} src={initialSource.current} alt={initialAlt.current} draggable={false}
         style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain', imageRendering: '-webkit-optimize-contrast' }} />
       <canvas ref={canvas} width={size * resolution} height={size * resolution} hidden aria-hidden='true'
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
