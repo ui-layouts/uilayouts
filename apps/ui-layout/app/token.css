@@ -28,6 +28,17 @@
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.5461 0.2152 262.8809);
     --code-background: oklch(0.94 0 0);
+
+    --site-content-width: 80rem;
+    --site-gutter: clamp(0.75rem, 3vw, 2.5rem);
+    --site-control-size: 2.25rem;
+    --site-control-radius: 0.5rem;
+    --site-surface-radius: 0.75rem;
+    --site-overlay-radius: 0.875rem;
+    --site-control-surface: color-mix(in srgb, var(--foreground) 4%, var(--background));
+    --site-control-hover: color-mix(in srgb, var(--foreground) 8%, var(--background));
+    --site-shell-edge: inset 0 0 0 1px var(--border);
+    --site-overlay-shadow: 0 12px 32px rgb(0 0 0 / 14%), 0 2px 6px rgb(0 0 0 / 7%);
   }
 
   .dark {

@@ -1,9 +1,7 @@
 .page {
-  --panel-shell: color-mix(in srgb, var(--foreground, #151515) 6%, var(--background, white));
-  --panel-rim: inset 0 1px 0 color-mix(in srgb, white 30%, transparent),
-    inset 0 -1px 0 rgb(0 0 0 / 5%), 0 0 0 1px color-mix(in srgb, var(--foreground) 7%, transparent),
-    0 2px 4px rgb(0 0 0 / 5%);
-  --nav-size: 37px;
+  --panel-shell: var(--site-control-surface);
+  --panel-rim: var(--site-shell-edge);
+  --nav-size: var(--site-control-size);
   --shell-inset: 5px;
   --toolbar-height: calc(var(--nav-size) + 2 * var(--shell-inset));
   --toolbar-inset: 16px;
