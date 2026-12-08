@@ -1593,6 +1593,23 @@ export const AllComponents: IAllComponents[] = [
   },
   {
     category: 'liquid-glass',
+    title: 'Glass morph button',
+    slug: 'liquid-glass/glass-morph-button',
+    description: 'Press the circular glass icon to expand it into a labeled pill.',
+    href: '/components/liquid-glass',
+    componentName: 'glass-morph-button',
+    filesrc: require('../registry/components/liquid-glass/glass-morph-button.tsx?raw'),
+    filesArray: [
+      { name: 'glass-morph-button.tsx', filesrc: require('../registry/components/liquid-glass/glass-morph-button.tsx?raw') },
+      { name: 'liquid-glass.tsx', filesrc: require('../components/ui/liquid-glass.tsx?raw') },
+    ],
+    iframeSrc: 'live-components/glass-morph-button',
+    sourcePath: 'registry/components/liquid-glass/glass-morph-button.tsx',
+    componentSrc: React.lazy(() => import('@/registry/components/liquid-glass/glass-morph-button')),
+    tags: ['liquid glass', 'morph', 'button'],
+  },
+  {
+    category: 'liquid-glass',
     title: 'Glass navigation menu',
     slug: 'liquid-glass/navigation-menu',
     description: 'Open a Base UI navigation menu over a refractive glass backdrop.',
