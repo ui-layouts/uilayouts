@@ -1,14 +1,16 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import React, {
   createContext,
   isValidElement,
   type ReactNode,
   useCallback,
   useContext,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
@@ -22,6 +24,8 @@ interface TabContextType {
   prevIndex: number;
   setPrevIndex: (value: number) => void;
   tabsOrder: string[];
+  indicator: React.RefObject<HTMLSpanElement | null>;
+  previousBounds: React.RefObject<DOMRect | null>;
 }
 
 const TabContext = createContext<TabContextType | undefined>(undefined);
@@ -58,7 +62,8 @@ interface TabsContentProps {
 
 export const TabsProvider: React.FC<TabsProviderProps> = React.memo(
   ({ children, defaultValue, wobbly = true, hover = false }) => {
-    const motionGroup = React.useId();
+    const indicator = useRef<HTMLSpanElement>(null);
+    const previousBounds = useRef<DOMRect>(null);
     // Use useCallback to memoize state setters
     const [activeTab, setActiveTab] = useState(defaultValue);
     const [prevIndex, setPrevIndex] = useState(0);
@@ -81,13 +86,15 @@ export const TabsProvider: React.FC<TabsProviderProps> = React.memo(
         setPrevIndex,
         prevIndex,
         tabsOrder,
+        indicator,
+        previousBounds,
       }),
       [activeTab, setActiveTab, wobbly, hover, defaultValue, prevIndex, tabsOrder]
     );
 
     return (
       <TabContext.Provider value={contextValue}>
-        <LayoutGroup id={motionGroup}>{children}</LayoutGroup>
+        {children}
       </TabContext.Provider>
     );
   }
@@ -95,14 +102,49 @@ export const TabsProvider: React.FC<TabsProviderProps> = React.memo(
 
 // Memoized TabsBtn component
 export const TabsBtn: React.FC<TabsBtnProps> = React.memo(({ children, className, value }) => {
-  const { activeTab, setPrevIndex, setActiveTab, hover, wobbly, tabsOrder } =
+  const { activeTab, setPrevIndex, setActiveTab, hover, wobbly, tabsOrder, indicator, previousBounds } =
     useTabs();
+  const active = activeTab === value;
+  const reducedMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    if (!active) return;
+    const pill = indicator.current;
+    const from = previousBounds.current;
+    previousBounds.current = null;
+    if (!pill || !from || reducedMotion) return;
+
+    const to = pill.getBoundingClientRect();
+    const start = {
+      left: `${from.left - to.left}px`,
+      top: `${from.top - to.top}px`,
+      width: `${from.width}px`,
+      height: `${from.height}px`,
+    };
+    const end = { left: '0px', top: '0px', width: `${to.width}px`, height: `${to.height}px` };
+
+    // Expand one pill to span both tabs before its trailing edge catches up.
+    const stretch = {
+      ...end,
+      left: `${Math.min(from.left - to.left, 0)}px`,
+      width: `${Math.max(from.right, to.right) - Math.min(from.left, to.left)}px`,
+      offset: 0.44,
+    };
+    const animation = pill.animate(wobbly ? [start, stretch, end] : [start, end], {
+      duration: wobbly ? 360 : 200,
+      easing: 'ease-in-out',
+    });
+
+    return () => animation.cancel();
+  }, [active, indicator, previousBounds, reducedMotion, wobbly]);
 
   // Use useCallback to memoize the click handler
   const handleClick = useCallback(() => {
+    if (active) return;
+    previousBounds.current = indicator.current?.getBoundingClientRect() ?? null;
     setPrevIndex(tabsOrder.indexOf(activeTab));
     setActiveTab(value);
-  }, [setPrevIndex, tabsOrder, activeTab, setActiveTab, value]);
+  }, [active, previousBounds, indicator, setPrevIndex, tabsOrder, activeTab, setActiveTab, value]);
 
   return (
     <motion.button
@@ -115,53 +157,14 @@ export const TabsBtn: React.FC<TabsBtnProps> = React.memo(({ children, className
     >
       {children}
 
-      <AnimatePresence mode='wait'>
-        {activeTab === value && (
-          <>
-            <motion.span
-              aria-hidden='true'
-              transition={{
-                layout: {
-                  duration: 0.2,
-                  ease: 'easeInOut',
-                  delay: 0.2,
-                },
-              }}
-              layoutId='indicator'
-              className='absolute w-full h-full left-0 top-0 bg-card dark:bg-secondary rounded-md z-1'
-            />
-
-            {wobbly && (
-              <>
-                <motion.span
-                  aria-hidden='true'
-                  transition={{
-                    layout: {
-                      duration: 0.4,
-                      ease: 'easeInOut',
-                      delay: 0.04,
-                    },
-                  }}
-                  layoutId='trail-front'
-                  className='absolute w-full h-full left-0 top-0 bg-card rounded-md z-1 tab-shadow'
-                />
-                <motion.span
-                  aria-hidden='true'
-                  transition={{
-                    layout: {
-                      duration: 0.4,
-                      ease: 'easeOut',
-                      delay: 0.2,
-                    },
-                  }}
-                  layoutId='trail-back'
-                  className='absolute w-full h-full left-0 top-0 bg-card rounded-md z-1 tab-shadow'
-                />
-              </>
-            )}
-          </>
-        )}
-      </AnimatePresence>
+      {active && (
+        <span
+          ref={indicator}
+          aria-hidden='true'
+          data-tab-indicator=''
+          className='pointer-events-none absolute left-0 top-0 z-1 h-full w-full rounded-md bg-card dark:bg-secondary'
+        />
+      )}
     </motion.button>
   );
 });
