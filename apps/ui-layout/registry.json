@@ -2735,9 +2735,8 @@
       "name": "liquid-glass-navigation-menu",
       "type": "registry:component",
       "title": "Liquid Glass Navigation Menu",
-      "description": "Open a Base UI navigation menu over a refractive glass backdrop.",
+      "description": "A draggable Liquid Glass navigation bar with direct links over a refractive backdrop.",
       "dependencies": [
-        "@base-ui/react",
         "lucide-react",
         "motion"
       ],

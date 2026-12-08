@@ -1612,7 +1612,7 @@ export const AllComponents: IAllComponents[] = [
     category: 'liquid-glass',
     title: 'Glass navigation menu',
     slug: 'liquid-glass/navigation-menu',
-    description: 'Open a Base UI navigation menu over a refractive glass backdrop.',
+    description: 'A draggable Liquid Glass navigation bar with direct links over a refractive backdrop.',
     href: '/components/liquid-glass',
     componentName: 'liquid-glass-navigation-menu',
     filesrc: require('../components/ui/liquid-glass.tsx?raw'),

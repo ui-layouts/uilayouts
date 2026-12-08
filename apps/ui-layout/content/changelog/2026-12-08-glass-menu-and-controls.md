@@ -1,3 +1,3 @@
 # Liquid Glass menu and controls
 
-Explore and Resources now open distinct dropdowns that glide across the meadow backdrop. The slider and green switch are larger and spaced apart on a plain canvas.
+Drag the glass navigation bar across the meadow or use its direct links to Home, Explore, and Resources. The slider and green switch are larger and spaced apart on a plain canvas.
