@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 export interface RippleSlide {
   src: string;
   alt: string;
+  title?: string;
 }
 
 function cropPhoto(image: HTMLImageElement, width: number, height: number) {
@@ -170,15 +171,17 @@ export function LiquidRippleSlider({ slides, className }: {
         event.preventDefault();
         void step(event.key === 'ArrowLeft' ? -1 : 1);
       }}>
-      <div className='relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#152923] sm:aspect-[16/10]'>
+      <div className='relative aspect-square w-full overflow-hidden rounded-[24px] bg-[#152923]'>
         <img ref={image} src={slide.src} alt={slide.alt} draggable={false} className='block size-full object-cover' />
         <canvas ref={canvas} hidden aria-hidden className='pointer-events-none absolute inset-0 size-full' />
-        <div className='absolute inset-x-0 bottom-4 flex justify-center gap-3'>
+        <div className='absolute inset-x-4 bottom-4 mx-auto grid max-w-xs grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2'>
           <button type='button' className={button} aria-label='Previous photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(-1)}><Chevron previous /></button>
+          <output aria-live='polite' aria-atomic='true' className='min-w-0 truncate rounded-full bg-black/55 px-2 py-2 text-center text-sm font-semibold text-white sm:text-base'>
+            {slide.title ?? slide.alt}
+          </output>
           <button type='button' className={button} aria-label='Next photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(1)}><Chevron /></button>
         </div>
       </div>
-      <output aria-live='polite' className='sr-only'>Photo {current + 1} of {slides.length}: {slide.alt}</output>
     </section>
   );
 }
