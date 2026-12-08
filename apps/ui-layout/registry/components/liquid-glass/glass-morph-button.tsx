@@ -110,15 +110,19 @@ export function GlassMorphButton({ backdropImage, label }: {
 export default function GlassMorphButtonDemo() {
   const backdrop = useRef<HTMLImageElement>(null);
   return (
-    <section className='relative isolate grid min-h-[460px] place-items-center overflow-hidden bg-[#142839]' aria-label='Morphing glass button example'>
+    <section className='relative isolate overflow-hidden' aria-label='Morphing glass button example'>
       <img
         ref={backdrop}
         src='/image-effects/meadow-stream.webp'
-        className='pointer-events-none absolute inset-0 size-full object-cover'
+        className='block h-screen w-full object-cover'
         alt=''
         draggable={false}
       />
-      <GlassMorphButton backdropImage={backdrop} label='Field notes' />
+      <div className='pointer-events-none absolute inset-0 grid place-items-center'>
+        <div className='pointer-events-auto'>
+          <GlassMorphButton backdropImage={backdrop} label='Field notes' />
+        </div>
+      </div>
     </section>
   );
 }
