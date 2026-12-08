@@ -97,10 +97,11 @@ interface MorphingLiquidGlassProps {
   alt: string;
   className?: string;
   duration?: number;
+  onImageReveal?: (src: string) => void;
   onImageSettled?: (src: string) => void;
 }
 
-export function MorphingLiquidGlass({ src, alt, className, duration = 1350, onImageSettled }: MorphingLiquidGlassProps) {
+export function MorphingLiquidGlass({ src, alt, className, duration = 1350, onImageReveal, onImageSettled }: MorphingLiquidGlassProps) {
   const initialSource = useRef(src);
   const initialAlt = useRef(alt);
   const image = useRef<HTMLImageElement>(null);
@@ -110,14 +111,22 @@ export function MorphingLiquidGlass({ src, alt, className, duration = 1350, onIm
     const current = image.current;
     const layer = canvas.current;
     if (!current || !layer || !src) return;
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      onImageReveal?.(src);
+    };
     if (current.getAttribute('src') === src) {
       current.alt = alt;
+      reveal();
       onImageSettled?.(src);
       return;
     }
     if (!animationDuration || !current.complete || !current.naturalWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       current.src = src;
       current.alt = alt;
+      reveal();
       onImageSettled?.(src);
       return;
     }
@@ -128,6 +137,7 @@ export function MorphingLiquidGlass({ src, alt, className, duration = 1350, onIm
     if (!output || !buffer) {
       current.src = src;
       current.alt = alt;
+      reveal();
       onImageSettled?.(src);
       return;
     }
@@ -147,6 +157,7 @@ export function MorphingLiquidGlass({ src, alt, className, duration = 1350, onIm
       current!.src = src;
       current!.alt = alt;
       restore();
+      reveal();
       onImageSettled?.(src);
     };
     void next.decode().then(() => {
@@ -155,6 +166,7 @@ export function MorphingLiquidGlass({ src, alt, className, duration = 1350, onIm
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min(1, (now - start) / animationDuration);
+        if (progress >= .24) reveal();
         paintLiquid(output, buffer, before, after, progress * progress * (3 - 2 * progress));
         layer.hidden = false;
         current.style.opacity = '0';
@@ -168,7 +180,7 @@ export function MorphingLiquidGlass({ src, alt, className, duration = 1350, onIm
       cancelAnimationFrame(frame);
       restore();
     };
-  }, [src, alt, animationDuration, onImageSettled]);
+  }, [src, alt, animationDuration, onImageReveal, onImageSettled]);
 
   return (
     <div className={className} style={{ position: 'relative', aspectRatio: '1' }}>

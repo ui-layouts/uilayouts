@@ -28,7 +28,7 @@ function paintWave(
   direction: number,
 ) {
   const { width, height } = outgoing;
-  const band = width * .13;
+  const band = width * .16;
   const sweep = -band * 2 + (width + band * 4) * progress;
   const energy = Math.sin(Math.PI * progress);
   const rows = 36;
@@ -46,7 +46,7 @@ function paintWave(
   for (let row = 0; row < rows; row++) {
     const y = Math.floor(row * height / rows);
     const h = Math.floor((row + 1) * height / rows) - y;
-    const crest = sweep + energy * band * (.38 * Math.sin(row / rows * Math.PI * 2 - progress * 5));
+    const crest = sweep + energy * band * (.52 * Math.sin(row / rows * Math.PI * 2 - progress * 5));
     const left = Math.floor(clamp(crest - band * 1.65, width));
     const right = Math.ceil(clamp(crest + band * 1.65, width));
     piece(incoming, 0, y, left, h);
@@ -57,18 +57,27 @@ function paintWave(
       if (!w) continue;
       const phase = (x + w / 2 - crest) / band;
       const slope = phase * Math.exp(-phase * phase);
-      const bend = slope * band * .77 * energy;
+      const bend = slope * band * 1.12 * energy;
       const mix = clamp(.5 - phase * .9, 1);
       ctx.globalAlpha = 1;
       piece(outgoing, x, y, w, h, bend);
       ctx.globalAlpha = mix * mix * (3 - 2 * mix);
       piece(incoming, x, y, w, h, bend);
-      ctx.globalAlpha = Math.max(0, slope) * energy * .18;
+      ctx.globalAlpha = Math.max(0, slope) * energy * .38;
       ctx.fillStyle = '#e7f7ff';
       ctx.fillRect(mirror(x, w), y, w, h);
       ctx.globalAlpha = 1;
     }
   }
+}
+
+function Chevron({ previous = false }: { previous?: boolean }) {
+  return (
+    <svg aria-hidden='true' width='28' height='28' viewBox='0 0 24 24' fill='none'>
+      <path d={previous ? 'm15 5-7 7 7 7' : 'm9 5 7 7-7 7'}
+        stroke='currentColor' strokeWidth='2.3' strokeLinecap='round' strokeLinejoin='round' />
+    </svg>
+  );
 }
 
 export function LiquidRippleSlider({ slides, className }: {
@@ -142,7 +151,7 @@ export function LiquidRippleSlider({ slides, className }: {
     const start = performance.now();
     const tick = (now: number) => {
       if (request !== generation.current) return;
-      const t = Math.min(1, (now - start) / 760);
+      const t = Math.min(1, (now - start) / 1220);
       paintWave(ctx, outgoing, incoming, t * t * (3 - 2 * t), direction);
       layer.hidden = false;
       if (t >= 1) release(true);
@@ -152,7 +161,7 @@ export function LiquidRippleSlider({ slides, className }: {
   }
 
   if (!slide) return null;
-  const button = 'grid size-12 place-items-center rounded-full border border-white/35 bg-black/45 text-xl text-white hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-disabled:opacity-60';
+  const button = 'grid size-14 cursor-pointer place-items-center rounded-full border border-white/35 bg-black/55 text-white hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-disabled:cursor-wait aria-disabled:opacity-60';
 
   return (
     <section aria-label='Liquid ripple photo slider' className={className}
@@ -165,8 +174,8 @@ export function LiquidRippleSlider({ slides, className }: {
         <img ref={image} src={slide.src} alt={slide.alt} draggable={false} className='block size-full object-cover' />
         <canvas ref={canvas} hidden aria-hidden className='pointer-events-none absolute inset-0 size-full' />
         <div className='absolute inset-x-0 bottom-4 flex justify-center gap-3'>
-          <button type='button' className={button} aria-label='Previous photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(-1)}>‹</button>
-          <button type='button' className={button} aria-label='Next photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(1)}>›</button>
+          <button type='button' className={button} aria-label='Previous photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(-1)}><Chevron previous /></button>
+          <button type='button' className={button} aria-label='Next photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(1)}><Chevron /></button>
         </div>
       </div>
       <output aria-live='polite' className='sr-only'>Photo {current + 1} of {slides.length}: {slide.alt}</output>
