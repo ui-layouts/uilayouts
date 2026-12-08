@@ -74,7 +74,7 @@ export default function GlassNavigationDemo() {
   const landscape = useRef<HTMLImageElement>(null);
 
   return (
-    <section ref={scene} aria-label='Glass navigation example' className='relative'>
+    <section ref={scene} aria-label='Glass navigation example' className='relative w-full'>
       <img
         ref={landscape}
         src='/image-effects/meadow-stream.webp'

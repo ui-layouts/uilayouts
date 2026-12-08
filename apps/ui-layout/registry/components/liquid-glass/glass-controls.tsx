@@ -8,7 +8,7 @@ export default function GlassControls() {
   const [enabled, setEnabled] = useState(false);
 
   return (
-    <div className='grid min-h-[440px] place-items-center px-6 py-12'>
+    <div className='grid min-h-[440px] w-full place-items-center bg-white px-6 py-12 text-neutral-950'>
       <div className='grid w-full max-w-[380px] justify-items-center gap-20'>
         <GlassSlider label='Adjust level' value={level} onValueChange={setLevel} />
         <GlassSwitch label='Toggle setting' checked={enabled} onCheckedChange={setEnabled} />

@@ -110,7 +110,7 @@ export function GlassMorphButton({ backdropImage, label }: {
 export default function GlassMorphButtonDemo() {
   const backdrop = useRef<HTMLImageElement>(null);
   return (
-    <section className='relative isolate overflow-hidden' aria-label='Morphing glass button example'>
+    <section className='relative isolate w-full overflow-hidden' aria-label='Morphing glass button example'>
       <img
         ref={backdrop}
         src='/image-effects/meadow-stream.webp'
