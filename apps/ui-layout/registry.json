@@ -2069,6 +2069,28 @@
       ]
     },
     {
+      "name": "liquid-glass-controls",
+      "type": "registry:component",
+      "title": "Liquid Glass Controls",
+      "description": "A slider and switch with compact thumbs that expand into glass on press.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-glass.tsx"
+        },
+        {
+          "path": "./components/ui/liquid-glass-controls.tsx",
+          "type": "registry:file",
+          "target": "components/ui/liquid-glass-controls.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-glass",
       "type": "registry:component",
       "title": "Liquid Glass",
@@ -2107,12 +2129,33 @@
       ]
     },
     {
+      "name": "glass-morph-button",
+      "type": "registry:component",
+      "title": "Glass Morph Button",
+      "description": "A circular glass icon that squeezes and expands into a labeled pill.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "./components/ui/liquid-glass.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-glass.tsx"
+        },
+        {
+          "path": "./registry/components/liquid-glass/glass-morph-button.tsx",
+          "type": "registry:component",
+          "target": "components/glass-morph-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "liquid-glass-navigation-menu",
       "type": "registry:component",
       "title": "Liquid Glass Navigation Menu",
-      "description": "Open a Base UI navigation menu over a refractive glass backdrop.",
+      "description": "A draggable Liquid Glass navigation bar with direct links over a refractive backdrop.",
       "dependencies": [
-        "@base-ui/react",
         "lucide-react",
         "motion"
       ],
