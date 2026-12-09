@@ -3,7 +3,7 @@
 import { ScrollArea } from '@/components/website/ui//scroll-area';
 import { groupedDocsNavigationCategories } from '@/lib/grouped-docs';
 import { cn } from '@/lib/utils';
-import { Command } from 'cmdk';
+import { Command, defaultFilter } from 'cmdk';
 import {
   CornerDownLeft,
   LaptopIcon,
@@ -16,6 +16,17 @@ import { useRouter } from 'next/navigation';
 import * as React from 'react';
 import { ResponsiveModal, ResponsiveModalContent } from '../ui/responsive-modal';
 import { basePath } from './sidebar';
+
+function filterSearchItem(title: string, search: string, tags: string[] = []) {
+  const name = title.toLowerCase();
+  const query = search.trim().toLowerCase().replace(/\s+/g, ' ');
+
+  if (!query || name === query) return 1;
+  if (name.startsWith(query)) return 0.9;
+  if (name.includes(query)) return 0.8;
+
+  return defaultFilter(name, query, tags) * 0.5;
+}
 
 function highlightMatch(text: string, query: string) {
   if (!query) return text;
@@ -121,7 +132,7 @@ export function SearchDialog({
         clsBtnClassname='top-1 right-1'
       >
         <ResponsiveModalContent>
-          <Command className='[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-4 [&_[cmdk-input-wrapper]_svg]:w-4 [&_[cmdk-input]]:h-14 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-2 [&_[cmdk-item]_svg]:h-4 [&_[cmdk-item]_svg]:w-4'>
+          <Command filter={filterSearchItem} className='[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-4 [&_[cmdk-input-wrapper]_svg]:w-4 [&_[cmdk-input]]:h-14 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-2 [&_[cmdk-item]_svg]:h-4 [&_[cmdk-item]_svg]:w-4'>
             <Command.Input
               ref={inputRef}
               value={search}
@@ -157,7 +168,8 @@ export function SearchDialog({
                   {basePath.map((item) => (
                     <Command.Item
                       key={item.href}
-                      value={`${item.name} ${item?.tags?.join(' ') || ''}`}
+                      value={item.name}
+                      keywords={item.tags}
                       onSelect={() => runCommand(() => router.push(item.href))}
                       className='relative flex select-none items-center gap-2 rounded-lg p-0 text-sm cursor-pointer aria-selected:bg-accent aria-selected:text-accent-foreground'
                     >
@@ -171,10 +183,11 @@ export function SearchDialog({
 
                 {groupedItems.map(([group, items]) => (
                   <Command.Group key={group} heading={group}>
-                    {items.map((item, index) => (
+                    {items.map((item) => (
                       <Command.Item
                         key={item.href}
-                        value={`${item.name} ${item?.tags?.join(' ') || ''}`}
+                        value={item.name}
+                        keywords={item.tags}
                         onSelect={() => runCommand(() => router.push(item.href))}
                         className='relative flex select-none rounded-lg items-center gap-2 text-sm cursor-pointer aria-selected:bg-accent aria-selected:text-accent-foreground border border-transparent aria-selected:border-border'
                       >
