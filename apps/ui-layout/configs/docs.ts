@@ -734,7 +734,7 @@ export const DocsNavigationCategories: DocsNavigationCategory[] = [
   },
   {
     href: '/components/tabs',
-    name: 'Tabs',
+    name: 'Animated Tabs',
     key: DOCS_CATEGORY_KEY['tabs'],
     group: DOCS_CATEGORY_GROUP.Navigation,
     tags: ['tabs', 'ui', 'navigation', 'component', 'design', 'creative', 'form', 'registration'],
