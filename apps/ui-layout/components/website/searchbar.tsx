@@ -201,7 +201,7 @@ export function SearchDialog({
               placeholder='Type a command or search...'
               className='w-full rounded-tl-lg rounded-tr-lg border-b border-border px-4 outline-hidden bg-muted/50'
             />
-            <Command.List className='border-none'>
+            <Command.List className='border-none pt-2'>
               <ScrollArea className='h-[350px]'>
                 {!query && (
                   <Command.Group className='py-2'>
