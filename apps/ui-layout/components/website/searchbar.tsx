@@ -54,23 +54,36 @@ export function SearchDialog({
 
   const query = search.trim().toLowerCase().replace(/\s+/g, ' ');
   const [selection, setSelection] = React.useState({ query: '', value: '' });
-  const navigationGroups: [string, SearchItem[]][] = [
-    ['Getting Started', basePath],
-    ...Object.entries(groupedDocsNavigationCategories),
-  ];
   const themes = [
     { name: 'Light', value: 'light', icon: <SunIcon /> },
     { name: 'Dark', value: 'dark', icon: <MoonIcon /> },
     { name: 'System', value: 'system', icon: <LaptopIcon /> },
   ];
-  const results = query
-    ? [...navigationGroups.flatMap(([, items]) => items), ...themes]
-        .map((item) => ({ item, score: scoreSearchItem(item, query) }))
-        .filter(({ score }) => score > 0)
-        .sort((a, b) => b.score - a.score)
-        .map(({ item }) => item)
-    : [];
-  const firstItem = query ? results[0] : basePath[0];
+  type DialogItem = SearchItem | (typeof themes)[number];
+
+  const groups: [string, DialogItem[]][] = [
+    ['Getting Started', basePath],
+    ...Object.entries(groupedDocsNavigationCategories),
+    ['Theme', themes],
+  ];
+  const visibleGroups = query
+    ? groups
+        .map(([heading, items]) => {
+          const matches = items
+            .map((item) => ({ item, score: scoreSearchItem(item, query) }))
+            .filter(({ score }) => score > 0)
+            .sort((a, b) => b.score - a.score);
+          return {
+            heading,
+            items: matches.map(({ item }) => item),
+            bestScore: matches[0]?.score ?? 0,
+          };
+        })
+        .filter(({ bestScore }) => bestScore > 0)
+        .sort((a, b) => b.bestScore - a.bestScore)
+    : groups.map(([heading, items]) => ({ heading, items }));
+
+  const firstItem = visibleGroups[0]?.items[0];
   const firstValue = firstItem && ('href' in firstItem ? firstItem.href : firstItem.value);
   const selectedValue = selection.query === query && selection.value
     ? selection.value
@@ -114,7 +127,7 @@ export function SearchDialog({
     command();
   }, []);
 
-  function renderItem(item: SearchItem | (typeof themes)[number]) {
+  function renderItem(item: DialogItem) {
     const isPage = 'href' in item;
     const value = isPage ? item.href : item.value;
     return (
@@ -213,19 +226,15 @@ export function SearchDialog({
                     </a>
                   </Command.Group>
                 )}
-                {query ? (
-                  results.length ? results.map(renderItem) : <div className='p-4'>No results found.</div>
-                ) : (
-                  <>
-                    {navigationGroups.map(([group, items]) => (
-                      <Command.Group key={group} heading={group}>
-                        {items.map(renderItem)}
-                      </Command.Group>
-                    ))}
-                    <Command.Separator />
-                    <Command.Group heading='Theme'>{themes.map(renderItem)}</Command.Group>
-                  </>
-                )}
+                {visibleGroups.length === 0 && <div className='p-4'>No results found.</div>}
+                {visibleGroups.map(({ heading, items }) => (
+                  <React.Fragment key={heading}>
+                    {!query && heading === 'Theme' && <Command.Separator />}
+                    <Command.Group heading={heading}>
+                      {items.map(renderItem)}
+                    </Command.Group>
+                  </React.Fragment>
+                ))}
               </ScrollArea>
             </Command.List>
           </Command>
