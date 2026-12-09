@@ -123,15 +123,32 @@ export const TabsBtn: React.FC<TabsBtnProps> = React.memo(({ children, className
     };
     const end = { left: '0px', top: '0px', width: `${to.width}px`, height: `${to.height}px` };
 
-    // Expand one pill to span both tabs before its trailing edge catches up.
-    const stretch = {
-      ...end,
-      left: `${Math.min(from.left - to.left, 0)}px`,
-      width: `${Math.max(from.right, to.right) - Math.min(from.left, to.left)}px`,
-      offset: 0.44,
-    };
-    const animation = pill.animate(wobbly ? [start, stretch, end] : [start, end], {
-      duration: wobbly ? 360 : 200,
+    const leftDelta = to.left - from.left;
+    const rightDelta = to.right - from.right;
+    const sameRow = Math.abs(from.top - to.top) < 1;
+    const movingRight = leftDelta > 1 && rightDelta > 1;
+    const movingLeft = leftDelta < -1 && rightDelta < -1;
+    const separateBounds = from.right <= to.left || from.left >= to.right;
+    const shouldStretch = wobbly && sameRow && separateBounds && (movingRight || movingLeft);
+
+    // Give the leading edge a head start. If the pill already spans the
+    // destination after a fast reversal, let both edges settle immediately.
+    const keyframes = shouldStretch
+      ? [
+          start,
+          ...[0.25, 0.75].map((offset) => {
+            const leading = offset / 0.75;
+            const trailing = (offset - 0.25) / 0.75;
+            const left = from.left + leftDelta * (movingRight ? trailing : leading);
+            const right = from.right + rightDelta * (movingRight ? leading : trailing);
+            return { ...end, left: `${left - to.left}px`, width: `${right - left}px`, offset };
+          }),
+          end,
+        ]
+      : [start, end];
+
+    const animation = pill.animate(keyframes, {
+      duration: shouldStretch ? 360 : 200,
       easing: 'ease-in-out',
     });
 
