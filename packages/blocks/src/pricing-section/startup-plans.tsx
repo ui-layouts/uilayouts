@@ -11,7 +11,7 @@ export const StartupPlans = () => {
     <>
       <section
         ref={timelineRef}
-        className="py-24 bg-neutral-100/50 min-h-screen flex flex-col items-center gap-12 px-6 font-dmSans"
+        className="py-12 sm:py-20 lg:py-24 bg-neutral-100/50 min-h-screen flex flex-col items-center gap-12 px-6 font-dmSans"
       >
         <div className="max-w-4xl mx-auto">
           <div className="text-left mb-12">
@@ -19,7 +19,7 @@ export const StartupPlans = () => {
               animationNum={1}
               timelineRef={timelineRef}
               as="h2"
-              className="text-4xl md:text-5xl font-semibold tracking-tight mb-4"
+              className="text-4xl md:text-5xl font-semibold tracking-[-0.035em] mb-4 leading-[1.12]"
             >
               Flexible plans for every business
             </TimelineAnimation>
@@ -83,7 +83,7 @@ export const StartupPlans = () => {
               </div>
               <TimelineAnimation animationNum={4} timelineRef={timelineRef}>
                 <Button
-                  className="w-full py-8 rounded-2xl bg-black text-white gap-2 active:scale-98 text-lg transition-transform shadow-[inset_3px_4px_5px_0px_rgba(183,183,183,0.5),inset_-2px_-2px_5px_0px_rgba(255,255,255,0.5)]"
+                  className="w-full py-8 rounded-2xl bg-black text-white gap-2 active:scale-98 text-lg transition-transform shadow-[inset_3px_4px_5px_0px_rgba(183,183,183,0.5),inset_-2px_-2px_5px_0px_rgba(255,255,255,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                   size="lg"
                 >
                   Get started <ChevronRight className="size-5" />
@@ -102,7 +102,7 @@ export const StartupPlans = () => {
               </div>
               <div className="space-y-6">
                 <div className="pt-4">
-                  <h3 className="text-2xl font-bold mb-2">Startup Plan</h3>
+                  <h3 className="text-2xl font-bold mb-2 tracking-tight">Startup Plan</h3>
                   <p className="text-neutral-400 text-sm">
                     For experienced developers and small teams.
                   </p>
@@ -147,7 +147,7 @@ export const StartupPlans = () => {
                   ))}
                 </div>
                 <TimelineAnimation animationNum={6} timelineRef={timelineRef}>
-                  <Button className="w-full py-4 rounded-2xl active:scale-98 bg-orange-500 hover:bg-orange-500 border-none text-lg shadow-[inset_3px_4px_5px_0px_rgba(0,0,0,0.5),inset_-2px_-2px_5px_0px_rgba(255,255,255,0.5)]">
+                  <Button className="w-full py-4 rounded-2xl active:scale-98 bg-orange-500 hover:bg-orange-500 border-none text-lg shadow-[inset_3px_4px_5px_0px_rgba(0,0,0,0.5),inset_-2px_-2px_5px_0px_rgba(255,255,255,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"

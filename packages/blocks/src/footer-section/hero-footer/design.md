@@ -63,11 +63,11 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 2. Structural border treatment
 
-[Open the exact implementation (lines 94–100)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/hero-footer.tsx#L94-L100) — The border placement creates the block’s visual grouping and alignment.
+[Open the exact implementation (lines 48–54)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/hero-footer.tsx#L48-L54) — The border placement creates the block’s visual grouping and alignment.
 
 ### 3. Structural border treatment
 
-[Open the exact implementation (lines 101–123)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/hero-footer.tsx#L101-L123) — The border placement creates the block’s visual grouping and alignment.
+[Open the exact implementation (lines 92–100)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/hero-footer.tsx#L92-L100) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons

@@ -97,7 +97,7 @@ export const FaqJourney = () => {
           timelineRef={timelineRef}
           animationNum={0}
           as="h1"
-          className="text-2xl sm:text-3xl font-medium text-neutral-900  mb-10 text-center"
+          className="text-2xl sm:text-3xl font-medium text-neutral-900  mb-10 text-center tracking-tight leading-[1.12]"
         >
           Frequently Asked Questions
         </TimelineAnimation>
@@ -125,13 +125,13 @@ export const FaqJourney = () => {
                   <TimelineAnimation
                     animationNum={idx + 1}
                     timelineRef={timelineRef}
-                    className="flex-1 bg-neutral-100 border border-slate-100 rounded-3xl p-2  transition-all duration-500"
+                    className="flex-1 bg-neutral-100 border border-neutral-100 rounded-xl p-2  transition-all duration-500"
                   >
                     <AccordionHeader className="p-4 sm:p-6 text-xl font-semibold font-spaceGrotesk rounded-2xl data-active:bg-white">
                       {item.question}
                     </AccordionHeader>
                     <AccordionPanel className="data-active:bg-transparent">
-                      <div className="text-slate-500  border-t border-slate-100 pt-4 mt-2">
+                      <div className="text-slate-500  border-t border-neutral-100 pt-4 mt-2">
                         {item.answer}
                       </div>
                     </AccordionPanel>

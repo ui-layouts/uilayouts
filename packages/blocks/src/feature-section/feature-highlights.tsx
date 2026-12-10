@@ -22,12 +22,12 @@ const darkFeatures = [
 
 export const FeatureHighlights = () => {
   return (
-    <section className="bg-black py-32 px-6 min-h-screen font-dmSans">
+    <section className="bg-black py-12 sm:py-20 lg:py-24 px-6 min-h-screen font-dmSans">
       <div className="max-w-7xl mx-auto">
         <span className="text-pink-500 text-sm font-bold uppercase tracking-widest block mb-6">
           Key Highlights
         </span>
-        <h2 className="text-white text-5xl font-bold mb-20 text-balance tracking-tight">
+        <h2 className="text-white text-4xl sm:text-5xl font-bold mb-20 text-balance tracking-[-0.035em] leading-[1.12]">
           Why Toast only?
         </h2>
 
@@ -40,13 +40,13 @@ export const FeatureHighlights = () => {
               <div className="size-10 flex items-center justify-center mb-10 text-pink-500">
                 <f.icon className="size-8" />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-4 tracking-tight">
+              <h3 className="text-2xl font-bold text-white mb-4 tracking-[-0.035em]">
                 {f.title}
               </h3>
               <p className="text-slate-400 leading-relaxed mb-10 text-pretty">
                 {f.desc}
               </p>
-              <button className="flex items-center gap-2 text-slate-300 group-hover:text-pink-500 transition-colors font-medium">
+              <button className="flex items-center gap-2 text-slate-300 group-hover:text-pink-500 transition-colors font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Learn more <ArrowRight className="size-4" />
               </button>
             </div>

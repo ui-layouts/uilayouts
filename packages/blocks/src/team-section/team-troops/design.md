@@ -18,23 +18,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-Graphic monochrome roster defines the identity. The section should feel purposeful and visually specific; new sections should inherit its visual mechanism, not merely its colors.
+A portrait grid presents each role and person on the same visual rail.
 
 ## Typography
 
-Use a strong team heading, readable names, muted roles, and 10–12px metadata only for tags/status. The source’s concrete type anchors are `text-6xl`, `font-semibold`, `font-spaceGrotesk`, `text-lg`, `text-base`, `text-2xl`, `font-bold`, `text-sm`.
+Use a strong team heading, readable names, muted roles, and 10–12px metadata only for tags/status. The source’s concrete type anchors are `text-6xl`, `font-semibold`, `font-spaceGrotesk`, `text-lg`, `text-base`, `text-sm`, `text-4xl`, `tracking-tight`.
 
 ## Palette and contrast
 
-Core palette: `bg-white`, `text-[#4B70F5]`, `text-neutral-500`, `text-blue-600`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-white`, `text-[#4B70F5]`, `text-neutral-500`, `text-blue-700`, `text-neutral-600`, `border-white`, `border-black`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Use a responsive portrait grid with consistent card aspect ratios; hover overlays must remain reachable without covering names.
+Reflow equal-width portrait tracks from two columns to three and then five as space allows. Keep the name and role aligned above each portrait.
 
 ## Background construction
 
-Use strong black borders and shadows on white cards, grayscale portraits that develop into color, and #4B70F5/blue for role or action cues.
+Use a plain canvas and reserve the blue accent for names and the illustrated callout. Preserve the grayscale portrait hover effect.
 
 ## Imagery and iconography
 
@@ -42,7 +42,7 @@ Portraits are the visual core. Preserve deliberate grayscale, crop, overlay, and
 
 ## Unique components and signature effects
 
-1. **Graphic monochrome roster.** Use strong black borders and shadows on white cards, grayscale portraits that develop into color, and #4B70F5/blue for role or action cues.
+1. **Graphic monochrome roster.** Use a plain canvas and reserve the blue accent for names and the illustrated callout. Preserve the grayscale portrait hover effect.
    - **Use it for:** making a team feel like a bold collection of profile cards
    - **Implementation:** use the audited GitHub ranges below.
 

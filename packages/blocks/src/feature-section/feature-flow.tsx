@@ -68,7 +68,7 @@ const items = [
 
 export const FeatureFlow: React.FC = () => {
   return (
-    <section className="py-32 px-6 bg-white overflow-hidden font-manrope relative">
+    <section className="py-12 sm:py-20 lg:py-24 px-6 bg-white overflow-hidden font-manrope relative">
       <div className="max-w-7xl mx-auto">
         <Carousel options={{ align: 'start', loop: false }}>
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
@@ -76,7 +76,7 @@ export const FeatureFlow: React.FC = () => {
               <span className="px-3 py-1 bg-slate-50 text-slate-500 text-[10px] font-bold uppercase tracking-widest rounded mb-6 inline-block">
                 Faster Sales
               </span>
-              <h2 className="text-5xl font-bold text-slate-900 mb-6 tracking-tight text-balance">
+              <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6 tracking-[-0.035em] text-balance leading-[1.12]">
                 Prospect to customer, faster than ever!
               </h2>
               <p className="text-slate-500 text-lg text-pretty">
@@ -90,13 +90,13 @@ export const FeatureFlow: React.FC = () => {
               {/* <SliderSnapDisplay className="text-sm" /> */}
               <div className="flex gap-4">
                 <SliderPrevButton
-                  className="size-12 rounded-full border disabled:opacity-40 cursor-pointer backdrop-blur-lg border-slate-200 flex items-center justify-center hover:bg-slate-50 transition-colors"
+                  className="size-12 rounded-full border disabled:opacity-40 cursor-pointer backdrop-blur-lg border-neutral-200 flex items-center justify-center hover:bg-slate-50 transition-colors"
                   aria-label="Previous"
                 >
                   <ChevronLeft className="size-5 text-orange-600" />
                 </SliderPrevButton>
                 <SliderNextButton
-                  className="size-12 rounded-full disabled:opacity-40 cursor-pointer border backdrop-blur-lg border-slate-200 flex items-center justify-center hover:bg-slate-50 transition-colors"
+                  className="size-12 rounded-full disabled:opacity-40 cursor-pointer border backdrop-blur-lg border-neutral-200 flex items-center justify-center hover:bg-slate-50 transition-colors"
                   aria-label="Next"
                 >
                   <ChevronRight className="size-5 text-orange-600" />
@@ -119,12 +119,12 @@ export const FeatureFlow: React.FC = () => {
 }
 
 const FlowCard = ({ icon: Icon, title, desc }: any) => (
-  <div className="bg-orange-50/20 border border-orange-100/50 p-8 rounded-2xl flex flex-col gap-10 hover:shadow-lg transition-shadow duration-300 h-full">
+  <div className="bg-orange-50/20 border border-orange-100/50 p-8 rounded-xl flex flex-col gap-10 hover:shadow-lg transition-shadow duration-300 h-full">
     <div className="size-10 flex items-center justify-center text-orange-600">
       <Icon className="size-8" />
     </div>
     <div className="space-y-4">
-      <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+      <h3 className="text-xl font-bold text-slate-900 tracking-[-0.035em]">
         {title}
       </h3>
       <p className="text-slate-500 text-sm leading-relaxed text-pretty">

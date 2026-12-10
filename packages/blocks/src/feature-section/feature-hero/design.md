@@ -25,7 +25,7 @@ Masked blue horizon defines the identity. The section should feel purposeful and
 
 ## Typography
 
-Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-dmSans`, `text-4xl`, `text-5xl`, `font-bold`, `tracking-tight`, `text-lg`, `text-xl`, `leading-relaxed`, `text-sm`.
+Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-dmSans`, `text-4xl`, `text-5xl`, `font-bold`, `text-lg`, `text-xl`, `leading-relaxed`, `text-sm`.
 
 ## Palette and contrast
 

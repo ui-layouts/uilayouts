@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 
 export const AboutAgency = () => {
   return (
-    <section className="relative pt-24 pb-32 px-6 overflow-hidden bg-white text-black">
+    <section className="relative pt-12 sm:pt-20 lg:pt-24 pb-12 sm:pb-20 lg:pb-24 px-6 overflow-hidden bg-white text-black">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           <div className="space-y-10">
@@ -13,7 +13,7 @@ export const AboutAgency = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
             >
-              <h1 className="text-7xl md:text-8xl font-bold font-spaceGrotesk tracking-tighter ">
+              <h1 className="text-4xl md:text-8xl font-bold font-spaceGrotesk tracking-tighter leading-[1.12]">
                 About our <br /> agency.
               </h1>
             </motion.div>
@@ -35,7 +35,7 @@ export const AboutAgency = () => {
               </p>
 
               <div className="pt-4">
-                <Button className="h-12 px-8 bg-black dark:hover:bg-black/90 hover:bg-black/90 text-white rounded-full font-bold text-sm transition-transform active:scale-95 duration-200">
+                <Button className="h-12 px-8 bg-black dark:hover:bg-black/90 hover:bg-black/90 text-white rounded-full font-bold text-sm transition-transform active:scale-95 duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                   Our Portfolio
                 </Button>
               </div>

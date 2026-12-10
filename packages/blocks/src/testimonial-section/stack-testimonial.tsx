@@ -56,7 +56,7 @@ export const StackTestimonials = () => {
     <section className="relative font-manrope w-full bg-linear-to-br from-zinc-50 to-white py-16 px-6">
       <div className="max-w-2xl mx-auto">
         <article>
-          <h2 className="text-5xl font-bold tracking-tight text-zinc-900 mb-4">
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.035em] text-zinc-900 mb-4 leading-[1.12]">
             Customer Stories
           </h2>
           <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
@@ -126,7 +126,7 @@ export const StackTestimonials = () => {
                     <span className="text-xs font-semibold uppercase tracking-widest text-zinc-300">
                       Verified Review
                     </span>
-                    <button className="text-xs font-semibold hover:underline">
+                    <button className="text-xs font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                       Read full story →
                     </button>
                   </div>
@@ -140,7 +140,7 @@ export const StackTestimonials = () => {
         <div className="flex items-center justify-center gap-4 mt-8">
           <Button
             onClick={handlePrevious}
-            className="px-4 py-2 gap-0 flex items-center bg-zinc-900 text-white rounded-full text-sm font-medium hover:bg-zinc-800 transition-colors"
+            className="px-4 py-2 gap-0 flex items-center bg-zinc-900 text-white rounded-full text-sm font-medium hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -171,7 +171,7 @@ export const StackTestimonials = () => {
 
           <Button
             onClick={handleNext}
-            className="px-4 py-2 gap-0 flex items-center bg-zinc-900 text-white rounded-full text-sm font-medium hover:bg-zinc-800 transition-colors"
+            className="px-4 py-2 gap-0 flex items-center bg-zinc-900 text-white rounded-full text-sm font-medium hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
           >
             Next{' '}
             <svg

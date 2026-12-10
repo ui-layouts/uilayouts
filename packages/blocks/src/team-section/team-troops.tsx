@@ -41,7 +41,7 @@ export const TeamTroops = () => {
 
   return (
     <section
-      className="bg-white min-h-screen p-10 py-10 relative"
+      className="relative bg-white px-5 py-12 sm:px-8 sm:py-20"
       ref={timelineRef}
     >
       <div className="max-w-7xl mx-auto text-center">
@@ -49,7 +49,7 @@ export const TeamTroops = () => {
           timelineRef={timelineRef}
           animationNum={1}
           as="h2"
-          className="text-6xl font-semibold font-spaceGrotesk text-[#4B70F5] mb-2"
+          className="text-4xl sm:text-6xl font-semibold font-spaceGrotesk text-[#4B70F5] mb-2 tracking-tight leading-[1.12]"
         >
           Our Troops
         </TimelineAnimation>
@@ -65,7 +65,7 @@ export const TeamTroops = () => {
         </TimelineAnimation>
       </div>
 
-      <div className="max-w-7xl mx-auto relative xl:flex flex xl:flex-row md:flex-row-reverse flex-col-reverse justify-between items-end gap-4 mt-10">
+      <div className="relative mx-auto mt-8 grid max-w-7xl grid-cols-2 items-end gap-4 sm:mt-10 md:grid-cols-3 xl:grid-cols-5">
         {[
           'https://images.unsplash.com/photo-1544168190-79c17527004f?q=80&w=688&auto=format&fit=crop',
           'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=687&auto=format&fit=crop',
@@ -81,10 +81,10 @@ export const TeamTroops = () => {
           >
             {/* Floating Label */}
             <div className="text-left transition-all duration-500 pb-5">
-              <h4 className="text-blue-600 md:text-base text-2xl font-bold whitespace-nowrap font-spaceGrotesk">
+              <h4 className="text-base font-semibold tracking-tight text-blue-700">
                 {TROOPS[i]?.name}
               </h4>
-              <p className="text-neutral-400 text-sm whitespace-nowrap">
+              <p className="text-sm text-neutral-600">
                 {TROOPS[i]?.role}
               </p>
             </div>

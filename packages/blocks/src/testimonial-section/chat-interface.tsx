@@ -125,7 +125,7 @@ export const ChatTestimonials: React.FC = () => {
       <div className="max-w-7xl mx-auto py-16 relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-5xl font-bold tracking-tight text-zinc-900 mb-4">
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.035em] text-zinc-900 mb-4 leading-[1.12]">
             Live Support Conversations
           </h2>
           <p className="text-lg text-zinc-600 max-w-3xl mx-auto">
@@ -142,9 +142,9 @@ export const ChatTestimonials: React.FC = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              className="bg-white rounded-2xl p-8 border border-zinc-200 "
+              className="bg-white rounded-xl p-8 border border-zinc-200 "
             >
-              <h3 className="text-2xl font-bold text-zinc-900 mb-4">
+              <h3 className="text-2xl font-bold text-zinc-900 mb-4 tracking-tight">
                 Real Customer Experiences
               </h3>
               <p className="text-zinc-600 mb-6 leading-relaxed">
@@ -265,14 +265,14 @@ export const ChatTestimonials: React.FC = () => {
 
           {/* Right - Chat Interface */}
           <div className="lg:sticky lg:top-8">
-            <div className="bg-white rounded-2xl border border-zinc-200  overflow-hidden">
+            <div className="bg-white rounded-xl border border-zinc-200  overflow-hidden">
               {/* Chat Header */}
               <div className="bg-zinc-50 px-6 py-4 border-b border-zinc-200">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="relative">
-                      <div className="size-3 bg-green-500 rounded-full animate-pulse" />
-                      <div className="absolute inset-0 size-3 bg-green-500 rounded-full animate-ping opacity-75" />
+                      <div className="size-3 bg-green-500 rounded-full animate-pulse motion-reduce:animate-none" />
+                      <div className="absolute inset-0 size-3 bg-green-500 rounded-full animate-ping opacity-75 motion-reduce:animate-none" />
                     </div>
                     <div>
                       <p className="font-semibold text-zinc-900">
@@ -437,7 +437,7 @@ export const ChatTestimonials: React.FC = () => {
                           className="size-full object-cover"
                         />
                       </div>
-                      <div className="bg-zinc-50 border border-zinc-200 rounded-2xl rounded-tl-sm ">
+                      <div className="bg-zinc-50 border border-zinc-200 rounded-xl rounded-tl-sm ">
                         <TypingIndicator />
                       </div>
                     </motion.div>
@@ -453,7 +453,7 @@ export const ChatTestimonials: React.FC = () => {
                     placeholder="Type a message..."
                     className="flex-1 px-4 py-3 bg-white border border-zinc-200 rounded-full text-sm focus:outline-none focus:border-zinc-300"
                   />
-                  <button className="size-10 bg-zinc-900 text-white rounded-full flex items-center justify-center hover:bg-zinc-800 transition-colors">
+                  <button className="size-10 bg-zinc-900 text-white rounded-full flex items-center justify-center hover:bg-zinc-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                     <svg
                       className="w-5 h-5"
                       fill="none"

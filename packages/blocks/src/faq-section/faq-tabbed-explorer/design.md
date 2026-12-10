@@ -22,23 +22,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-Neumorphic topic explorer defines the identity. The section should feel purposeful and visually specific; new sections should inherit its visual mechanism, not merely its colors.
+A quiet two-pane knowledge base gives categories and question rows separate working areas.
 
 ## Typography
 
-Questions are medium/semibold and answers are relaxed body text; category labels remain compact and muted. The source’s concrete type anchors are `text-sm`, `font-semibold`, `font-spaceGrotesk`, `tracking-widest`, `font-medium`, `text-2xl`.
+Questions are medium/semibold and answers are relaxed body text; category labels remain compact and muted. The source’s concrete type anchors are `text-sm`, `font-semibold`, `font-medium`, `text-2xl`, `text-xs`, `tracking-tight`.
 
 ## Palette and contrast
 
-Core palette: `bg-white`, `bg-slate-50`, `border-slate-200`, `text-slate-400`, `shadow-[30px_54px_67px_0px_rgba(209,217,230,0.67),25px_27px_27px_-7px_rgba(209,217,230,0.34),-34px_-30px_65px_0px_rgba(255,255,255,0.75),-9px_-20px_29px_0px_rgba(255,255,255,0.54),-13px_-11px_22px_7px_rgba(255,255,255,0.25),-16px_-7px_21px_4px_rgba(255,255,255,0.25)]`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-background`, `text-foreground`, `border-border`, `bg-card`, `bg-muted/50`, `text-muted-foreground`, `bg-primary/10`, `bg-muted`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Keep question and answer alignment stable; split previews stack beneath questions on mobile and accordion controls span the row.
+Use a compact sidebar on desktop and a two-column category grid above the questions on narrow screens. Use even-height, ruled disclosure rows.
 
 ## Background construction
 
-Use slate-50 panels and a six-layer light/dark shadow recipe to create a deeply extruded navigation card; tabs change topic while the reading surface remains quiet.
+Use a muted sidebar, a card surface for answers, and a subtle tint to identify the category with aria-pressed set to true.
 
 ## Imagery and iconography
 
@@ -46,8 +46,8 @@ Use preview/product imagery when it clarifies answers; decorative scenery must r
 
 ## Unique components and signature effects
 
-1. **Neumorphic topic explorer.** Use slate-50 panels and a six-layer light/dark shadow recipe to create a deeply extruded navigation card; tabs change topic while the reading surface remains quiet.
-   - **Use it for:** turning a large FAQ set into a soft tactile explorer
+1. **Topic explorer.** Use a muted sidebar, a card surface for answers, and a subtle tint to identify the category with aria-pressed set to true.
+   - **Use it for:** browsing a large FAQ by topic
    - **Implementation:** use the audited GitHub ranges below.
 
 <!-- source-audit:start -->
@@ -57,15 +57,15 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 1. Structural border treatment
 
-[Open the exact implementation (lines 182–188)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-tabbed-explorer.tsx#L182-L188) — The border placement creates the block’s visual grouping and alignment.
+[Open the exact implementation (lines 181–188)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-tabbed-explorer.tsx#L181-L188) — The border placement creates the block’s visual grouping and alignment.
 
-### 2. Custom elevation recipe
+### 2. Source-specific visual behavior
 
-[Open the exact implementation (lines 194–201)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-tabbed-explorer.tsx#L194-L201) — The nonstandard shadow values create the block’s characteristic depth.
+[Open the exact implementation (lines 197–203)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-tabbed-explorer.tsx#L197-L203) — This source fragment contains a high-signal visual or interaction decision unique to the block.
 
 ### 3. Structural border treatment
 
-[Open the exact implementation (lines 222–230)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-tabbed-explorer.tsx#L222-L230) — The border placement creates the block’s visual grouping and alignment.
+[Open the exact implementation (lines 217–224)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-tabbed-explorer.tsx#L217-L224) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons
@@ -78,7 +78,7 @@ Rotate plus/chevron indicators and reveal answer height/opacity; preserve keyboa
 
 ## Rules for extending this design
 
-1. Carry the **Neumorphic topic explorer** into at least one meaningful focal area; reproduce its layer recipe rather than substituting a generic gradient.
+1. Carry the **Topic explorer** into at least one meaningful focal area; reproduce its layer recipe rather than substituting a generic gradient.
 2. Preserve the same responsive hierarchy and provide keyboard-visible focus and reduced-motion behavior.
 
 ## Do not

@@ -877,9 +877,9 @@ export const blocksDesign = [
         componentSrc: TeamTroops,
         filePath: [
           {
-            fileSrc: require('../../packages/blocks/src/team-section/team-synth.tsx?raw'),
-            pathSrc: '../../packages/blocks/src/team-section/team-synth.tsx',
-            fileName: 'team-synth.tsx',
+            fileSrc: require('../../packages/blocks/src/team-section/team-troops.tsx?raw'),
+            pathSrc: '../../packages/blocks/src/team-section/team-troops.tsx',
+            fileName: 'team-troops.tsx',
           },
           {
             fileSrc: require('./components/ui/timeline-animation.tsx?raw'),

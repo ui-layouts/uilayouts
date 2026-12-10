@@ -37,10 +37,10 @@ const integrations = [
 
 export const AboutSass = () => {
   return (
-    <section className="py-24 px-6 bg-zinc-50 text-black overflow-hidden">
+    <section className="py-12 sm:py-20 lg:py-24 px-6 bg-zinc-50 text-black overflow-hidden">
       <div className="max-w-7xl mx-auto space-y-24">
         {/* Main Brand Story */}
-        <div className="bg-white rounded-2xl p-10 md:p-16 shadow-sm border border-zinc-200/60 overflow-hidden relative">
+        <div className="bg-white rounded-xl p-10 md:p-16 shadow-sm border border-zinc-200/60 overflow-hidden relative">
           <img
             src="https://images.unsplash.com/photo-1759269834694-3daf291dce44?q=80&w=627&auto=format&fit=crop"
             alt=""
@@ -61,7 +61,7 @@ export const AboutSass = () => {
               </span>
             </motion.div>
 
-            <h2 className="text-6xl md:text-7xl font-bold tracking-tighter text-balance leading-[0.9] mb-8">
+            <h2 className="text-4xl md:text-7xl font-bold tracking-tighter text-balance leading-[0.9] mb-8">
               Built by developers, <br /> for the future of SaaS.
             </h2>
 
@@ -87,7 +87,7 @@ export const AboutSass = () => {
         {/* Dynamic Stats Section */}
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
-            <h3 className="text-4xl font-bold tracking-tight text-balance">
+            <h3 className="text-4xl font-bold tracking-[-0.035em] text-balance leading-[1.12]">
               Infrastructure that scales with your ambition.
             </h3>
             <p className="text-zinc-500 text-pretty leading-relaxed">
@@ -128,7 +128,7 @@ export const AboutSass = () => {
               </div>
               <div className="font-mono text-xs mb-16 text-zinc-500 flex justify-between uppercase">
                 <span>System Health</span>
-                <span className="text-emerald-500 animate-pulse font-bold">
+                <span className="text-emerald-500 animate-pulse font-bold motion-reduce:animate-none">
                   Optimal
                 </span>
               </div>
@@ -156,12 +156,12 @@ export const AboutSass = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="p-8 bg-white border border-zinc-100 rounded-3xl shadow-sm hover:shadow-md transition-shadow"
+              className="p-8 bg-white border border-zinc-100 rounded-xl shadow-sm hover:shadow-md transition-shadow"
             >
-              <div className="size-12 rounded-2xl bg-zinc-50 flex items-center border border-zinc-200 justify-center text-zinc-900 mb-6">
+              <div className="size-12 rounded-xl bg-zinc-50 flex items-center border border-zinc-200 justify-center text-zinc-900 mb-6">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-bold mb-3 tracking-tight font-dmSans">
+              <h3 className="text-xl font-bold mb-3 tracking-[-0.035em] font-dmSans">
                 {feature.title}
               </h3>
               <p className="text-sm text-zinc-500 leading-relaxed text-pretty">

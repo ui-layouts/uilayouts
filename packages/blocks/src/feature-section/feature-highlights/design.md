@@ -20,7 +20,7 @@ Black spotlight strip defines the identity. The section should feel purposeful a
 
 ## Typography
 
-Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-dmSans`, `text-sm`, `font-bold`, `tracking-widest`, `text-5xl`, `tracking-tight`, `text-2xl`, `leading-relaxed`, `font-medium`.
+Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-dmSans`, `text-sm`, `font-bold`, `tracking-widest`, `text-5xl`, `text-2xl`, `leading-relaxed`, `font-medium`, `text-4xl`.
 
 ## Palette and contrast
 

@@ -94,19 +94,19 @@ export const HeroDigitalSuccess = () => {
               </div>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Our Service
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 About Us
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Contact
               </a>
@@ -117,7 +117,7 @@ export const HeroDigitalSuccess = () => {
             as="button"
             animationNum={3}
             timelineRef={timelineRef}
-            className="flex items-center gap-2 w-fit px-8 py-4 rounded-full font-bold text-lg bg-neutral-800 text-white"
+            className="flex items-center gap-2 w-fit px-8 py-4 rounded-full font-bold text-lg bg-neutral-800 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <span className="w-2 h-2 rounded-full bg-red-500"></span>
             <span className="text-sm font-medium">Book a call</span>
@@ -152,13 +152,13 @@ export const HeroDigitalSuccess = () => {
             timelineRef={timelineRef}
             className="hidden md:flex items-center gap-12 text-sm text-white font-medium"
           >
-            <a href="#" className="hover:text-white transition">
+            <a href="#" className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Our Services
             </a>
-            <a href="#" className="hover:text-white transition">
+            <a href="#" className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               About Us
             </a>
-            <a href="#" className="hover:text-white transition">
+            <a href="#" className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Contact
             </a>
           </TimelineAnimation>
@@ -167,7 +167,7 @@ export const HeroDigitalSuccess = () => {
             as="button"
             animationNum={3}
             timelineRef={timelineRef}
-            className="flex items-center gap-2 w-fit px-8 py-4 rounded-full font-bold text-lg bg-neutral-800 text-white"
+            className="flex items-center gap-2 w-fit px-8 py-4 rounded-full font-bold text-lg bg-neutral-800 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <span className="w-2 h-2 rounded-full bg-red-500"></span>
             <span className="text-sm font-medium">Book a call</span>
@@ -182,7 +182,7 @@ export const HeroDigitalSuccess = () => {
           as="h1"
           animationNum={4}
           timelineRef={timelineRef}
-          className="flex flex-col xl:flex-row text-[10vw] xl:text-[6.5vw] font-medium leading-[100%] items-baseline gap-x-8 gap-y-2 pb-10 "
+          className="flex flex-col items-baseline gap-x-4 gap-y-1 pb-6 text-4xl leading-[1.08] font-medium tracking-[-0.035em] sm:text-5xl lg:text-6xl xl:flex-row"
         >
           Unlocking
           <span className="bg-clip-text text-transparent bg-linear-to-r from-white via-red-500 to-red-500 pb-8 xl:inline-block block">
@@ -197,7 +197,7 @@ export const HeroDigitalSuccess = () => {
               as="button"
               animationNum={5}
               timelineRef={timelineRef}
-              className="cursor-pointer relative group overflow-hidden bg-white text-black px-8 py-4 rounded-full font-medium text-lg flex items-center gap-3 shadow-[0_0_20px_rgba(255,60,60,0.4)]"
+              className="cursor-pointer relative group overflow-hidden bg-white text-black px-8 py-4 rounded-full font-medium text-lg flex items-center gap-3 shadow-[0_0_20px_rgba(255,60,60,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               <img
                 src="https://picsum.photos/seed/ds/50"
@@ -211,7 +211,7 @@ export const HeroDigitalSuccess = () => {
               as="button"
               animationNum={6}
               timelineRef={timelineRef}
-              className="cursor-pointer border border-white/20 bg-white/5 backdrop-blur-md px-8 py-4 rounded-full font-medium text-lg"
+              className="cursor-pointer border border-white/20 bg-white/5 backdrop-blur-md px-8 py-4 rounded-full font-medium text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               More about us
             </TimelineAnimation>
