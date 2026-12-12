@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import SlidersHorizontalIcon from '@hugeicons/core-free-icons/SlidersHorizontalIcon';
+import { HugeiconsIcon } from '@hugeicons/react';
 import { ScrollArea } from '@/components/website/ui/scroll-area';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import toolbarStyles from '@/components/website/showcase-toolbar.module.css';
@@ -44,6 +46,7 @@ export default function ExampleShowcase({ slug, title, examples, neighbors, chil
   const current = examples[index];
 
   const layout = useRef<HTMLDivElement>(null);
+  const preview = useRef<HTMLIFrameElement>(null);
   const splitToggle = useRef<HTMLButtonElement>(null);
   const [docsWidth, setDocsWidth] = useState(DEFAULT_DOCS_WIDTH);
   const [splitOpen, setSplitOpen] = useState(false);
@@ -116,6 +119,17 @@ export default function ExampleShowcase({ slug, title, examples, neighbors, chil
           <PanelIcon open={splitOpen} />
         </button>
       )}
+      {(current?.name === 'liquid-glass-counter' || current?.name === 'liquid-glass-prismatic-counter') && (
+        <button
+          type="button"
+          className={toolbarStyles.icon}
+          aria-label="Open counter settings"
+          aria-haspopup="dialog"
+          onClick={() => preview.current?.contentWindow?.postMessage('ui-layouts:counter-settings', window.location.origin)}
+        >
+          <HugeiconsIcon icon={SlidersHorizontalIcon} size={19} aria-hidden="true" />
+        </button>
+      )}
       {[-1, 1].map(step => {
         const previous = step < 0;
         const direction = previous ? 'Previous' : 'Next';
@@ -149,7 +163,7 @@ export default function ExampleShowcase({ slug, title, examples, neighbors, chil
       }
     }} className={styles.split} data-open={splitOpen} data-resizing={resizing} style={{ '--docs-width': docsWidth + '%' } as CSSProperties}>
       <section className={styles.stage} data-demo={current.name} aria-label={name + ' preview'}>
-        <iframe key={current.name} data-showcase-preview scrolling="no" className={styles.frame} src={current.expandUrl} title={name + ' interactive preview'} />
+        <iframe key={current.name} ref={preview} data-showcase-preview scrolling="no" className={styles.frame} src={current.expandUrl} title={name + ' interactive preview'} />
         <div role="separator" aria-label="Documentation width" aria-orientation="vertical"
           aria-controls="component-details" aria-valuemin={COLLAPSE_DOCS_WIDTH} aria-valuemax={MAX_DOCS_WIDTH} aria-valuenow={docsWidth}
           aria-valuetext={docsWidth + '% documentation width'} hidden={!splitOpen} tabIndex={0}

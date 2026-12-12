@@ -9,6 +9,20 @@ dunes: https://images.unsplash.com/photo-1509316785289-025f5b846b35
 lake: https://images.unsplash.com/photo-1501785888041-af3ef285b470
 valley: https://images.unsplash.com/photo-1470770841072-f978cf4d019e
 
+Liquid Glass Page Reveal photographs from the UI Layouts carousel collection (https://www.ui-layouts.com/components/carousel).
+MAXX PHAM: https://images.unsplash.com/photo-1761882835101-02ab45ac0726
+BOXIEN BAY: https://images.unsplash.com/photo-1661980494567-40a5e01b699b
+AUSIZE MAM: https://images.unsplash.com/photo-1761882725885-d3d8bd2032d1
+RECLKTIKA: https://images.unsplash.com/photo-1761775915848-467e41c1c4db
+SONYPOO: https://images.unsplash.com/photo-1761078980679-e89e25fe279b
+DONM FLY: https://images.unsplash.com/photo-1760389005000-bf02bf24f463
+Snowy Mountain Highway: https://images.unsplash.com/photo-1761165307495-56bd564d322f
+FOGGY FOLS: https://images.unsplash.com/photo-1756299792672-157811bf1005
+DIM DARKO: https://images.unsplash.com/photo-1572851899646-a1f69c664e1e
+BEALIVE: https://images.unsplash.com/photo-1759247178379-0e8eba83a4a6
+DOMEDOM ROME: https://images.unsplash.com/photo-1754968230523-052635c98f99
+IKEIMON POVE: https://images.unsplash.com/photo-1643037508102-46fb319979c5
+
 Meadow study: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4 (CC0). Preview and poster derived from the same clip.
 
 The individual preview modules also load the original example images directly from each creator’s pinned repository revision. See the reference on the corresponding documentation page.

@@ -35,6 +35,8 @@ export interface LiquidGlassProps extends Omit<
   edgeHighlight?: number;
   /** Optional object-fit: cover photograph under the glass. Supplies exact image refraction across browsers. */
   backdropImage?: RefObject<HTMLImageElement | null>;
+  /** Visible canvas frames take precedence over the image. Dispatch LIQUID_GLASS_FRAME after drawing or hiding it. */
+  backdropCanvas?: RefObject<HTMLCanvasElement | null>;
   /** Resample the backdrop while this ancestor transitions its horizontal position. */
   backdropMotion?: RefObject<HTMLElement | null>;
   draggable?: boolean;
@@ -274,6 +276,8 @@ function createOpticsRenderer() {
 
 let sharedRenderer: ReturnType<typeof createOpticsRenderer> = null;
 
+export const LIQUID_GLASS_FRAME = 'liquid-glass:frame';
+
 export function LiquidGlass({
   children,
   width,
@@ -284,6 +288,7 @@ export function LiquidGlass({
   frost,
   edgeHighlight = 1,
   backdropImage,
+  backdropCanvas,
   backdropMotion,
   draggable = false,
   dragWithin,
@@ -329,8 +334,12 @@ export function LiquidGlass({
     let optics: ReturnType<typeof displacement> | undefined;
     let original: ImageData | undefined;
     const img = backdropImage?.current;
+    const animated = backdropCanvas?.current;
+    let source: HTMLImageElement | HTMLCanvasElement | null | undefined;
+    let sourceWidth = 0;
+    let sourceHeight = 0;
     // All photos on the page share a GL context. Each lens owns its source texture.
-    const renderer = img ? (sharedRenderer ??= createOpticsRenderer()) : null;
+    const renderer = img || animated ? (sharedRenderer ??= createOpticsRenderer()) : null;
     const texture = renderer?.gl.createTexture();
     let uploaded = false,
       radius = 0,
@@ -363,7 +372,11 @@ export function LiquidGlass({
     }
     function readImage() {
       resetSource();
-      if (img?.complete && img.naturalWidth > 0) {
+      const frame = animated && !animated.hidden ? animated : undefined;
+      source = frame ?? img;
+      sourceWidth = frame?.width ?? img?.naturalWidth ?? 0;
+      sourceHeight = frame?.height ?? img?.naturalHeight ?? 0;
+      if (source && (frame || img?.complete) && sourceWidth && sourceHeight) {
         if (renderer && texture && !renderer.gl.isContextLost()) {
           const gl = renderer.gl;
           try {
@@ -378,7 +391,7 @@ export function LiquidGlass({
               gl.RGBA,
               gl.RGBA,
               gl.UNSIGNED_BYTE,
-              img
+              source
             );
             uploaded = gl.getError() === gl.NO_ERROR;
           } catch {
@@ -389,14 +402,14 @@ export function LiquidGlass({
         const scratch = document.createElement('canvas');
         const k = Math.min(
           1,
-          1400 / Math.max(img.naturalWidth, img.naturalHeight)
+          (frame ? 420 : 1400) / Math.max(sourceWidth, sourceHeight)
         );
-        scratch.width = Math.max(1, Math.round(img.naturalWidth * k));
-        scratch.height = Math.max(1, Math.round(img.naturalHeight * k));
+        scratch.width = Math.max(1, Math.round(sourceWidth * k));
+        scratch.height = Math.max(1, Math.round(sourceHeight * k));
         const ctx = scratch.getContext('2d', { willReadFrequently: true });
         if (ctx) {
           try {
-            ctx.drawImage(img, 0, 0, scratch.width, scratch.height);
+            ctx.drawImage(source, 0, 0, scratch.width, scratch.height);
             original = ctx.getImageData(0, 0, scratch.width, scratch.height);
           } catch {
             /* Cross-origin images use the live backdrop. */
@@ -420,10 +433,10 @@ export function LiquidGlass({
       velocity += ((target - pressure) * 190 - velocity * 22) * dt;
       pressure += velocity * dt;
       if (Math.abs(target - pressure) + Math.abs(velocity) > 0.002) queue();
-      if (renderer && texture && uploaded && img && optics) {
+      if (renderer && texture && uploaded && source && optics) {
         const { gl, surface, uniform } = renderer;
         const box = node!.getBoundingClientRect(),
-          bg = img.getBoundingClientRect();
+          bg = source.getBoundingClientRect();
         const ctx = canvas!.getContext('2d');
         if (!gl.isContextLost() && ctx && bg.width && box.width && box.height) {
           const scale = Math.min(
@@ -441,7 +454,7 @@ export function LiquidGlass({
           gl.uniform2f(uniform.resolution, w, h);
           gl.uniform2f(uniform.scene, bg.width, bg.height);
           gl.uniform2f(uniform.offset, box.left - bg.left, box.top - bg.top);
-          gl.uniform2f(uniform.imageSize, img.naturalWidth, img.naturalHeight);
+          gl.uniform2f(uniform.imageSize, sourceWidth, sourceHeight);
           gl.uniform2f(uniform.finger, fingerX, fingerY);
           gl.uniform1f(
             uniform.radius,
@@ -469,7 +482,7 @@ export function LiquidGlass({
         }
       }
       setShaded(false);
-      if (!optics || !img || !original) {
+      if (!optics || !source || !original) {
         setSampled(false);
         return;
       }
@@ -480,7 +493,7 @@ export function LiquidGlass({
       l.width = w;
       l.height = h;
       const box = node!.getBoundingClientRect(),
-        bg = img.getBoundingClientRect();
+        bg = source.getBoundingClientRect();
       if (!bg.width || !bg.height || !box.width || !box.height) {
         setSampled(false);
         return;
@@ -575,6 +588,7 @@ export function LiquidGlass({
     resize.observe(node);
     if (img) resize.observe(img);
     img?.addEventListener('load', readImage);
+    animated?.addEventListener(LIQUID_GLASS_FRAME, readImage);
     window.addEventListener('scroll', queue, { passive: true, capture: true });
     function contextLost() {
       if (sharedRenderer === renderer) sharedRenderer = null;
@@ -603,11 +617,12 @@ export function LiquidGlass({
       window.removeEventListener('blur', release);
       img?.removeEventListener('error', resetSource);
       img?.removeEventListener('load', readImage);
+      animated?.removeEventListener(LIQUID_GLASS_FRAME, readImage);
       window.removeEventListener('scroll', queue, true);
       cancelAnimationFrame(task);
       refresh.current = () => {};
     };
-  }, [backdropImage, backdropMotion, borderRadius, bevel, refraction, frostPx, edgeLight, reduced]);
+  }, [backdropImage, backdropCanvas, backdropMotion, borderRadius, bevel, refraction, frostPx, edgeLight, reduced]);
 
   const rim = strength[shadowIntensity],
     shadow = strength[glowIntensity];

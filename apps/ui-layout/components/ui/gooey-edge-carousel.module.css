@@ -1,0 +1,85 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  --photo-layout-height: clamp(320px, 56vw, 510px);
+  height: calc(var(--photo-layout-height) + clamp(56px, 8vw, 106px));
+  background: #edf1f6;
+  color: #172536;
+  color-scheme: light;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+}
+
+.card {
+  position: absolute;
+  top: 47%;
+  left: 0;
+  height: min(calc(var(--photo-layout-height) * 0.56), 290px);
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.surface {
+  width: 100%;
+  height: 100%;
+}
+
+.filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.controls {
+  position: absolute;
+  right: 54px;
+  bottom: 15px;
+  left: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: clamp(0.72rem, 2vw, 0.95rem);
+  font-weight: 400;
+  text-align: center;
+}
+
+.controls span {
+  max-width: min(34vw, 210px);
+}
+
+.controls button, .playback {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 76%);
+  color: inherit;
+  cursor: pointer;
+}
+
+.playback {
+  position: absolute;
+  right: 12px;
+  bottom: 15px;
+}
+
+.controls button:focus-visible, .playback:focus-visible {
+  outline: 2px solid #2756da;
+  outline-offset: 2px;
+}

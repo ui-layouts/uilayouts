@@ -22,6 +22,7 @@ type Example = Pick<
   expandUrl: string;
   jsonName?: string;
   originalUrl?: string;
+  label?: string;
 };
 
 function getExamples(
@@ -47,6 +48,7 @@ function getExamples(
         ...item,
         description: attributes.match(/\bdata-description\s*=\s*['"]([^'"]+)['"]/)?.[1] ?? item.description,
         expandUrl,
+        label: attributes.match(/\bdata-title\s*=\s*['"]([^'"]+)['"]/)?.[1],
         originalUrl: attributes.match(/\bdata-original-url\s*=\s*['"](https?:\/\/[^'"]+)['"]/)?.[1],
         jsonName: attributes.match(/\bjsonName\s*=\s*['"]([^'"]+)['"]/)?.[1],
       });
@@ -68,7 +70,7 @@ function getExamples(
 export function getShowcase(slug: string, markdown: string, title: string) {
   return getExamples(slug, markdown).map((item, index) => ({
     ...describeExample(slug, markdown, item),
-    label: index === 0 ? title : item.componentName.replace(slug + '-', '').replace(/-/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase()),
+    label: index === 0 ? title : item.label ?? item.componentName.replace(slug + '-', '').replace(/-/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase()),
   }));
 }
 

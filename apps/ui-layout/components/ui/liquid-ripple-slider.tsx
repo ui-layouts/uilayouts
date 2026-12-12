@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { LIQUID_GLASS_FRAME, LiquidGlass } from './liquid-glass';
 
 export interface RippleSlide {
   src: string;
@@ -118,6 +119,7 @@ export function LiquidRippleSlider({ slides, className }: {
         setIndex(next);
       }
       layer.hidden = true;
+      layer.dispatchEvent(new Event(LIQUID_GLASS_FRAME));
       locked.current = false;
       setBusy(false);
     };
@@ -152,17 +154,47 @@ export function LiquidRippleSlider({ slides, className }: {
     const start = performance.now();
     const tick = (now: number) => {
       if (request !== generation.current) return;
-      const t = Math.min(1, (now - start) / 1220);
+      const t = Math.min(1, (now - start) / 2050);
       paintWave(ctx, outgoing, incoming, t * t * (3 - 2 * t), direction);
+      if (t >= 1) {
+        release(true);
+        return;
+      }
       layer.hidden = false;
-      if (t >= 1) release(true);
-      else frame.current = requestAnimationFrame(tick);
+      layer.dispatchEvent(new Event(LIQUID_GLASS_FRAME));
+      frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
   }
 
   if (!slide) return null;
-  const button = 'grid size-14 cursor-pointer place-items-center rounded-full border border-white/35 bg-black/55 text-white hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-disabled:cursor-wait aria-disabled:opacity-60';
+  const glass = {
+    backdropImage: image,
+    backdropCanvas: canvas,
+    borderRadius: '999px',
+    refraction: 1.6,
+    frost: 1.2,
+    edgeHighlight: 0.18,
+    glowIntensity: 'none',
+    shadowIntensity: 'none',
+  } as const;
+
+  function arrow(direction: -1 | 1) {
+    return (
+      <div className='relative size-14' data-glass-control>
+        <LiquidGlass {...glass} width='100%' height='100%' aria-hidden='true' />
+        <button
+          type='button'
+          className='absolute inset-0 grid cursor-pointer place-items-center rounded-full bg-black/25 text-white hover:bg-black/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+          aria-label={direction < 0 ? 'Previous photo' : 'Next photo'}
+          aria-disabled={busy || slides.length < 2}
+          onClick={() => void step(direction)}
+        >
+          <Chevron previous={direction < 0} />
+        </button>
+      </div>
+    );
+  }
 
   return (
     <section aria-label='Liquid ripple photo slider' className={className}
@@ -175,11 +207,14 @@ export function LiquidRippleSlider({ slides, className }: {
         <img ref={image} src={slide.src} alt={slide.alt} draggable={false} className='block size-full object-cover' />
         <canvas ref={canvas} hidden aria-hidden className='pointer-events-none absolute inset-0 size-full' />
         <div className='absolute inset-x-4 bottom-4 mx-auto grid max-w-xs grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2'>
-          <button type='button' className={button} aria-label='Previous photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(-1)}><Chevron previous /></button>
-          <output aria-live='polite' aria-atomic='true' className='min-w-0 truncate rounded-full bg-black/55 px-2 py-2 text-center text-sm font-semibold text-white sm:text-base'>
-            {slide.title ?? slide.alt}
-          </output>
-          <button type='button' className={button} aria-label='Next photo' aria-disabled={busy || slides.length < 2} onClick={() => void step(1)}><Chevron /></button>
+          {arrow(-1)}
+          <div className='relative h-10 min-w-0' data-glass-control>
+            <LiquidGlass {...glass} width='100%' height='100%' aria-hidden='true' />
+            <output aria-live='polite' aria-atomic='true' className='absolute inset-0 truncate rounded-full bg-black/25 px-2 text-center text-sm leading-10 font-semibold text-white drop-shadow-sm sm:text-base'>
+              {slide.title ?? slide.alt}
+            </output>
+          </div>
+          {arrow(1)}
         </div>
       </div>
     </section>

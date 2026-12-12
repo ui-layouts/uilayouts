@@ -1,0 +1,130 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  --controls-bottom: clamp(14px, 4%, 24px);
+  overflow: hidden;
+  width: 100%;
+  height: clamp(360px, 59vw, 620px);
+  background: #eef0f4;
+  color: #222a39;
+  color-scheme: light;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.edgeBlur {
+  position: absolute;
+  inset-block: 0;
+  width: min(13%, 128px);
+  pointer-events: none;
+}
+
+.edgeBlur[data-side='left'] {
+  --toward-edge: left;
+  left: 0;
+}
+
+.edgeBlur[data-side='right'] {
+  --toward-edge: right;
+  right: 0;
+}
+
+/* The portfolio's bottom glass uses overlapping masks to deepen the blur without hard bands. */
+.edgeBlur > div {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+.edgeBlur > div:nth-child(1) {
+  --blur: 1px;
+  --fade: linear-gradient(to var(--toward-edge), transparent, #000 25%, #000 40%, transparent 65%);
+}
+
+.edgeBlur > div:nth-child(2) {
+  --blur: 2px;
+  --fade: linear-gradient(to var(--toward-edge), transparent 15%, #000 45%, #000 62%, transparent 85%);
+}
+
+.edgeBlur > div:nth-child(3) {
+  --blur: 4px;
+  --fade: linear-gradient(to var(--toward-edge), transparent 38%, #000 65%, #000 85%, transparent);
+}
+
+.edgeBlur > div:nth-child(4) {
+  --blur: 7px;
+  --fade: linear-gradient(to var(--toward-edge), transparent 58%, #000 92%);
+}
+
+.footer {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--controls-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 30px);
+}
+
+.caption {
+  width: clamp(118px, 24vw, 210px);
+  text-align: center;
+}
+
+.caption span {
+  color: #525d71;
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.caption h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(0.72rem, 2vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+}
+
+.control:focus-visible {
+  outline: 2px solid #4c64d5;
+  outline-offset: 3px;
+}
+
+.control.playback {
+  position: absolute;
+  right: 12px;
+  bottom: var(--controls-bottom);
+  z-index: 1;
+}
+
+.controlFace {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: inherit;
+  background: rgb(255 255 255 / 55%);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
