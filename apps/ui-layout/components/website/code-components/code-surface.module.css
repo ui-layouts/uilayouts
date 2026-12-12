@@ -3,18 +3,18 @@
   position: relative;
   min-width: 0;
   padding: var(--pad);
-  border-radius: 12px;
-  background: var(--panel-shell, var(--muted));
-  box-shadow: var(--panel-rim, inset 0 0 0 1px var(--border));
+  border-radius: var(--site-surface-radius);
+  background: var(--panel-shell, var(--site-control-surface));
+  box-shadow: var(--panel-rim, var(--site-shell-edge));
 }
 .shell button[aria-label='Copy code'], .shell button[aria-label='Copied'] {
   z-index: 2;
-  border-radius: calc(12px - var(--pad));
+  border-radius: calc(var(--site-surface-radius) - var(--pad));
 }
-.shell [role='tab'] { border-radius: calc(12px - var(--pad)); }
+.shell [role='tab'] { border-radius: calc(var(--site-surface-radius) - var(--pad)); }
 .surface {
   min-width: 0;
-  border-radius: calc(12px - var(--pad, 5px));
+  border-radius: calc(var(--site-surface-radius) - var(--pad, 5px));
   background: var(--background);
 }
 .surface [data-radix-scroll-area-viewport] {
@@ -43,8 +43,8 @@
   align-items: center;
   gap: 2px;
   padding: 5px;
-  border-radius: 12px;
-  background: var(--muted);
+  border-radius: var(--site-surface-radius);
+  background: var(--site-control-surface);
 }
 .language {
   position: relative;

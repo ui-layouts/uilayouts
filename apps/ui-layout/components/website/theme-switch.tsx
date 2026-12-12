@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { MoonIcon, SunIcon } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import React, { useEffect, useState } from 'react';
+import { buttonVariants } from './ui/button';
 
 export default function ThemeSwitch({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
@@ -19,15 +20,15 @@ export default function ThemeSwitch({ className }: { className?: string }) {
   return (
     <button
       onClick={toggleTheme}
-      className={cn('inline-flex h-9 w-9 items-center justify-center', className)}
+      className={cn(buttonVariants({ variant: 'secondary', size: 'icon' }), className)}
       aria-label='Toggle theme'
       type='button'
     >
       {mounted ? (
         resolvedTheme === 'light' ? (
-          <SunIcon className='h-5 w-5' />
+          <SunIcon className='size-4' aria-hidden />
         ) : (
-          <MoonIcon className='h-5 w-5' />
+          <MoonIcon className='size-4' aria-hidden />
         )
       ) : null}
       <span className='sr-only'>Toggle theme</span>

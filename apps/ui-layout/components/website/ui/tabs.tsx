@@ -40,7 +40,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      'inline-flex h-10 items-center justify-center rounded-md bg-input p-1 text-muted-foreground border',
+      'inline-flex min-h-(--site-control-size) items-center justify-center gap-0.5 rounded-(--site-surface-radius) border bg-(--site-control-surface) p-0.5 text-muted-foreground',
       className
     )}
     {...props}
@@ -57,14 +57,14 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      'inline-flex items-center justify-center whitespace-nowrap  px-3 py-2 text-sm font-medium ring-offset-background transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-xs rounded-md',
+      'inline-flex min-h-7 items-center justify-center whitespace-nowrap rounded-(--site-control-radius) px-3 py-1 text-sm font-medium ring-offset-background transition-colors duration-150 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-xs',
       className,
       selected !== undefined && "relative data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-0"
     )}
     {...props}
   >
     {selected === undefined ? children : <>
-      <TabIndicator active={selected === props.value} />
+      <TabIndicator active={selected === props.value} wobbly={false} />
       <span className="relative z-10">{children}</span>
     </>}
   </TabsPrimitive.Trigger>

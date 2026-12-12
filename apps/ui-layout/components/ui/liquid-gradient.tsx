@@ -1,5 +1,6 @@
 'use client';
 import { AnimatePresence, motion } from 'motion/react';
+import { useId } from 'react';
 
 type ColorKey =
   | 'color1'
@@ -61,6 +62,7 @@ type GradientSvgProps = {
 };
 
 const GradientSvg: React.FC<GradientSvgProps> = ({ className, isHovered, colors }) => {
+  const gradientId = useId();
   const svgStates: SvgStates = {
     svg1: {
       gradientTransform: 'translate(287.5 280) rotate(-29.0546) scale(689.807 1000)',
@@ -162,10 +164,10 @@ const GradientSvg: React.FC<GradientSvgProps> = ({ className, isHovered, colors 
       fill='none'
       xmlns='http://www.w3.org/2000/svg'
     >
-      <rect width='1030' height='280' rx='140' fill='url(#paint0_radial_905_231)' />
+      <rect width='1030' height='280' rx='140' fill={`url(#${gradientId})`} />
       <defs>
         <motion.radialGradient
-          id='paint0_radial_905_231'
+          id={gradientId}
           cx='0'
           cy='0'
           r='1'

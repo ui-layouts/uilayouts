@@ -162,6 +162,11 @@ html.dark .shiki span {
   }
 }
 
+@utility site-container {
+  width: min(calc(100% - 2 * var(--site-gutter)), var(--site-content-width));
+  margin-inline: auto;
+}
+
 @utility blur-vignette {
   position: absolute;
   inset: 0;

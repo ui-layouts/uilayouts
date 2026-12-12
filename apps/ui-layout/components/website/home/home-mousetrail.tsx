@@ -2,7 +2,7 @@
 'use client';
 import preview from '@/assets/preview/Preview';
 import Image from 'next/image';
-import React, { createRef, useRef, useState } from 'react';
+import { createRef, useRef } from 'react';
 export const items = [
   {
     id: 1,
@@ -92,7 +92,10 @@ export default function HomeMouseTrail() {
 
       const tail = refs.current[(globalIndex - 5) % refs.current.length]?.current;
 
-      if (lead) activate(lead, e.clientX, e.clientY);
+      if (lead) {
+        activate(lead, e.clientX, e.clientY);
+        containerRef.current.dataset.hasTrail = 'true';
+      }
       if (tail) deactivate(tail);
 
       globalIndex++;
@@ -113,10 +116,10 @@ export default function HomeMouseTrail() {
       onMouseMove={handleOnMove}
       onTouchMove={(e) => handleOnMove(e.touches[0])}
       ref={containerRef}
-      className=' h-full  w-full  relative   rounded-xl overflow-hidden grid place-content-center'
+      className='group/trail relative grid h-full w-full place-content-center overflow-hidden rounded-xl'
     >
       {items.map((item, index) => (
-        <figure key={item.src}>
+        <figure key={item.id}>
           <Image
             className="object-contain border bg-card z-10 w-32 h-32 scale-0 opacity:0 data-[status='active']:scale-100  data-[status='active']:opacity-100 transition-transform duration-500 data-[status='active']:ease-out-expo  absolute  -translate-y-[50%] -translate-x-[50%]"
             data-index={index}
@@ -129,9 +132,35 @@ export default function HomeMouseTrail() {
           />
         </figure>
       ))}
-      <article className='relative z-20 dark:mix-blend-difference '>
-        <h1 className='text-3xl text-center font-semibold'>✨Experience Mouse Trails</h1>
-      </article>
+      <div className='pointer-events-none relative z-20 text-center text-sm text-muted-foreground'>
+        <div
+          className='relative mx-auto mb-3 h-20 w-44 transition-opacity group-data-[has-trail=true]/trail:opacity-0 motion-reduce:transition-none'
+          aria-hidden='true'
+        >
+          <Image
+            src={preview.tabs}
+            alt=''
+            width={96}
+            height={72}
+            className='absolute left-0 top-1 h-16 w-24 -rotate-8 rounded-md border bg-card object-contain p-2 shadow-sm'
+          />
+          <Image
+            src={preview.grid}
+            alt=''
+            width={96}
+            height={72}
+            className='absolute right-0 top-1 h-16 w-24 rotate-8 rounded-md border bg-card object-contain p-2 shadow-sm'
+          />
+          <Image
+            src={preview.galleryNew}
+            alt=''
+            width={96}
+            height={72}
+            className='absolute inset-x-0 mx-auto h-[4.5rem] w-24 rounded-md border bg-card object-contain p-2 shadow-sm'
+          />
+        </div>
+        Move your cursor
+      </div>
     </section>
   );
 }

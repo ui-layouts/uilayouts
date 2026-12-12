@@ -1,9 +1,8 @@
-import { Marquee } from '@/components/ui/marquee';
+import { buttonVariants } from '@/components/website/ui/button';
+import { cn } from '@/lib/utils';
 import SidebarMenu from '@/registry/components/glassformism/sidebar-menu';
 import { ArrowRight } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react';
 import HomeBtn from './home-btn';
 import HomeClipPath from './home-clippath';
 import HomeDateTimePicker from './home-datetime-picker';
@@ -16,13 +15,12 @@ import HomePhoneInput from './home-phone-input';
 import HomeTab from './home-tab';
 import HomeTextMarquee from './home-text-marque';
 import HomeYouutbTags from './home-youtube-tags';
-import NewItemsLoading from './new-items-loading';
 
 const homeComponents = [
   {
     id: 111,
     link: '/components/glassformism',
-    componentSrc: <SidebarMenu className='py-20 p-4' />,
+    componentSrc: <SidebarMenu className='h-full min-h-0 rounded-xl p-4' />,
     className: 'lg:col-span-4 sm:col-span-5 col-span-14  row-span-4',
   },
 
@@ -52,7 +50,7 @@ const homeComponents = [
   },
   {
     id: 5,
-    link: '/components/tabs',
+    link: '/components/password',
 
     componentSrc: <HomePasswordInput />,
     className:
@@ -60,7 +58,7 @@ const homeComponents = [
   },
   {
     id: 6,
-    link: '/components/password',
+    link: '/components/phone-input',
 
     componentSrc: <HomePhoneInput />,
     className:
@@ -126,28 +124,17 @@ const homeComponents = [
 function AllComponents() {
   return (
     <>
-      <section className='relative xl:p-10 pb-5 p-5 mb-5'>
-        <h2
-          className='xl:text-5xl md:text-4xl lg:pb-0 pb-5 sm:text-3xl text-2xl font-medium text-center flex gap-2 items-start justify-center
-        '
-        >
-          <img
-            src='https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.gif'
-            alt='🔥'
-            className='w-12 h-12 md:block hidden'
-          />
-          Supercharge Your Projects with <br className='md:block hidden' /> Ready-to-Use Components.
-        </h2>
-        <div className='relative grid grid-cols-14 gap-4 xl:px-0 px-3 mx-auto'>
-          {homeComponents?.slice(0, 13).map((component, index) => {
+      <section aria-label='Component previews' className='relative'>
+        <div className='grid grid-cols-14 gap-3 sm:gap-4'>
+          {homeComponents.slice(0, 13).map((component) => {
             return (
-              <div className={`${component.className}`} key={index}>
+              <div className={component.className} key={component.id}>
                 <div
-                  className={`relative group h-full w-full rounded-xl bg-card shadow-[0px_0px_0px_1px_rgba(9,9,11,0.07),0px_2px_2px_0px_rgba(9,9,11,0.05)] dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)] dark:before:pointer-events-none dark:before:absolute dark:before:-inset-px dark:before:rounded-xl dark:before:shadow-[0px_2px_8px_0px_rgba(0,0,0,0.20),0px_1px_0px_0px_rgba(255,255,255,0.06)_inset] forced-colors:outline-solid`}
+                  className={`relative group h-full w-full rounded-(--site-surface-radius) bg-card [box-shadow:var(--site-shell-edge)] forced-colors:outline-solid`}
                 >
                   <Link
                     href={component.link}
-                    className='absolute top-1 transition-all group-hover:opacity-100 opacity-0 text-[0.85rem] px-2 py-0.5 bg-muted right-2 z-10 rounded-md grid place-content-center cursor-pointer'
+                    className='absolute top-1 transition-all group-hover:opacity-100 focus-visible:opacity-100 opacity-0 text-[0.85rem] px-2 py-0.5 bg-muted right-2 z-10 rounded-md grid place-content-center cursor-pointer'
                   >
                     Preview
                   </Link>
@@ -160,7 +147,7 @@ function AllComponents() {
         <a
           href='/components'
           target='_blank'
-          className='flex sm:text-base text-sm relative z-2 sm:w-fit w-60 py-2 px-3 bg-secondary justify-center group mx-auto font-medium items-center gap-2 rounded-md border'
+          className={cn(buttonVariants({ variant: 'secondary' }), 'group mx-auto mt-4 flex w-fit')}
           rel='noreferrer noopener'
         >
           {' '}
@@ -170,7 +157,6 @@ function AllComponents() {
             <ArrowRight className=' group-hover:translate-x-1 transition-all' />
           </span>
         </a>
-        <div className='absolute -bottom-5 left-0 w-full h-60 bg-linear-to-t from-background via-background '></div>
       </section>
     </>
   );
