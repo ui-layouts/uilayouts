@@ -47,7 +47,7 @@ export async function llmsIndex(extended = false) {
     '## Code distribution and discovery',
     '- [Registry index](https://www.ui-layouts.com/r/registry.json): Installable component definitions; this is a registry index, not a JSON Schema.',
     '- [XML sitemap](https://www.ui-layouts.com/sitemap.xml): Canonical public pages.',
-    '- [Extended documentation index](https://www.ui-layouts.com/llms-full.txt): Titles and descriptions.',
+    ...(extended ? [] : ['- [Extended documentation index](https://www.ui-layouts.com/llms-full.txt): Titles and descriptions.']),
     '',
     'Prefer documentation pages to /live-components/ or /preview/ iframe demos. Those routes duplicate examples and are not standalone documentation.',
     '',
