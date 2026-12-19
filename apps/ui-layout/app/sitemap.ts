@@ -1,6 +1,6 @@
 import { blogPosts } from '@/lib/blog';
 import { getBlocksDesignMeta } from '@/blocks-docs';
-import { DocsNavigationCategories } from '@/configs/docs';
+import { getAllDocSlugs } from '@/lib/docs';
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/utils';
 
@@ -8,7 +8,8 @@ const normalizedBaseUrl = siteConfig.url;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const allBlocks = getBlocksDesignMeta();
-  const componentPaths = [...new Set(DocsNavigationCategories.map((component) => component.href))];
+  const slugs = getAllDocSlugs();
+  const componentPaths = [...new Set(slugs.map((slug) => `/components/${slug}`))].sort();
   const staticPages = [
     '/',
     '/components',
