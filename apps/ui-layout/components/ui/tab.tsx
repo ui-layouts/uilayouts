@@ -123,34 +123,29 @@ export const TabsBtn: React.FC<TabsBtnProps> = React.memo(({ children, className
     };
     const end = { left: '0px', top: '0px', width: `${to.width}px`, height: `${to.height}px` };
 
-    const leftDelta = to.left - from.left;
-    const rightDelta = to.right - from.right;
+    // Stretch across both tabs before the trailing edge catches up.
+    // On reversal, start from the visible pill and avoid stretching it twice.
     const sameRow = Math.abs(from.top - to.top) < 1;
-    const movingRight = leftDelta > 1 && rightDelta > 1;
-    const movingLeft = leftDelta < -1 && rightDelta < -1;
-    const separateBounds = from.right <= to.left || from.left >= to.right;
-    const shouldStretch = wobbly && sameRow && separateBounds && (movingRight || movingLeft);
-
-    // Give the leading edge a head start. If the pill already spans the
-    // destination after a fast reversal, let both edges settle immediately.
-    const keyframes = shouldStretch
-      ? [
-          start,
-          ...[0.25, 0.75].map((offset) => {
-            const leading = offset / 0.75;
-            const trailing = (offset - 0.25) / 0.75;
-            const left = from.left + leftDelta * (movingRight ? trailing : leading);
-            const right = from.right + rightDelta * (movingRight ? leading : trailing);
-            return { ...end, left: `${left - to.left}px`, width: `${right - left}px`, offset };
-          }),
-          end,
-        ]
-      : [start, end];
-
-    const animation = pill.animate(keyframes, {
-      duration: shouldStretch ? 360 : 200,
-      easing: 'ease-in-out',
-    });
+    const separate = from.right <= to.left || from.left >= to.right;
+    const stretch = wobbly && sameRow && separate;
+    const left = Math.min(from.left, to.left);
+    const right = Math.max(from.right, to.right);
+    const animation = stretch
+      ? pill.animate(
+          [
+            { ...start, easing: 'ease-out' },
+            {
+              ...end,
+              left: `${left - to.left}px`,
+              width: `${right - left}px`,
+              offset: 0.45,
+              easing: 'ease-in-out',
+            },
+            end,
+          ],
+          { duration: 300 }
+        )
+      : pill.animate([start, end], { duration: 200, easing: 'ease-in-out' });
 
     return () => animation.cancel();
   }, [active, indicator, previousBounds, reducedMotion, wobbly]);
