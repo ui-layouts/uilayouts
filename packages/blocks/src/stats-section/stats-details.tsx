@@ -25,12 +25,12 @@ const stats = [
 export const DetailedStats = () => {
   return (
     <section className="bg-white min-h-screen flex flex-col justify-center">
-      <div className="max-w-7xl mx-auto px-5">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="group p-8 rounded-2xl relative overflow-hidden bg-zinc-50 border border-zinc-100 hover:border-zinc-200 transition-colors"
+              className="group p-8 rounded-xl relative overflow-hidden bg-zinc-50 border border-zinc-100 hover:border-zinc-200 transition-colors"
             >
               <article className="relative z-10">
                 <div className="size-8 rounded-lg bg-white group-hover:bg-orange-600 border border-zinc-200 flex items-center justify-center text-lg font-bold text-zinc-900 mb-6 group-hover:text-white transition-colors">
@@ -39,7 +39,7 @@ export const DetailedStats = () => {
                 <h3 className="text-xs font-bold uppercase tracking-widest group-hover:text-zinc-100 text-zinc-400 mb-2">
                   {stat.label}
                 </h3>
-                <p className="text-4xl font-semibold tracking-tight group-hover:text-white text-zinc-900 mb-4 ">
+                <p className="text-4xl font-semibold tracking-tight group-hover:text-white text-zinc-900 mb-4 tabular-nums">
                   {stat.value}
                 </p>
                 <p className="text-sm group-hover:text-zinc-100 text-zinc-500 text-pretty leading-relaxed">

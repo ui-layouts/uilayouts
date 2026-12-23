@@ -22,23 +22,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-Landscape glass accordion defines the identity. The section should feel purposeful and visually specific; new sections should inherit its visual mechanism, not merely its colors.
+A photographic stage gives the stacked FAQ panels a translucent surface.
 
 ## Typography
 
-Questions are medium/semibold and answers are relaxed body text; category labels remain compact and muted. The source’s concrete type anchors are `text-2xl`, `text-4xl`, `font-medium`, `text-xl`, `font-semibold`, `text-lg`, `leading-relaxed`.
+Questions are medium/semibold and answers are relaxed body text; category labels remain compact and muted. The source’s concrete type anchors are `text-4xl`, `font-medium`, `font-semibold`, `leading-relaxed`, `text-3xl`, `tracking-tight`, `text-base`, `text-sm`.
 
 ## Palette and contrast
 
-Core palette: `text-neutral-900`, `text-white`, `border-white/10`, `border-white/20`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `text-neutral-900`, `text-white`, `border-white/40`, `bg-white/70`, `border-white/15`, `bg-black/65`, `bg-white/20`, `text-slate-900`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Keep question and answer alignment stable; split previews stack beneath questions on mobile and accordion controls span the row.
+Use consistent question heights, short gaps, and full-width rows. Align the answer inset with the question label.
 
 ## Background construction
 
-Set a photographic/gradient scene behind black/40 or white/40 translucent cards; apply backdrop-blur-xl, white/10 borders and a 1.01 hover scale.
+Use a single glass layer per item, with strong foreground contrast and increased fill opacity over busy parts of the photograph.
 
 ## Imagery and iconography
 
@@ -46,7 +46,7 @@ Use preview/product imagery when it clarifies answers; decorative scenery must r
 
 ## Unique components and signature effects
 
-1. **Landscape glass accordion.** Set a photographic/gradient scene behind black/40 or white/40 translucent cards; apply backdrop-blur-xl, white/10 borders and a 1.01 hover scale.
+1. **Landscape glass accordion.** Use a single glass layer per item, with strong foreground contrast and increased fill opacity over busy parts of the photograph.
    - **Use it for:** keeping questions readable while preserving an atmospheric backdrop
    - **Implementation:** use the audited GitHub ranges below.
 
@@ -61,7 +61,7 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 2. Translucent glass layer
 
-[Open the exact implementation (lines 98–107)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-glass-card.tsx#L98-L107) — Blur, transparency, border, and stacking work together as one glass treatment.
+[Open the exact implementation (lines 98–106)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/faq-section/faq-glass-card.tsx#L98-L106) — Blur, transparency, border, and stacking work together as one glass treatment.
 <!-- source-audit:end -->
 
 ## Buttons

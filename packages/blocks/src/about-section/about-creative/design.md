@@ -22,7 +22,7 @@ Monochrome studio contact sheet defines the identity. The section should feel pu
 
 ## Typography
 
-Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `text-5xl`, `text-6xl`, `font-semibold`, `tracking-tighter`, `text-lg`, `text-xl`, `leading-relaxed`, `text-sm`, `font-bold`, `text-xs`.
+Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `text-6xl`, `font-semibold`, `tracking-tighter`, `text-lg`, `text-xl`, `leading-relaxed`, `text-sm`, `font-bold`, `text-xs`.
 
 ## Palette and contrast
 

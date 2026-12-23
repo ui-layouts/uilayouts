@@ -40,7 +40,7 @@ export const TeamSocial = () => {
 
   return (
     <section className="bg-white min-h-screen" ref={timelineRef}>
-      <div className="max-w-7xl mx-auto px-4 py-20">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
         <div className="text-center mb-16">
           <TimelineAnimation
             timelineRef={timelineRef}
@@ -54,7 +54,7 @@ export const TeamSocial = () => {
             timelineRef={timelineRef}
             animationNum={2}
             as="h2"
-            className="text-5xl font-serif font-bold text-neutral-900 mb-6"
+            className="text-4xl sm:text-5xl font-serif font-bold text-neutral-900 mb-6 tracking-tight leading-[1.12]"
           >
             Meet our team
           </TimelineAnimation>
@@ -72,10 +72,10 @@ export const TeamSocial = () => {
             animationNum={4}
             className="flex items-center justify-center gap-4"
           >
-            <Button className="px-6 py-3 font-spaceGrotesk bg-orange-500 shadow-lg shadow-orange-500 text-white font-bold rounded-xl hover:bg-ornage-600 transition-all ">
+            <Button className="px-6 py-3 font-spaceGrotesk bg-orange-500 shadow-lg shadow-orange-500 text-white font-bold rounded-xl hover:bg-ornage-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Get started
             </Button>
-            <Button className="px-4 py-3 font-spaceGrotesk border border-neutral-200 font-bold rounded-xl text-white transition-all">
+            <Button className="px-4 py-3 font-spaceGrotesk border border-neutral-200 font-bold rounded-xl text-white transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
               Explore features
             </Button>
           </TimelineAnimation>
@@ -96,20 +96,20 @@ export const TeamSocial = () => {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <h3 className="text-xl font-bold text-neutral-900 mb-1">
+              <h3 className="text-xl font-bold text-neutral-900 mb-1 tracking-tight">
                 {member.name}
               </h3>
               <p className="text-neutral-500 mb-4">{member.role}</p>
               <div className="flex gap-4 text-neutral-400">
                 <a
                   href="#"
-                  className="hover:text-neutral-600 transition-colors"
+                  className="hover:text-neutral-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
                 >
                   <TwitterIcon />
                 </a>
                 <a
                   href="#"
-                  className="hover:text-neutral-600 transition-colors"
+                  className="hover:text-neutral-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
                 >
                   <LinkedinIcon />
                 </a>

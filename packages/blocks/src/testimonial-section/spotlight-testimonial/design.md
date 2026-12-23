@@ -30,7 +30,7 @@ Quotes use generous readable type; names, roles and ratings use a compact suppor
 
 ## Palette and contrast
 
-Core palette: `bg-zinc-100`, `text-zinc-900`, `text-zinc-600`, `bg-zinc-200`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `text-zinc-900`, `text-zinc-600`, `bg-zinc-50`, `border-zinc-200`, `bg-white`, `text-zinc-400`, `bg-zinc-900`, `text-zinc-500`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 

@@ -147,25 +147,25 @@ export const HeroFinancial = () => {
               </div>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Our Service
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 About Us
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Contact
               </a>
             </nav>
           </MotionDrawer>
-          <button className="bg-neutral-900 text-white px-3 py-3 relative z-2 flex gap-1 items-center rounded-xl font-bold text-sm hover:bg-black transition shadow-[inset_2px_2px_5px_0px_rgba(0,0,0,0.5),inset_-2px_-2px_6px_1px_rgba(80,78,78,0.5)]">
+          <button className="bg-neutral-900 text-white px-3 py-3 relative z-2 flex gap-1 items-center rounded-xl font-bold text-sm hover:bg-black transition-colors shadow-[inset_2px_2px_5px_0px_rgba(0,0,0,0.5),inset_-2px_-2px_6px_1px_rgba(80,78,78,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
             Get Started <ChevronRight size={20} />
           </button>
         </div>
@@ -194,23 +194,23 @@ export const HeroFinancial = () => {
               </span>
             </div>
             <nav className="hidden md:flex items-center gap-10 text-sm font-semibold text-neutral-500">
-              <a href="#" className="hover:text-[#3b82f6] transition">
+              <a href="#" className="hover:text-[#3b82f6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Home
               </a>
-              <a href="#" className="hover:text-[#3b82f6] transition">
+              <a href="#" className="hover:text-[#3b82f6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 About Us
               </a>
-              <a href="#" className="hover:text-[#3b82f6] transition">
+              <a href="#" className="hover:text-[#3b82f6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Blog
               </a>
-              <a href="#" className="hover:text-[#3b82f6] transition">
+              <a href="#" className="hover:text-[#3b82f6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Pages
               </a>
-              <a href="#" className="hover:text-[#3b82f6] transition">
+              <a href="#" className="hover:text-[#3b82f6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Pricing
               </a>
             </nav>
-            <button className="bg-neutral-900 text-white px-3 py-3 flex gap-1 items-center rounded-xl font-bold text-sm hover:bg-black transition shadow-[inset_2px_2px_5px_0px_rgba(0,0,0,0.5),inset_-2px_-2px_6px_1px_rgba(80,78,78,0.5)]">
+            <button className="bg-neutral-900 text-white px-3 py-3 flex gap-1 items-center rounded-xl font-bold text-sm hover:bg-black transition-colors shadow-[inset_2px_2px_5px_0px_rgba(0,0,0,0.5),inset_-2px_-2px_6px_1px_rgba(80,78,78,0.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Get Started <ChevronRight size={20} />
             </button>
           </TimelineAnimation>
@@ -235,7 +235,7 @@ export const HeroFinancial = () => {
           as="h1"
           animationNum={2}
           timelineRef={timelineRef}
-          className="sm:text-6xl text-5xl md:text-8xl font-medium tracking-tight text-neutral-900 max-w-6xl"
+          className="max-w-5xl text-balance text-4xl leading-[1.12] font-medium tracking-[-0.035em] text-neutral-900 sm:text-5xl lg:text-7xl"
         >
           Make your financial <br /> operations seamless.
         </TimelineAnimation>
@@ -256,7 +256,7 @@ export const HeroFinancial = () => {
             as="button"
             animationNum={4}
             timelineRef={timelineRef}
-            className="px-4 bg-linear-to-br from-blue-500 via-blue-400 to-blue-200 text-white text-xl rounded-lg shadow-sm transition py-2.5 border border-blue-300"
+            className="px-4 bg-linear-to-br from-blue-500 via-blue-400 to-blue-200 text-white text-xl rounded-lg shadow-sm transition py-2.5 border border-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             Get Started
           </TimelineAnimation>
@@ -264,7 +264,7 @@ export const HeroFinancial = () => {
             as="button"
             animationNum={5}
             timelineRef={timelineRef}
-            className="px-4 bg-linear-to-br from-neutral-50 via-neutral-100 to-neutral-300 text-black text-xl rounded-lg shadow-sm  transition py-2.5 border border-neutral-300"
+            className="px-4 bg-linear-to-br from-neutral-50 via-neutral-100 to-neutral-300 text-black text-xl rounded-lg shadow-sm  transition py-2.5 border border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             Learn more
           </TimelineAnimation>

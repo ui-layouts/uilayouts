@@ -16,23 +16,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-Quiet ruled metrics defines the identity. The section should feel purposeful and visually specific; new sections should inherit its visual mechanism, not merely its colors.
+A ruled grid lets the four metrics carry the section.
 
 ## Typography
 
-Numbers are the display typography; labels remain compact and muted, with descriptions clearly subordinate. The source’s concrete type anchors are `font-manrope`, `text-3xl`, `font-bold`, `tracking-tight`, `text-xs`, `font-medium`, `tracking-widest`.
+Numbers are the display typography; labels remain compact and muted, with descriptions clearly subordinate. The source’s concrete type anchors are `text-3xl`, `tracking-tight`, `font-medium`, `text-sm`, `font-semibold`, `tabular-nums`, `text-4xl`.
 
 ## Palette and contrast
 
-Core palette: `bg-white`, `border-zinc-200`, `bg-zinc-200`, `text-zinc-900`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-background`, `text-foreground`, `border-border`, `bg-border`, `bg-card`, `text-muted-foreground`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Align figures to a shared grid or bento baseline; prevent animated numbers from causing width shifts and stack cleanly on mobile.
+Use four equal cells on desktop and two on narrow screens. Present label and value with a description list and align the values with tabular figures.
 
 ## Background construction
 
-Use white, zinc-200 dividers, dark numbers and muted labels in a simple linear grid; no shadows, gradients, or decorative motion.
+Use a one-pixel grid gap filled with the border color to draw the shared seams. Give each cell the card surface.
 
 ## Imagery and iconography
 
@@ -40,7 +40,7 @@ Prefer charts, sparklines and abstract data marks over stock photography; icons 
 
 ## Unique components and signature effects
 
-1. **Quiet ruled metrics.** Use white, zinc-200 dividers, dark numbers and muted labels in a simple linear grid; no shadows, gradients, or decorative motion.
+1. **Quiet ruled metrics.** Use a one-pixel grid gap filled with the border color to draw the shared seams. Give each cell the card surface.
    - **Use it for:** supporting content where statistics should inform rather than dominate
    - **Implementation:** use the audited GitHub ranges below.
 
@@ -49,9 +49,9 @@ Prefer charts, sparklines and abstract data marks over stock photography; icons 
 
 These linked source ranges contain the block’s highest-signal visual decisions. Treat them as part of its identity and preserve their values, stacking order, and interaction state.
 
-### 1. Border-led structure
+### 1. Structural border treatment
 
-[Open the exact implementation (lines 15–21)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/stats-section/stats-minimal.tsx#L15-L21) — Hairline borders establish grouping and rhythm without relying on filled cards.
+[Open the exact implementation (lines 10–16)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/stats-section/stats-minimal.tsx#L10-L16) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons

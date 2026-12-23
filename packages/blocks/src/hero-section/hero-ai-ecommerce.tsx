@@ -43,19 +43,19 @@ export const HeroAiEcommerce = () => {
               </div>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Our Service
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 About Us
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Contact
               </a>
@@ -65,7 +65,7 @@ export const HeroAiEcommerce = () => {
             as="button"
             animationNum={2}
             timelineRef={timelineRef}
-            className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-full shadow-xs border border-neutral-200 text-sm font-medium"
+            className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-full shadow-xs border border-neutral-200 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <LogIn size={16} /> Sign in
           </TimelineAnimation>
@@ -74,7 +74,7 @@ export const HeroAiEcommerce = () => {
 
       {/* Navigation */}
       {!isMobile && (
-        <header className="w-full relative z-10 max-w-5xl mx-auto flex items-center justify-between px-6 py-6">
+        <header className="w-full relative z-10 max-w-5xl mx-auto flex items-center justify-between px-5 sm:px-8 py-6">
           <TimelineAnimation
             as="nav"
             animationNum={1}
@@ -94,19 +94,19 @@ export const HeroAiEcommerce = () => {
               </svg>
             </div>
             <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-neutral-800">
-              <a href="#" className="hover:text-indigo-500">
+              <a href="#" className="hover:text-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 How It Works
               </a>
-              <a href="#" className="hover:text-indigo-500">
+              <a href="#" className="hover:text-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Internships
               </a>
-              <a href="#" className="hover:text-indigo-500">
+              <a href="#" className="hover:text-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Students
               </a>
-              <a href="#" className="hover:text-indigo-500">
+              <a href="#" className="hover:text-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Professors
               </a>
-              <a href="#" className="hover:text-indigo-500">
+              <a href="#" className="hover:text-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 FAQs
               </a>
             </nav>
@@ -117,7 +117,7 @@ export const HeroAiEcommerce = () => {
               as="button"
               animationNum={2}
               timelineRef={timelineRef}
-              className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-full shadow-xs border border-neutral-200 text-sm font-medium"
+              className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-full shadow-xs border border-neutral-200 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               <LogIn size={16} /> Sign in
             </TimelineAnimation>
@@ -130,7 +130,7 @@ export const HeroAiEcommerce = () => {
           as="h1"
           animationNum={3}
           timelineRef={timelineRef}
-          className="sm:text-6xl text-5xl md:text-7xl font-medium tracking-tight text-neutral-800 mb-8"
+          className="sm:text-6xl text-4xl md:text-7xl font-medium tracking-[-0.035em] text-neutral-800 mb-8 leading-[1.12]"
         >
           Empower Your Learning <br className="sm:inline-block hidden" />
           With{' '}
@@ -161,7 +161,7 @@ export const HeroAiEcommerce = () => {
             as="button"
             animationNum={6}
             timelineRef={timelineRef}
-            className="p-1.5 bg-linear-to-t from-indigo-800 to-indigo-100 h-20 rounded-full"
+            className="p-1.5 bg-linear-to-t from-indigo-800 to-indigo-100 h-20 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
           >
             <span className="bg-linear-to-l from-indigo-500 to-indigo-600 shadow-[inset_4px_4px_5px_0px_rgba(168,170,241,0.5),inset_-1px_-2px_5px_0px_rgba(74,78,197,0.5),inset_-1px_4px_8px_0px_rgba(44,58,98,0.25)] text-white px-10 py-5 rounded-full text-lg font-semibold cursor-pointer">
               Start Your 14 Day Free Trial

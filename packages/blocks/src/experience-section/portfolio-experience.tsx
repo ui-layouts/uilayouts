@@ -34,11 +34,11 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-100px' }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="grid grid-cols-1 md:grid-cols-12 gap-8 py-20 border-t border-gray-200"
+      className="grid grid-cols-1 md:grid-cols-12 gap-8 py-20 border-t border-neutral-200"
     >
       {/* 1. Company Identity & Timeline */}
       <div className="md:col-span-3 space-y-4">
-        <h3 className="text-4xl font-bold text-gray-900 leading-tight tracking-tight">
+        <h3 className="text-4xl font-bold text-gray-900 leading-tight tracking-[-0.035em]">
           {company}
         </h3>
         <div className="space-y-1">
@@ -107,7 +107,7 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
                 href={`https://${website}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-gray-900 border-b border-gray-200 w-fit inline-flex items-center gap-1 hover:text-violet-600 hover:border-violet-600 transition-colors"
+                className="text-sm font-semibold text-gray-900 border-b border-neutral-200 w-fit inline-flex items-center gap-1 hover:text-violet-600 hover:border-violet-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
               >
                 {website} <span className="text-[10px]">↗</span>
               </a>
@@ -124,7 +124,7 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
               {techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-[11px] font-bold border border-gray-100 uppercase"
+                  className="px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-[11px] font-bold border border-neutral-100 uppercase"
                 >
                   {tech}
                 </span>
@@ -157,7 +157,7 @@ export const PortfolioExperience = () => {
           <div className="inline-flex items-center gap-2 text-xs text-violet-600 font-black uppercase tracking-[0.3em]">
             « Professional Journey »
           </div>
-          <h2 className="text-7xl md:text-8xl font-black tracking-tighter text-gray-900 text-balance uppercase leading-[0.9]">
+          <h2 className="text-4xl md:text-8xl font-black tracking-tighter text-gray-900 text-balance uppercase leading-[0.9]">
             SaaS <br />
             Expertise.
           </h2>

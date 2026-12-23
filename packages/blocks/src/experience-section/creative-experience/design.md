@@ -25,7 +25,7 @@ Expandable creative accordion defines the identity. The section should feel purp
 
 ## Typography
 
-Use editorial role/project titles, muted dates, and small categorical labels; keep chronology immediately scannable. The source’s concrete type anchors are `text-7xl`, `text-5xl`, `font-manrope`, `font-semibold`, `text-base`, `text-sm`, `text-xs`, `text-xl`, `font-normal`, `font-medium`.
+Use editorial role/project titles, muted dates, and small categorical labels; keep chronology immediately scannable. The source’s concrete type anchors are `text-5xl`, `font-semibold`, `text-base`, `text-sm`, `text-xs`, `text-xl`, `font-normal`, `font-medium`, `text-4xl`.
 
 ## Palette and contrast
 

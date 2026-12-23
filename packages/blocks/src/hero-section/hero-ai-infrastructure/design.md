@@ -28,7 +28,7 @@ Shader-lit infrastructure field defines the identity. The section should feel im
 
 ## Typography
 
-A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `text-sm`, `font-medium`, `text-2xl`, `font-semibold`, `tracking-tight`, `text-5xl`, `text-7xl`, `text-lg`, `text-xl`, `font-light`.
+A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `text-sm`, `font-medium`, `text-2xl`, `font-semibold`, `tracking-tight`, `text-7xl`, `text-lg`, `text-xl`, `font-light`.
 
 ## Palette and contrast
 

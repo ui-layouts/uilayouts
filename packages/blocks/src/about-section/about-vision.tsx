@@ -19,7 +19,7 @@ export const AboutVision = () => {
           <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl font-bold text-white tracking-tight"
+            className="text-4xl sm:text-5xl font-bold text-white tracking-[-0.035em] leading-[1.12]"
           >
             About Us
           </motion.h1>
@@ -32,7 +32,7 @@ export const AboutVision = () => {
         <div className="absolute bottom-0 w-full h-12 bg-white z-20" />
       </div>
 
-      <div className="pb-32 px-6 max-w-7xl mx-auto">
+      <div className="pb-32 px-5 sm:px-8 max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-5 space-y-6 flex flex-col">
             {[
@@ -103,7 +103,7 @@ export const AboutVision = () => {
             </div>
 
             <div className="relative z-10 space-y-8 max-w-xl">
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight">
+              <h2 className="text-4xl md:text-5xl font-bold tracking-[-0.035em] leading-tight">
                 Our Plan Makes You Feel More Comfortable in Tax Management
               </h2>
               <p className="text-zinc-400 leading-relaxed text-pretty text-sm">
@@ -111,7 +111,7 @@ export const AboutVision = () => {
                 nec fermentum consequat. Cras et felis ultricies.
               </p>
               <div className="pt-6">
-                <Button className="bg-blue-900 text-white px-8 py-3.5 rounded-full text-xs font-bold transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20">
+                <Button className="bg-blue-900 text-white px-8 py-3.5 rounded-full text-xs font-bold transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-blue-900/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                   Contact Us
                 </Button>
               </div>

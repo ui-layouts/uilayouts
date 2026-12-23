@@ -29,7 +29,7 @@ Lime growth tiers defines the identity. The section should feel purposeful and v
 
 ## Typography
 
-Prices are large and tabular-looking; plan names are medium weight, descriptions muted, and feature lists compact. The source’s concrete type anchors are `font-dmSans`, `text-4xl`, `font-semibold`, `tracking-tight`, `text-sm`, `text-xs`, `font-bold`, `text-lg`, `text-2xl`, `font-medium`.
+Prices are large and tabular-looking; plan names are medium weight, descriptions muted, and feature lists compact. The source’s concrete type anchors are `font-dmSans`, `text-4xl`, `font-semibold`, `text-sm`, `text-xs`, `font-bold`, `text-lg`, `text-2xl`, `font-medium`.
 
 ## Palette and contrast
 

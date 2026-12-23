@@ -59,14 +59,14 @@ export const GrowthBusiness = () => {
   return (
     <section
       ref={timelineRef}
-      className="py-24 bg-slate-100 font-dmSans text-black min-h-screen"
+      className="py-12 sm:py-20 lg:py-24 bg-slate-100 font-dmSans text-black min-h-screen"
     >
       <div className="max-w-6xl mx-auto md:px-0 px-6 text-center">
         <TimelineAnimation
           animationNum={1}
           timelineRef={timelineRef}
           as="h2"
-          className="text-4xl font-semibold tracking-tight mb-2 text-balance"
+          className="text-4xl font-semibold tracking-[-0.035em] mb-2 text-balance leading-[1.12]"
         >
           Plans that grow your business.
         </TimelineAnimation>
@@ -157,7 +157,7 @@ export const GrowthBusiness = () => {
                   </span>
                   <span
                     className={cn(
-                      'text-5xl font-bold ',
+                      'text-5xl font-bold tabular-nums',
                       plan.featured ? 'text-white' : 'text-neutral-900'
                     )}
                   >
@@ -176,7 +176,7 @@ export const GrowthBusiness = () => {
                   <Button
                     variant={plan.variant}
                     className={cn(
-                      'w-full mb-5 rounded-lg h-14',
+                      'w-full mb-5 rounded-lg h-14 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
                       plan.featured
                         ? 'py-4 bg-lime-500 border border-neutral-700'
                         : 'bg-white border-neutral-200 hover:shadow-neutral-200 hover:shadow-lg hover:bg-white'

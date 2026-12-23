@@ -35,7 +35,7 @@ export const AdvancedStats: React.FC = () => {
           <TimelineAnimation
             animationNum={1}
             timelineRef={timelineRef}
-            className="lg:col-span-2 p-8 rounded-3xl bg-zinc-50 border border-zinc-200"
+            className="lg:col-span-2 p-8 rounded-xl bg-zinc-50 border border-zinc-200"
           >
             <ClippedAreaChart />
           </TimelineAnimation>
@@ -52,13 +52,13 @@ export const AdvancedStats: React.FC = () => {
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 mb-2">
                     Primary Goal
                   </p>
-                  <h4 className="text-xl font-bold tracking-tight">
+                  <h4 className="text-xl font-bold tracking-[-0.035em]">
                     Enterprise Adoption
                   </h4>
                 </div>
                 <div className="mt-8">
                   <div className="flex justify-between items-end mb-2">
-                    <span className="text-3xl font-semibold tracking-tighter ">
+                    <span className="text-3xl font-semibold tracking-tighter tabular-nums">
                       82%
                     </span>
                     <span className="text-xs font-medium text-zinc-400 mb-1">
@@ -74,7 +74,7 @@ export const AdvancedStats: React.FC = () => {
               <TimelineAnimation
                 animationNum={3}
                 timelineRef={timelineRef}
-                className="p-6 rounded-3xl h-full bg-zinc-50 border border-zinc-200"
+                className="p-6 rounded-xl h-full bg-zinc-50 border border-zinc-200"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="size-8 rounded-lg bg-zinc-50 flex items-center justify-center border border-zinc-100">
@@ -117,7 +117,7 @@ export const AdvancedStats: React.FC = () => {
               timelineRef={timelineRef}
               key={kpi.label}
               className={cn(
-                'p-6 rounded-2xl border bg-zinc-50 border-zinc-200 transition-colors',
+                'p-6 rounded-xl border bg-zinc-50 border-zinc-200 transition-colors',
                 kpi.status === 'up'
                   ? 'hover:border-emerald-400 hover:bg-emerald-50'
                   : 'hover:border-rose-400 hover:bg-rose-50'

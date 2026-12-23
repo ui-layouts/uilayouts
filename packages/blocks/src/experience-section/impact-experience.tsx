@@ -58,7 +58,7 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
         )}
 
         <div className="md:col-span-3 space-y-4 relative z-10">
-          <h3 className="text-4xl font-bold text-neutral-900 leading-tight">
+          <h3 className="text-4xl font-bold text-neutral-900 leading-tight tracking-tight">
             {company}
           </h3>
           <div className="space-y-1">
@@ -101,7 +101,7 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
                 </span>
                 <a
                   href={`https://${website}`}
-                  className="text-sm font-semibold text-neutral-900 border-b border-neutral-900 w-fit inline-flex items-center gap-1"
+                  className="text-sm font-semibold text-neutral-900 border-b border-neutral-900 w-fit inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                 >
                   {website} <span className="text-xs">↗</span>
                 </a>
@@ -129,7 +129,7 @@ export const ImpactExperience: React.FC = () => {
   return (
     <section className="bg-zinc-50 min-h-screen px-5">
       <div className="max-w-7xl mx-auto ">
-        <h2 className="text-6xl px-5 font-bold bg-zinc-100 border-neutral-200 tracking-tight py-10 text-neutral-900 border-x rounded-b-xl">
+        <h2 className="text-4xl sm:text-6xl px-5 font-bold bg-zinc-100 border-neutral-200 tracking-[-0.035em] py-10 text-neutral-900 border-x rounded-b-xl leading-[1.12]">
           EXPERIENCE
         </h2>
         <ExperienceItem

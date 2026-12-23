@@ -1,16 +1,13 @@
 'use client'
 
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 import { Check } from 'lucide-react'
 
-import { motion } from 'motion/react'
 
 import NumberFlow from '@number-flow/react'
 
-import { useId } from 'react'
 
-// import { Button } from '@repo/ui/shadcn'
 
 import { cn } from '@/lib/utils'
 
@@ -95,151 +92,74 @@ const PLANS = [
 export const GrowthPlans = () => {
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('yearly')
 
-  const id = useId()
-
   return (
-    <section className="py-24 bg-white font-dmSans text-black">
-      <div className="max-w-6xl mx-auto px-6 text-center">
-        <h2 className="text-4xl font-semibold tracking-tight mb-2 text-balance">
+    <section className="bg-background px-5 py-12 text-foreground sm:px-8 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="mb-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
           Plans that grow your SASS.
         </h2>
-
-        <p className="text-neutral-500 mb-5 text-pretty">
+        <p className="mb-5 max-w-prose text-pretty text-muted-foreground">
           Unlock potential with plans designed to fuel growth.
         </p>
 
-        <div className="flex items-center justify-center gap-4 mb-16 bg-neutral-100 border border-neutral-200 w-fit p-3 mx-auto">
-          <span
-            className={cn(
-              'text-sm transition-colors',
-
-              billing === 'monthly'
-                ? 'text-neutral-900 font-medium'
-                : 'text-neutral-400'
-            )}
-          >
+        <div className="mb-8 flex w-fit items-center gap-3 rounded-lg border border-border bg-muted/50 px-3 py-2 sm:mb-10">
+          <span className={cn('text-sm', billing === 'monthly' ? 'font-medium' : 'text-muted-foreground')}>
             Monthly
           </span>
-
           <Switch
-            id={id}
-            // @ts-ignore
-
+            aria-label="Yearly billing"
             checked={billing === 'yearly'}
-            className="bg-neutral-300"
-            // @ts-ignore
-
-            onCheckedChange={(checked) =>
-              setBilling(checked ? 'yearly' : 'monthly')
-            }
+            className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent bg-neutral-400 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:bg-primary"
+            thumbsClassName="pointer-events-none block size-4 translate-x-0.5 rounded-full bg-white transition-transform duration-150 data-checked:translate-x-4 motion-reduce:transition-none"
+            onCheckedChange={(checked) => setBilling(checked ? 'yearly' : 'monthly')}
           />
-
-          <div className="flex items-center gap-2">
-            <span
-              className={cn(
-                'text-sm transition-colors',
-
-                billing === 'yearly'
-                  ? 'text-neutral-900 font-medium'
-                  : 'text-neutral-400'
-              )}
-            >
-              Yearly
-            </span>
-
-            <span className="px-2 py-0.5 bg- text-[10px] font-bold rounded-full uppercase">
-              Save 20%
-            </span>
-          </div>
+          <span className={cn('text-sm', billing === 'yearly' ? 'font-medium' : 'text-muted-foreground')}>
+            Yearly
+          </span>
+          <span className="rounded px-1.5 py-0.5 text-xs font-medium text-blue-700 dark:text-blue-300">
+            Save 20%
+          </span>
         </div>
 
-        <div className="grid lg:grid-cols-3 -gap-x-4 items-stretch">
+        <div className="grid gap-4 lg:grid-cols-3">
           {PLANS.map((plan) => (
             <div
               key={plan.name}
               className={cn(
-                'rounded-lg p-8 flex flex-col border transition-all',
-
-                plan.featured
-                  ? 'bg-neutral-950 text-white scale-105 shadow-2xl z-10 border-transparent'
-                  : 'bg-neutral-100 border border-neutral-200'
+                'flex flex-col rounded-xl border bg-card p-5 text-card-foreground sm:p-6',
+                plan.featured ? 'border-primary/60' : 'border-border'
               )}
             >
-              <div className="text-left mb-8">
-                <h4 className="font-bold text-lg">{plan.name}</h4>
-
-                <p
-                  className={cn(
-                    'text-sm',
-
-                    plan.featured ? 'text-neutral-400' : 'text-neutral-400'
-                  )}
-                >
-                  {plan.description}
-                </p>
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold tracking-tight">{plan.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p>
               </div>
 
-              <div className="flex items-baseline gap-1 mb-8 text-left">
-                <span
-                  className={cn(
-                    'text-2xl font-medium',
-
-                    plan.featured ? 'text-gre' : 'text-neutral-400'
-                  )}
-                >
-                  $
-                </span>
-
-                <span
-                  className={cn(
-                    'text-5xl font-bold ',
-
-                    plan.featured ? 'text-white' : 'text-neutral-900'
-                  )}
-                >
+              <div className="mb-6 flex items-baseline gap-1">
+                <span className="text-xl font-medium text-muted-foreground">$</span>
+                <span className="text-4xl font-semibold tracking-tight tabular-nums">
                   <NumberFlow
                     value={billing === 'monthly' ? plan.monthly : plan.yearly}
                   />
                 </span>
-
-                <span className="text-neutral-400 text-sm">/monthly</span>
+                <span className="text-sm text-muted-foreground">/ month</span>
               </div>
 
               <Button
-                variant={plan.variant}
-                className={cn(
-                  'w-full mb-10 rounded-lg h-14',
-
-                  plan.featured
-                    ? 'py-4 bg-neutral-800 border border-neutral-700'
-                    : 'bg-white border-neutral-200 hover:shadow-neutral-200 hover:shadow-lg hover:bg-white'
-                )}
+                variant={plan.featured ? 'default' : plan.variant}
+                className="mb-6 h-10 w-full rounded-md"
               >
                 Select Plan
               </Button>
 
-              <div
-                className={cn(
-                  'space-y-4 pt-8 border-t text-left',
-
-                  plan.featured ? 'border-neutral-700' : 'border-neutral-200'
-                )}
-              >
-                {plan.features.map((f, i) => (
-                  <div
-                    key={i}
-                    className={cn(
-                      'flex items-center gap-3 text-sm',
-
-                      plan.featured ? 'text-neutral-300' : 'text-neutral-600'
-                    )}
-                  >
-                    <Check className="size-4 shrink-0" />
-
-                    {f}
-                  </div>
+              <ul className="space-y-3 border-t border-border pt-5 text-sm text-muted-foreground">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2">
+                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-foreground" />
+                    {feature}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

@@ -20,7 +20,7 @@ Oversized editorial numbers defines the identity. The section should feel purpos
 
 ## Typography
 
-Numbers are the display typography; labels remain compact and muted, with descriptions clearly subordinate. The source’s concrete type anchors are `text-8xl`, `text-9xl`, `font-medium`, `tracking-tighter`, `text-xl`, `font-semibold`, `tracking-tight`, `text-sm`, `text-5xl`, `text-4xl`.
+Numbers are the display typography; labels remain compact and muted, with descriptions clearly subordinate. The source’s concrete type anchors are `text-8xl`, `text-9xl`, `font-medium`, `tracking-tighter`, `text-xl`, `font-semibold`, `text-sm`, `text-5xl`, `text-4xl`.
 
 ## Palette and contrast
 

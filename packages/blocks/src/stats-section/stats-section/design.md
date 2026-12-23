@@ -20,7 +20,7 @@ Violet radial metric field defines the identity. The section should feel purpose
 
 ## Typography
 
-Numbers are the display typography; labels remain compact and muted, with descriptions clearly subordinate. The source’s concrete type anchors are `text-xs`, `font-semibold`, `text-6xl`, `text-7xl`, `font-bold`, `font-dmSans`, `tracking-tighter`, `leading-none`, `text-5xl`, `text-sm`.
+Numbers are the display typography; labels remain compact and muted, with descriptions clearly subordinate. The source’s concrete type anchors are `text-xs`, `font-semibold`, `text-7xl`, `font-bold`, `font-dmSans`, `tracking-tighter`, `leading-none`, `text-5xl`, `text-sm`.
 
 ## Palette and contrast
 
@@ -51,11 +51,11 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 1. Radial background field
 
-[Open the exact implementation (lines 12–22)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/stats-section/stats-section.tsx#L12-L22) — The gradient’s focal point, stops, and layer position establish the block’s backdrop.
+[Open the exact implementation (lines 12–18)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/stats-section/stats-section.tsx#L12-L18) — The gradient’s focal point, stops, and layer position establish the block’s backdrop.
 
 ### 2. Motion-driven behavior
 
-[Open the exact implementation (lines 25–31)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/stats-section/stats-section.tsx#L25-L31) — The motion configuration controls the effect’s timing, position, and interaction response.
+[Open the exact implementation (lines 23–31)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/stats-section/stats-section.tsx#L23-L31) — The motion configuration controls the effect’s timing, position, and interaction response.
 
 ### 3. Low-opacity icon pattern
 

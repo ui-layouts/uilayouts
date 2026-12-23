@@ -24,11 +24,11 @@ Violet career portfolio defines the identity. The section should feel purposeful
 
 ## Typography
 
-Use editorial role/project titles, muted dates, and small categorical labels; keep chronology immediately scannable. The source’s concrete type anchors are `text-4xl`, `font-bold`, `leading-tight`, `tracking-tight`, `text-sm`, `tracking-widest`, `font-medium`, `text-xs`, `tracking-tighter`, `text-lg`.
+Use editorial role/project titles, muted dates, and small categorical labels; keep chronology immediately scannable. The source’s concrete type anchors are `text-4xl`, `font-bold`, `leading-tight`, `text-sm`, `tracking-widest`, `font-medium`, `text-xs`, `tracking-tighter`, `text-lg`.
 
 ## Palette and contrast
 
-Core palette: `border-gray-200`, `text-gray-900`, `text-violet-600`, `text-gray-400`, `border-violet-100`, `border-violet-600`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `text-gray-900`, `text-violet-600`, `text-gray-400`, `border-violet-100`, `border-violet-600`, `border-neutral-200`, `bg-gray-50`, `text-gray-600`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 

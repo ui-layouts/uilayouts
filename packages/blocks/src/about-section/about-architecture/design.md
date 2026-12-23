@@ -20,7 +20,7 @@ Architectural image rhythm defines the identity. The section should feel purpose
 
 ## Typography
 
-Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `font-black`, `text-7xl`, `text-9xl`, `font-spaceGrotesk`, `font-bold`, `tracking-tighter`, `leading-none`, `text-lg`, `leading-relaxed`, `text-xs`.
+Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `font-black`, `text-9xl`, `font-spaceGrotesk`, `font-bold`, `tracking-tighter`, `leading-none`, `text-lg`, `leading-relaxed`, `text-xs`.
 
 ## Palette and contrast
 

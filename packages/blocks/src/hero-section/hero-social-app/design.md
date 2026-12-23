@@ -28,7 +28,7 @@ Tilted social proof stack defines the identity. The section should feel immersiv
 
 ## Typography
 
-A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `font-spaceGrotesk`, `font-semibold`, `text-sm`, `font-medium`, `text-5xl`, `text-4xl`, `text-7xl`, `leading-none`, `tracking-tight`, `text-xl`.
+A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `font-spaceGrotesk`, `font-semibold`, `text-sm`, `font-medium`, `text-5xl`, `text-4xl`, `leading-none`, `tracking-tight`, `text-xl`.
 
 ## Palette and contrast
 
@@ -67,7 +67,7 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 3. Radial background field
 
-[Open the exact implementation (lines 440–446)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/hero-section/hero-social-app.tsx#L440-L446) — The gradient’s focal point, stops, and layer position establish the block’s backdrop.
+[Open the exact implementation (lines 438–444)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/hero-section/hero-social-app.tsx#L438-L444) — The gradient’s focal point, stops, and layer position establish the block’s backdrop.
 <!-- source-audit:end -->
 
 ## Buttons

@@ -11,19 +11,19 @@ const stats = [
 
 export const StatsSection = () => {
   return (
-    <section className="py-32 px-6 bg-neutral-950 text-white min-h-screen relative">
-      <div className="absolute bottom-0 left-0 right-0 top-0 bg-[radial-gradient(125%_125%_at_50%_10%,rgba(255,255,255,0)_40%,rgba(102,51,238,1)_100%)] pointer-events-none"></div>
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-24 items-center ">
-          <div className="space-y-10">
-            <span className="inline-flex px-4 py-1.5 text-xs font-semibold border border-zinc-800 rounded-full text-zinc-500 uppercase tracking-[0.2em] bg-zinc-900/50">
+    <section className="relative isolate overflow-hidden bg-neutral-950 px-5 py-12 text-white sm:px-8 sm:py-20 lg:py-24">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(125%_125%_at_50%_10%,transparent_40%,rgba(102,51,238,0.45)_100%)]" />
+      <div className="mx-auto max-w-6xl">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="space-y-5">
+            <span className="text-xs font-medium text-zinc-300">
               Agency Metrics
             </span>
-            <h2 className="text-6xl md:text-7xl font-bold font-dmSans tracking-tighter text-balance leading-none">
+            <h2 className="text-balance text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
               Our Existence <br />
-              <span className="text-zinc-600">Explained.</span>
+              <span className="text-zinc-400">Explained.</span>
             </h2>
-            <div className="grid grid-cols-2 gap-x-12 gap-y-16 pt-12">
+            <div className="grid grid-cols-2 gap-4 border-t border-white/15 pt-5 sm:gap-6">
               {stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -36,10 +36,10 @@ export const StatsSection = () => {
                     ease: 'easeOut',
                   }}
                 >
-                  <div className="text-5xl font-semibold mb-2 tracking-tighter">
+                  <div className="mb-1 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
                     {stat.value}
                   </div>
-                  <div className="text-sm font-medium text-zinc-500 uppercase tracking-widest">
+                  <div className="text-sm font-medium text-zinc-300">
                     {stat.label}
                   </div>
                 </motion.div>

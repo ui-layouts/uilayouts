@@ -29,14 +29,14 @@ export const FaqCard = ({
     <TimelineAnimation
       animationNum={animationNum}
       timelineRef={timelineRef}
-      className="rounded-2xl bg-neutral-100 border dark:border-neutral-700 border-neutral-200 dark:bg-neutral-900"
+      className="rounded-xl bg-neutral-100 border dark:border-neutral-700 border-neutral-200 dark:bg-neutral-900"
     >
       <button
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-expanded={isOpen}
         aria-controls={contentId}
-        className="w-full text-left p-2 sm:p-4 flex justify-between items-center gap-4 cursor-pointer"
+        className="w-full text-left p-2 sm:p-4 flex justify-between items-center gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
       >
         <span className="text-lg sm:text-xl text-primary font-spaceGrotesk font-medium">
           {question}
@@ -110,7 +110,7 @@ export const FaqFounder = () => {
           timelineRef={timelineRef}
           animationNum={0}
           as="h1"
-          className="text-2xl sm:text-3xl font-medium text-neutral-900 dark:text-white mb-10 text-center"
+          className="text-2xl sm:text-3xl font-medium text-neutral-900 dark:text-white mb-10 text-center tracking-tight leading-[1.12]"
         >
           Frequently Asked Questions
         </TimelineAnimation>
@@ -120,7 +120,7 @@ export const FaqFounder = () => {
           <TimelineAnimation
             timelineRef={timelineRef}
             animationNum={1}
-            className="col-span-5 h-fit p-3 sm:p-4 lg:p-5 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900"
+            className="col-span-5 h-fit p-3 sm:p-4 lg:p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900"
           >
             <div className="flex gap-3 items-center">
               <div className="size-10 sm:size-16 rounded-xl overflow-hidden bg-neutral-300 dark:bg-neutral-700">
@@ -153,7 +153,7 @@ export const FaqFounder = () => {
                   '_blank'
                 )
               }
-              className="inline-flex cursor-pointer items-center gap-2 p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition"
+              className="inline-flex cursor-pointer items-center gap-2 p-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
             >
               <svg
                 preserveAspectRatio="xMidYMid"

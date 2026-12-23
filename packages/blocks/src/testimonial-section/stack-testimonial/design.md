@@ -23,7 +23,7 @@ Draggable card deck defines the identity. The section should feel purposeful and
 
 ## Typography
 
-Quotes use generous readable type; names, roles and ratings use a compact supporting scale with obvious hierarchy. The source’s concrete type anchors are `font-manrope`, `text-5xl`, `font-bold`, `tracking-tight`, `text-lg`, `text-base`, `text-xs`, `font-medium`, `tracking-wider`, `text-sm`.
+Quotes use generous readable type; names, roles and ratings use a compact supporting scale with obvious hierarchy. The source’s concrete type anchors are `font-manrope`, `text-5xl`, `font-bold`, `text-lg`, `text-base`, `text-xs`, `font-medium`, `tracking-wider`, `text-sm`.
 
 ## Palette and contrast
 

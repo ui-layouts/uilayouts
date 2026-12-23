@@ -24,7 +24,7 @@ Dark velocity beams defines the identity. The section should feel purposeful and
 
 ## Typography
 
-Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-dmSans`, `text-5xl`, `text-7xl`, `font-black`, `tracking-tighter`, `leading-none`, `font-mono`, `text-sm`, `leading-relaxed`, `tracking-widest`.
+Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-dmSans`, `text-7xl`, `font-black`, `tracking-tighter`, `leading-none`, `font-mono`, `text-sm`, `leading-relaxed`, `tracking-widest`.
 
 ## Palette and contrast
 

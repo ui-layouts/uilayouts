@@ -180,60 +180,53 @@ export const FaqTabbedExplorer = () => {
   const filteredItems = FAQ_DATA.filter((item) => item.category === activeTab)
 
   return (
-    <section className="w-full min-h-screen flex items-center justify-center bg-white">
-      <div className="w-full max-w-5xl mx-auto bg-slate-50 rounded-3xl border border-slate-200 flex flex-col md:flex-row justify-center">
-        <div className="w-full md:w-72 bg-slate-50 p-6 border-b md:border-b-0 md:border-r border-slate-200 pt-10 rounded-l-3xl">
-          <h3 className="text-sm font-semibold font-spaceGrotesk text-slate-400 uppercase tracking-widest mb-4 px-2">
+    <section className="bg-background px-5 py-12 text-foreground sm:px-8 sm:py-20">
+      <div className="mx-auto grid max-w-5xl rounded-xl border border-border bg-card md:grid-cols-[13.5rem_minmax(0,1fr)]">
+        <div className="rounded-t-xl border-b border-border bg-muted/50 p-4 md:rounded-l-xl md:rounded-tr-none md:border-r md:border-b-0">
+          <p className="mb-3 px-2 text-xs font-medium text-muted-foreground">
             Knowledge Base
-          </h3>
-          <nav className="space-y-2">
+          </p>
+          <nav aria-label="FAQ categories" className="grid grid-cols-2 gap-1 md:grid-cols-1">
             {categories.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={activeTab === cat.id}
                 onClick={() => setActiveTab(cat.id)}
                 className={cn(
-                  'w-full flex items-center font-spaceGrotesk cursor-pointer gap-3 px-2 py-3 border rounded-xl transition-all font-medium',
+                  'flex min-h-10 cursor-pointer items-center gap-2 rounded-md px-2 text-left text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                   activeTab === cat.id
-                    ? 'bg-neutral-100 text-black border-neutral-200 shadow-primary-500/30 shadow-[30px_54px_67px_0px_rgba(209,217,230,0.67),25px_27px_27px_-7px_rgba(209,217,230,0.34),-34px_-30px_65px_0px_rgba(255,255,255,0.75),-9px_-20px_29px_0px_rgba(255,255,255,0.54),-13px_-11px_22px_7px_rgba(255,255,255,0.25),-16px_-7px_21px_4px_rgba(255,255,255,0.25)]'
-                    : 'text-slate-600 hover:bg-slate-200/50  border-slate-50'
+                    ? 'bg-primary/10 text-foreground'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >
-                <cat.icon size={18} />
+                <cat.icon size={16} aria-hidden="true" className="shrink-0" />
                 {cat.label}
               </button>
             ))}
           </nav>
         </div>
-        <div className="flex-1 p-8">
-          <div className="mb-8">
-            <h2 className="text-2xl font-spaceGrotesk font-semibold text-slate-900 mb-2 capitalize">
+        <div className="min-w-0 p-4 sm:p-8">
+          <div className="mb-5 space-y-1">
+            <h2 className="text-2xl font-semibold tracking-tight capitalize">
               {activeTab} Questions
             </h2>
-            <p className="text-slate-500 text-sm">
+            <p className="text-sm text-muted-foreground">
               Find answers specifically related to your {activeTab} inquiries.
             </p>
           </div>
-          <div className="space-y-4">
-            <Accordion
-              multiple={false}
-              defaultValue={filteredItems[0] ? [filteredItems[0].id] : []}
-            >
-              {filteredItems.map((item) => (
-                <AccordionItem
-                  key={item.id}
-                  value={item.id}
-                  className="border border-neutral-200 bg-transparent mb-4"
-                >
-                  <AccordionHeader className="rounded-xl hover:bg-slate-50 bg-white py-4 px-3 font-semibold font-spaceGrotesk">
-                    <span className="text-slate-900">{item.question}</span>
-                  </AccordionHeader>
-                  <AccordionPanel className="px-0 bg-white  data-active:bg-white">
-                    <p className="pt-3">{item.answer}</p>
-                  </AccordionPanel>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
+          <Accordion key={activeTab} multiple={false} defaultValue={filteredItems.slice(0, 1).map(({ id }) => id)}>
+            {filteredItems.map((item) => (
+              <AccordionItem key={item.id} value={item.id} className="border-t border-border">
+                <AccordionHeader className="min-h-11 px-2 py-3 hover:bg-muted/50 motion-reduce:transition-none">
+                  {item.question}
+                </AccordionHeader>
+                <AccordionPanel className="px-2 text-muted-foreground motion-reduce:transition-none">
+                  <p className="max-w-prose pb-1 leading-relaxed">{item.answer}</p>
+                </AccordionPanel>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </div>
     </section>

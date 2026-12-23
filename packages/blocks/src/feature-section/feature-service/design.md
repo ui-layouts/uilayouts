@@ -26,11 +26,11 @@ Blue service pedestal defines the identity. The section should feel purposeful a
 
 ## Typography
 
-Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-dmSans`, `text-xs`, `font-bold`, `tracking-widest`, `text-4xl`, `tracking-tight`, `leading-tight`, `text-lg`, `leading-relaxed`, `text-2xl`.
+Use a confident section heading, readable slate body copy, and compact uppercase or icon labels inside cards. The source’s concrete type anchors are `font-dmSans`, `text-xs`, `font-bold`, `tracking-widest`, `text-4xl`, `leading-tight`, `text-lg`, `leading-relaxed`, `text-2xl`.
 
 ## Palette and contrast
 
-Core palette: `bg-slate-50`, `border-slate-200`, `text-slate-500`, `text-slate-900`, `bg-blue-600`, `bg-blue-700`, `shadow-blue-100`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-slate-50`, `text-slate-500`, `text-slate-900`, `bg-blue-600`, `bg-blue-700`, `shadow-blue-100`, `border-neutral-200`, `text-white`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
@@ -55,9 +55,17 @@ Favor product crops, diagrams, or symbolic line icons; each should explain the c
 
 These linked source ranges contain the block’s highest-signal visual decisions. Treat them as part of its identity and preserve their values, stacking order, and interaction state.
 
-### 1. Depth and glow treatment
+### 1. Structural border treatment
+
+[Open the exact implementation (lines 13–19)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/feature-section/feature-service.tsx#L13-L19) — The border placement creates the block’s visual grouping and alignment.
+
+### 2. Depth and glow treatment
 
 [Open the exact implementation (lines 24–30)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/feature-section/feature-service.tsx#L24-L30) — These exact shadows and blur layers distinguish foreground from atmosphere.
+
+### 3. Depth and glow treatment
+
+[Open the exact implementation (lines 63–69)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/feature-section/feature-service.tsx#L63-L69) — These exact shadows and blur layers distinguish foreground from atmosphere.
 <!-- source-audit:end -->
 
 ## Buttons

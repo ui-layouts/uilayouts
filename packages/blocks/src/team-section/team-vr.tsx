@@ -39,7 +39,7 @@ export const TeamVR = () => {
 
   return (
     <section
-      className="bg-neutral-950 min-h-screen py-24 px-6 overflow-hidden"
+      className="bg-neutral-950 min-h-screen py-12 sm:py-20 lg:py-24 px-6 overflow-hidden"
       ref={timelineRef}
     >
       <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#292929_1px,transparent_1px),linear-gradient(to_bottom,#292929_1px,transparent_1px)] bg-size-[6rem_4rem] mask-[radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)] pointer-events-none"></div>
@@ -57,7 +57,7 @@ export const TeamVR = () => {
           timelineRef={timelineRef}
           animationNum={2}
           as="h2"
-          className="text-white text-5xl font-spaceGrotesk md:text-7xl font-bold tracking-tight mb-20"
+          className="text-white text-4xl font-spaceGrotesk md:text-7xl font-bold tracking-[-0.035em] mb-20 leading-[1.12]"
         >
           The Minds behind Social VR
         </TimelineAnimation>
@@ -82,7 +82,7 @@ export const TeamVR = () => {
                 />
               </div>
 
-              <h3 className="font-spaceGrotesk text-white text-2xl font-bold mb-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-[#FF0080] group-hover:to-[#FF8C00] transition-all duration-300">
+              <h3 className="font-spaceGrotesk text-white text-2xl font-bold mb-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-[#FF0080] group-hover:to-[#FF8C00] transition-all duration-300 tracking-tight">
                 {member.name}
               </h3>
               <p className="text-neutral-500 font-medium uppercase tracking-widest text-[10px] group-hover:text-neutral-300 transition-colors">

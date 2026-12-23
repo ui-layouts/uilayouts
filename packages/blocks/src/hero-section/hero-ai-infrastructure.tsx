@@ -95,31 +95,31 @@ export const HeroAiInfrastructure = () => {
               </div>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Products
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Leaderboards
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Enterprise
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Government
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-100 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Customers
               </a>
@@ -129,14 +129,14 @@ export const HeroAiInfrastructure = () => {
             as="button"
             timelineRef={timelineRef}
             animationNum={2}
-            className="cursor-pointer bg-white/10 hover:bg-white/20 transition px-2 py-2 rounded text-sm font-medium border border-white/10 backdrop-blur-md"
+            className="cursor-pointer bg-white/10 hover:bg-white/20 transition-colors px-2 py-2 rounded text-sm font-medium border border-white/10 backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
           >
             Register For Free
           </TimelineAnimation>
         </div>
       )}
       {!isMobile && (
-        <header className="relative z-10 flex items-center max-w-7xl mx-auto w-full justify-between px-8 py-6">
+        <header className="relative z-10 flex items-center max-w-7xl mx-auto w-full justify-between px-5 sm:px-8 py-6">
           <TimelineAnimation
             timelineRef={timelineRef}
             animationNum={1}
@@ -155,19 +155,19 @@ export const HeroAiInfrastructure = () => {
               </svg>
             </div>
             <nav className="hidden md:flex items-center gap-6 text-md text-neutral-300">
-              <a href="#" className="hover:text-white transition">
+              <a href="#" className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Products
               </a>
-              <a href="#" className="hover:text-white transition">
+              <a href="#" className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Leaderboards
               </a>
-              <a href="#" className="hover:text-white transition">
+              <a href="#" className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Enterprise
               </a>
-              <a href="#" className="hover:text-white transition">
+              <a href="#" className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Government
               </a>
-              <a href="#" className="hover:text-white transition">
+              <a href="#" className="hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Customers
               </a>
             </nav>
@@ -177,7 +177,7 @@ export const HeroAiInfrastructure = () => {
               as="button"
               timelineRef={timelineRef}
               animationNum={2}
-              className="cursor-pointer bg-white/10 hover:bg-white/20 transition px-2 py-2 rounded text-sm font-medium border border-white/10 backdrop-blur-md"
+              className="cursor-pointer bg-white/10 hover:bg-white/20 transition-colors px-2 py-2 rounded text-sm font-medium border border-white/10 backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
             >
               Register For Free
             </TimelineAnimation>
@@ -190,7 +190,7 @@ export const HeroAiInfrastructure = () => {
         <TimelineAnimation
           timelineRef={timelineRef}
           animationNum={3}
-          className="border border-blue-800 flex items-center gap-2 rounded-2xl p-1 pr-3 bg-blue-800/50 backdrop-blur-lg"
+          className="border border-blue-800 flex items-center gap-2 rounded-xl p-1 pr-3 bg-blue-800/50 backdrop-blur-lg"
         >
           <span className="py-0.5 px-1 rounded-lg bg-blue-600 text-white">
             New
@@ -201,7 +201,7 @@ export const HeroAiInfrastructure = () => {
           timelineRef={timelineRef}
           as="h1"
           animationNum={4}
-          className="text-5xl md:text-7xl font-medium tracking-tight leading-[120%] max-w-5xl my-5"
+          className="text-4xl md:text-7xl font-medium tracking-[-0.035em] leading-[120%] max-w-5xl my-5"
         >
           Powering the Next <br />
           Generation of AI
@@ -224,7 +224,7 @@ export const HeroAiInfrastructure = () => {
             timelineRef={timelineRef}
             as="button"
             animationNum={6}
-            className="cursor-pointer bg-white text-black px-6 py-3 rounded-sm font-semibold flex items-center gap-2 hover:bg-neutral-200 transition"
+            className="cursor-pointer bg-white text-black px-6 py-3 rounded-sm font-semibold flex items-center gap-2 hover:bg-neutral-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
           >
             Book a Free Demo <ArrowRight size={18} />
           </TimelineAnimation>
@@ -232,7 +232,7 @@ export const HeroAiInfrastructure = () => {
             timelineRef={timelineRef}
             as="button"
             animationNum={7}
-            className="cursor-pointer relative bg-white/10 hover:bg-white/20 transition px-8 py-3 rounded-sm font-semibold border border-white/20 backdrop-blur-md"
+            className="cursor-pointer relative bg-white/10 hover:bg-white/20 transition-colors px-8 py-3 rounded-sm font-semibold border border-white/20 backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
           >
             Build With AI
           </TimelineAnimation>

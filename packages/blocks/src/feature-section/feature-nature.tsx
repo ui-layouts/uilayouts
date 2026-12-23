@@ -32,7 +32,7 @@ const NatureCard: React.FC<NatureCardProps> = ({
       >
         {icon}
       </div>
-      <h3 className="text-3xl font-bold mb-2 leading-tight">{title}</h3>
+      <h3 className="text-3xl font-bold mb-2 leading-tight tracking-tight">{title}</h3>
       <p
         className={cn(
           'text-lg mb-12 text-pretty',
@@ -43,7 +43,7 @@ const NatureCard: React.FC<NatureCardProps> = ({
       </p>
       <Button
         className={cn(
-          'mt-auto px-6 py-3 rounded-full font-bold w-fit transition-colors',
+          'mt-auto px-6 py-3 rounded-full font-bold w-fit transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
           active
             ? 'bg-white text-emerald-950 hover:bg-emerald-50'
             : 'bg-emerald-950 text-white hover:bg-emerald-900'
@@ -61,7 +61,7 @@ export const FeatureNature = () => {
       <div className="max-w-7xl mx-auto bg-gray-50 rounded-3xl p-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-8">
           <div className="space-y-4">
-            <h2 className="text-5xl md:text-6xl max-w-2xl font-bold text-gray-900">
+            <h2 className="text-4xl md:text-6xl max-w-2xl font-bold text-gray-900 tracking-tight leading-[1.12]">
               Discover the Wonders of Nature
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl text-pretty">
@@ -69,7 +69,7 @@ export const FeatureNature = () => {
               natural world, from wild forests to tranquil trails.
             </p>
           </div>
-          <Button className="bg-emerald-950 text-white px-6 py-4 rounded-2xl font-semibold transition-colors">
+          <Button className="bg-emerald-950 text-white px-6 py-4 rounded-2xl font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
             Start Your Journey
           </Button>
         </div>

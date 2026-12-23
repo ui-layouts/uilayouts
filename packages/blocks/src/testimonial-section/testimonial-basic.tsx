@@ -1,4 +1,3 @@
-import React from 'react'
 import { cn } from '@/lib/utils'
 import { Star } from 'lucide-react'
 
@@ -34,74 +33,51 @@ const TESTIMONIALS = [
 
 export const TestimonialBasic = () => {
   return (
-    <section className="bg-white text-black font-dmSans py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-7xl mx-auto border-x border-neutral-200">
-        <div className="text-center mb-24">
-          <div className="inline-flex items-center gap-2 text-sm text-nuetral-400 font-semibold uppercase tracking-widest">
-            « Testimonials »
-          </div>
-          <h2 className="text-5xl md:text-7xl font-black text-nuetral-900 tracking-tighter uppercase">
-            Social Proof.
-          </h2>
-        </div>
-        {TESTIMONIALS.map((t, i) => (
-          <div
-            key={i}
-            className={cn(
-              'grid grid-cols-1 lg:grid-cols-12  border-y border-neutral-200',
-              i % 2 === 1 && 'lg:direction-rtl'
-            )}
-          >
-            <div className="lg:col-span-7 p-6 bg-neutral-100 overflow-hidden aspect-video relative group cursor-pointer">
-              <div className="absolute pointer-events-none bottom-0 left-0 right-0 top-0 bg-[repeating-linear-gradient(45deg,#eeeeee_0px_1px,transparent_1px_8px)] "></div>
+    <section className="bg-background px-5 py-12 text-foreground sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <p className="mb-2 text-sm font-medium text-muted-foreground">Testimonials</p>
+        <h2 className="mb-8 text-4xl font-semibold tracking-tight sm:mb-10 sm:text-5xl">
+          Social Proof.
+        </h2>
 
-              <img
-                src={t.videoThumbnail}
-                className="w-full h-full relative z-10 object-cover transition-transform duration-300 rounded-2xl"
-                alt={`Testimonial Video ${i}`}
-              />
-              <div className="absolute bottom-8 left-8 z-10 bg-black/50 backdrop-blur px-6 py-3 rounded-2xl border border-white/20">
-                <span className="text-white font-mono text-sm tracking-tighter">
-                  04:32 // HD_PLAYBACK
-                </span>
+        <div className="space-y-4">
+          {TESTIMONIALS.map((testimonial, index) => (
+            <figure
+              key={testimonial.name}
+              className="grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-2"
+            >
+              <div className={cn('aspect-video overflow-hidden bg-muted md:aspect-auto', index % 2 === 1 && 'md:order-last')}>
+                <img
+                  src={testimonial.videoThumbnail}
+                  className="size-full object-cover"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
-            </div>
-
-            <div className="lg:col-span-5 border-l border-neutral-200">
-              <div className="flex gap-2 items-center border-b p-2 bg-neutral-50 border-neutral-200 relative">
-                <div className="absolute pointer-events-none  bottom-0 left-0 right-0 top-0 bg-[repeating-linear-gradient(45deg,#eeeeee_0px_1px,transparent_1px_8px)] "></div>
-                <div className="relative z-10 size-16 rounded-3xl overflow-hidden bg-neutral-200 border-4 border-violet-50">
-                  <img
-                    src={t.image}
-                    alt={t.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="relative z-10">
-                  <h4 className="text-2xl font-black uppercase tracking-tight text-nuetral-900">
-                    {t.name}
-                  </h4>
-                  <p className="text-sm font-mono text-nuetral-500 uppercase tracking-widest">
-                    {t.role}
-                  </p>
-                </div>
-              </div>
-              <div className="p-4">
-                <p className="text-3xl font-medium text-nuetral-800 font-manrope">
-                  "{t.quote}"
-                </p>
-
-                <div className="flex gap-2 mt-4">
-                  {[...Array(t.rating)].map((_, i) => (
-                    <span key={i} className="text-lg">
-                      <Star className="fill-yellow-400 stroke-yellow-400 size-6" />
-                    </span>
+              <div className="flex min-w-0 flex-col justify-center gap-4 p-5 sm:p-8">
+                <div
+                  aria-label={testimonial.rating + ' out of 5 stars'}
+                  role="img"
+                  className="flex gap-1 text-amber-600 dark:text-amber-400"
+                >
+                  {Array.from({ length: testimonial.rating }, (_, star) => (
+                    <Star key={star} aria-hidden="true" className="size-4 fill-current" />
                   ))}
                 </div>
+                <blockquote className="text-pretty text-lg leading-relaxed font-medium sm:text-xl">
+                  “{testimonial.quote}”
+                </blockquote>
+                <figcaption className="flex items-center gap-3 border-t border-border pt-4">
+                  <img src={testimonial.image} alt="" loading="lazy" className="size-9 rounded-full bg-muted object-cover" />
+                  <div>
+                    <p className="text-sm font-semibold">{testimonial.name}</p>
+                    <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                  </div>
+                </figcaption>
               </div>
-            </div>
-          </div>
-        ))}
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   )

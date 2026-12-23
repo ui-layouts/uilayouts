@@ -2,10 +2,10 @@ import React from 'react'
 
 export const FooterPrivilege = () => {
   return (
-    <footer className="bg-white dark:bg-zinc-950 text-black dark:text-white py-20 px-8 border-t border-gray-100 dark:border-zinc-900 transition-colors duration-500">
+    <footer className="bg-white dark:bg-zinc-950 text-black dark:text-white py-12 sm:py-20 lg:py-24 px-8 border-t border-neutral-100 dark:border-zinc-900 transition-colors duration-500">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
         <div>
-          <h2 className="text-7xl font-light tracking-tighter mb-4">
+          <h2 className="text-4xl sm:text-7xl font-light tracking-tighter mb-4 leading-[1.12]">
             A Privilege.
           </h2>
           <div className="mt-16 flex items-center gap-4">
@@ -29,7 +29,7 @@ export const FooterPrivilege = () => {
         </div>
 
         <div className="space-y-8">
-          <h2 className="text-7xl font-light tracking-tighter text-gray-400 dark:text-zinc-700">
+          <h2 className="text-4xl sm:text-7xl font-light tracking-tighter text-gray-400 dark:text-zinc-700 leading-[1.12]">
             Beyond Reach.
           </h2>
           <p className="max-w-md text-gray-500 dark:text-zinc-400 font-light leading-relaxed">
@@ -37,16 +37,16 @@ export const FooterPrivilege = () => {
             Those inside live the results. Those outside will only see the
             shadows.
           </p>
-          <button className="px-8 cursor-pointer relative py-3 bg-gray-100 dark:bg-zinc-800 text-xs font-bold uppercase tracking-[0.2em] rounded hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
+          <button className="px-8 cursor-pointer relative py-3 bg-gray-100 dark:bg-zinc-800 text-xs font-bold uppercase tracking-[0.2em] rounded hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
             Contact us
           </button>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-32 pt-8 border-t border-gray-100 dark:border-zinc-900 flex flex-col md:flex-row justify-between text-[10px] uppercase tracking-[0.3em] font-medium text-gray-400 dark:text-zinc-600">
+      <div className="max-w-7xl mx-auto mt-32 pt-8 border-t border-neutral-100 dark:border-zinc-900 flex flex-col md:flex-row justify-between text-[10px] uppercase tracking-[0.3em] font-medium text-gray-400 dark:text-zinc-600">
         <p>© 2026 LAYOUTS EQUITY</p>
         <p>ALL RIGHTS RESERVED</p>
-        <a href="https://x.com/naymur_dev" target="_blank">
+        <a className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" href="https://x.com/naymur_dev" target="_blank">
           MADE BY{' '}
           <span className="text-black dark:text-zinc-300 underline underline-offset-4 cursor-pointer">
             NAYMUR

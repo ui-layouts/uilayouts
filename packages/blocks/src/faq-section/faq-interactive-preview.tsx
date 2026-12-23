@@ -94,11 +94,11 @@ export const FaqInteractivePreview = () => {
         timelineRef={timelineRef}
         animationNum={0}
         as="h1"
-        className="text-2xl sm:text-3xl font-medium text-neutral-900 mb-10 text-center"
+        className="text-2xl sm:text-3xl font-medium text-neutral-900 mb-10 text-center tracking-tight leading-[1.12]"
       >
         Frequently Asked Questions
       </TimelineAnimation>
-      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 px-4 py-12 relative z-10">
+      <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 px-5 sm:px-8 py-12 relative z-10">
         <div className="space-y-4 ">
           {FAQ_DATA.slice(0, 6).map((item, i) => (
             <motion.button
@@ -106,7 +106,7 @@ export const FaqInteractivePreview = () => {
               onMouseEnter={() => setActiveItem(item)}
               onClick={() => setActiveItem(item)}
               className={cn(
-                'w-full text-left px-4 py-6 rounded-2xl cursor-pointer transition-shadow duration-300 flex items-center justify-between group',
+                'w-full text-left px-4 py-6 rounded-2xl cursor-pointer transition-shadow duration-300 flex items-center justify-between group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
                 activeItem?.id === item.id
                   ? 'bg-white text-black shadow-2xl scale-[1.02]'
                   : 'bg-white  text-slate-600 hover:bg-slate-50'
@@ -140,7 +140,7 @@ export const FaqInteractivePreview = () => {
               <span className=" text-xs font-semibold uppercase tracking-widest rounded-full  inline-block">
                 Magic Preview
               </span>
-              <h3 className="text-3xl font-semibold font-spaceGrotesk text-slate-900 leading-tight">
+              <h3 className="text-3xl font-semibold font-spaceGrotesk text-slate-900 leading-tight tracking-tight">
                 {activeItem?.question}
               </h3>
               <p className="text-slate-600 leading-relaxed">

@@ -23,7 +23,7 @@ export const HeroAiValueProposition = () => {
         as="header"
         animationNum={1}
         timelineRef={timelineRef}
-        className="relative z-10 w-full max-w-7xl mx-auto p-6 flex items-center justify-between border-x border-zinc-200"
+        className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8"
       >
         <div className="flex items-center gap-2">
           <svg
@@ -41,21 +41,21 @@ export const HeroAiValueProposition = () => {
           </span>
         </div>
 
-        <button className="bg-white border border-neutral-100 text-neutral-500 px-4 py-2.5 rounded-full font-bold text-sm shadow-sm hover:text-black hover:border-neutral-300 transition-all cursor-pointer">
+        <button className="min-h-10 shrink-0 cursor-pointer rounded-md border border-neutral-300 bg-white px-3 text-sm font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
           Sign in
         </button>
       </TimelineAnimation>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 px-6">
-        <article className="border-y w-full border-zinc-200">
-          <div className="flex flex-col items-center text-center space-y-4 max-w-7xl mx-auto border-x border-zinc-200 p-8">
+      <div className="relative z-10">
+        <article className="border-t border-neutral-200">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 pt-12 text-center sm:px-8 sm:pt-20">
             <TimelineAnimation
               once={true}
               as="h1"
               animationNum={2}
               timelineRef={timelineRef}
-              className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05] text-slate-900 "
+              className="text-balance text-4xl leading-[1.08] font-semibold tracking-[-0.035em] text-neutral-900 sm:text-5xl lg:text-6xl"
             >
               AI-generated project briefs <br className="hidden md:block" />{' '}
               built for designers
@@ -65,7 +65,7 @@ export const HeroAiValueProposition = () => {
               as="p"
               animationNum={3}
               timelineRef={timelineRef}
-              className="text-neutral-400 text-lg md:text-xl max-w-4xl font-medium leading-relaxed"
+              className="max-w-xl text-pretty text-base leading-relaxed text-neutral-600 sm:text-lg"
             >
               Turn rough ideas into clear, structured project briefs in seconds.
               Let AI handle the planning so you can focus on design, creativity,
@@ -73,14 +73,14 @@ export const HeroAiValueProposition = () => {
             </TimelineAnimation>
           </div>
         </article>
-        <div className="border-b border-zinc-200">
-          <div className="max-w-7xl mx-auto border-x border-zinc-200 flex flex-col justify-center gap-5 p-10">
+        <div>
+          <div className="mx-auto flex max-w-6xl flex-col justify-center gap-5 px-5 pt-6 pb-10 sm:px-8 sm:pb-14">
             <TimelineAnimation
               once={true}
               as="button"
               animationNum={4}
               timelineRef={timelineRef}
-              className="bg-neutral-900 cursor-pointer text-white px-10 py-4 rounded-full font-bold text-base shadow-2xl hover:bg-black transition-all w-fit mx-auto border-4 border-white/80"
+              className="mx-auto min-h-11 w-fit cursor-pointer rounded-md bg-blue-700 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               Get started for free
             </TimelineAnimation>
@@ -91,7 +91,7 @@ export const HeroAiValueProposition = () => {
                 as="p"
                 animationNum={5}
                 timelineRef={timelineRef}
-                className="text-[10px] font-bold text-neutral-400 uppercase tracking-[0.2em]"
+                className="text-xs font-medium text-neutral-600"
               >
                 Join 80,000+ designers
               </TimelineAnimation>
@@ -117,7 +117,7 @@ export const HeroAiValueProposition = () => {
                   as="div"
                   animationNum={7}
                   timelineRef={timelineRef}
-                  className="bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg"
+                  className="rounded-full bg-neutral-200 px-3 py-1.5 text-xs font-medium text-neutral-700 tabular-nums"
                 >
                   1,234+
                 </TimelineAnimation>
@@ -259,7 +259,7 @@ export const HeroAiValueProposition = () => {
                             once={true}
                             animationNum={15}
                             timelineRef={timelineRef}
-                            className="bg-white/80 p-5 rounded-2xl border border-neutral-100 flex flex-col gap-4 opacity-80 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"
+                            className="bg-white/80 p-5 rounded-xl border border-neutral-100 flex flex-col gap-4 opacity-80 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"
                           >
                             <div className="w-10 h-10 bg-neutral-100 text-neutral-400 rounded-xl flex items-center justify-center">
                               <PenTool size={20} />
@@ -272,7 +272,7 @@ export const HeroAiValueProposition = () => {
                             once={true}
                             animationNum={16}
                             timelineRef={timelineRef}
-                            className="bg-white/80 p-5 rounded-2xl border border-neutral-100 flex flex-col gap-4 opacity-80 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"
+                            className="bg-white/80 p-5 rounded-xl border border-neutral-100 flex flex-col gap-4 opacity-80 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"
                           >
                             <div className="w-10 h-10 bg-neutral-100 text-neutral-400 rounded-xl flex items-center justify-center">
                               <Smartphone size={20} />
@@ -285,7 +285,7 @@ export const HeroAiValueProposition = () => {
                             once={true}
                             animationNum={17}
                             timelineRef={timelineRef}
-                            className="bg-white/80 p-5 rounded-2xl border border-neutral-100 flex flex-col gap-4 opacity-80 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"
+                            className="bg-white/80 p-5 rounded-xl border border-neutral-100 flex flex-col gap-4 opacity-80 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"
                           >
                             <div className="w-10 h-10 bg-neutral-100 text-neutral-400 rounded-xl flex items-center justify-center">
                               <Layout size={20} />

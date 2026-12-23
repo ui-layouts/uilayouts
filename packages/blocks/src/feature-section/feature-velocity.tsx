@@ -4,12 +4,12 @@ import { Brain, Database, Palette } from 'lucide-react'
 
 export const FeatureVelocity = () => {
   return (
-    <section className="bg-black py-32 px-6 min-h-screen font-dmSans relative">
+    <section className="bg-black py-12 sm:py-20 lg:py-24 px-6 min-h-screen font-dmSans relative">
       <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,#252525_0px_1px,transparent_1px_8px)] mask-[radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]"></div>
       <div className="max-w-7xl mx-auto space-y-24 relative z-2">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-12 border-b border-neutral-800 pb-12">
           <div className="space-y-6">
-            <h2 className="text-5xl md:text-7xl font-black text-white tracking-tighter uppercase leading-none">
+            <h2 className="text-4xl md:text-7xl font-black text-white tracking-tighter uppercase leading-none">
               High Velocity
               <br />
               Distribution.
@@ -42,7 +42,7 @@ export const FeatureVelocity = () => {
           ].map((card, i) => (
             <div
               key={i}
-              className="group relative bg-neutral-950 border border-neutral-800 rounded-2xl p-12 overflow-hidden hover:border-neutral-950 transition-all duration-500"
+              className="group relative bg-neutral-950 border border-neutral-800 rounded-xl p-12 overflow-hidden hover:border-neutral-950 transition-all duration-500"
             >
               <div
                 className={cn(
@@ -58,7 +58,7 @@ export const FeatureVelocity = () => {
                   <span className="text-[10px] font-mono text-gray-500 uppercase tracking-[0.3em]">
                     {card.label}
                   </span>
-                  <h3 className="text-3xl font-black text-white uppercase tracking-tighter">
+                  <h3 className="text-3xl font-black text-white uppercase tracking-tighter leading-[1.12]">
                     {card.title}
                   </h3>
                 </div>

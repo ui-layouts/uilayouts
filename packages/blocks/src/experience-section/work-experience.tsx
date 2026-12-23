@@ -55,16 +55,16 @@ export const WorkExperience = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   return (
-    <div className="max-w-3xl mx-auto py-12 px-6">
+    <section className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-20">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-12"
+        className="mb-8"
       >
         <div className="flex items-center gap-3 mb-2">
           <Briefcase className="size-6 text-zinc-900" />
-          <h2 className="text-3xl font-semibold text-zinc-900">
+          <h2 className="text-3xl font-semibold text-zinc-900 tracking-tight leading-[1.12]">
             Work Experience
           </h2>
         </div>
@@ -89,7 +89,7 @@ export const WorkExperience = () => {
             className="relative group"
           >
             {/* Timeline Container */}
-            <div className="flex gap-6">
+            <div className="flex gap-3 sm:gap-5">
               {/* Timeline Line & Node */}
               <div className="flex flex-col items-center shrink-0">
                 <svg
@@ -101,7 +101,7 @@ export const WorkExperience = () => {
                   )}
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.5"
+                  strokeWidth="1.5"
                 >
                   <path d="M18.9905 19H19M18.9905 19C18.3678 19.6175 17.2393 19.4637 16.4479 19.4637C15.4765 19.4637 15.0087 19.6537 14.3154 20.347C13.7251 20.9374 12.9337 22 12 22C11.0663 22 10.2749 20.9374 9.68457 20.347C8.99128 19.6537 8.52349 19.4637 7.55206 19.4637C6.76068 19.4637 5.63218 19.6175 5.00949 19C4.38181 18.3776 4.53628 17.2444 4.53628 16.4479C4.53628 15.4414 4.31616 14.9786 3.59938 14.2618C2.53314 13.1956 2.00002 12.6624 2 12C2.00001 11.3375 2.53312 10.8044 3.59935 9.73817C4.2392 9.09832 4.53628 8.46428 4.53628 7.55206C4.53628 6.76065 4.38249 5.63214 5 5.00944C5.62243 4.38178 6.7556 4.53626 7.55208 4.53626C8.46427 4.53626 9.09832 4.2392 9.73815 3.59937C10.8044 2.53312 11.3375 2 12 2C12.6625 2 13.1956 2.53312 14.2618 3.59937C14.9015 4.23907 15.5355 4.53626 16.4479 4.53626C17.2393 4.53626 18.3679 4.38247 18.9906 5C19.6182 5.62243 19.4637 6.75559 19.4637 7.55206C19.4637 8.55858 19.6839 9.02137 20.4006 9.73817C21.4669 10.8044 22 11.3375 22 12C22 12.6624 21.4669 13.1956 20.4006 14.2618C19.6838 14.9786 19.4637 15.4414 19.4637 16.4479C19.4637 17.2444 19.6182 18.3776 18.9905 19Z" />
                   <path d="M9 12.8929C9 12.8929 10.2 13.5447 10.8 14.5C10.8 14.5 12.6 10.75 15 9.5" />
@@ -117,17 +117,17 @@ export const WorkExperience = () => {
                   y: hoveredIndex === idx ? -4 : 0,
                 }}
                 transition={{ duration: 0.2 }}
-                className="flex-1 pb-8"
+                className="min-w-0 flex-1 pb-5"
               >
-                <div className="bg-white border border-zinc-200 rounded-2xl p-6 transition-shadow">
+                <div className="rounded-xl border border-zinc-200 bg-white p-4 sm:p-6">
                   {/* Header */}
-                  <div className="flex items-start gap-4">
+                  <div className="flex items-start gap-3 sm:gap-4">
                     {/* Company Logo */}
                     <div className="shrink-0 ">
                       <img
                         src={item.logo}
                         alt={item.company}
-                        className="size-16 object-contain"
+                        className="size-9 object-contain sm:size-12"
                       />
                     </div>
 
@@ -142,9 +142,10 @@ export const WorkExperience = () => {
                               href={item.link}
                               target="_blank"
                               rel="noopener noreferrer"
+                              aria-label={item.company}
                               whileHover={{ scale: 1.1 }}
                               whileTap={{ scale: 0.9 }}
-                              className="text-zinc-400 hover:text-zinc-900 transition-colors"
+                              className="text-zinc-400 hover:text-zinc-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150"
                             >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -155,7 +156,7 @@ export const WorkExperience = () => {
                                 className="w-5 h-5"
                                 fill="none"
                                 stroke="#141B34"
-                                stroke-width="1.5"
+                                strokeWidth="1.5"
                               >
                                 <path d="M11.0991 3.00012C7.45013 3.00669 5.53932 3.09629 4.31817 4.31764C3.00034 5.63568 3.00034 7.75704 3.00034 11.9997C3.00034 16.2424 3.00034 18.3638 4.31817 19.6818C5.63599 20.9999 7.75701 20.9999 11.9991 20.9999C16.241 20.9999 18.3621 20.9999 19.6799 19.6818C20.901 18.4605 20.9906 16.5493 20.9972 12.8998" />
                                 <path d="M20.556 3.49612L11.0487 13.0586M20.556 3.49612C20.062 3.00151 16.7343 3.04761 16.0308 3.05762M20.556 3.49612C21.05 3.99074 21.0039 7.32273 20.9939 8.02714" />
@@ -236,6 +237,6 @@ export const WorkExperience = () => {
           </motion.div>
         ))}
       </motion.div>
-    </div>
+    </section>
   )
 }

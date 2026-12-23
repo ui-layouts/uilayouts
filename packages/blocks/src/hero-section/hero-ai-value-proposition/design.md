@@ -19,23 +19,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-An editorial border grid divides the page into deliberate horizontal bands and a shared centered column. Inside that frame, a softly elevated product mockup uses stacked shells, restrained shadows, translucent borders, and blurred color pools to feel dimensional without leaving the near-white system.
+A centered copy and action cluster introduces a detailed project-brief preview.
 
 ## Typography
 
-A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `text-xl`, `font-bold`, `tracking-tight`, `text-sm`, `text-5xl`, `text-7xl`, `font-semibold`, `text-lg`, `font-medium`, `leading-relaxed`.
+A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `text-xl`, `font-bold`, `tracking-tight`, `text-sm`, `text-5xl`, `font-semibold`, `text-lg`, `font-medium`, `leading-relaxed`.
 
 ## Palette and contrast
 
-Core palette: `bg-[#f9f9f9]`, `text-[#111]`, `border-zinc-200`, `text-slate-900`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-[#f9f9f9]`, `text-[#111]`, `border-zinc-200`, `text-slate-900`, `border-neutral-300`, `bg-white`, `text-neutral-700`, `bg-neutral-100`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Use a wide hero stage with a centered or split headline and an overlapping product visualization; preserve generous vertical air.
+Align the navigation and main content to shared gutters, give the headline a readable measure, and keep the action close to the copy.
 
 ## Background construction
 
-Build the page on `#f9f9f9`. Repeat `border-x border-zinc-200` on the shared `max-w-7xl` column and `border-y`/`border-b` on section bands so every region aligns to the same rails. The product frame then adds a custom low-alpha shadow, two offset shells, pink/orange 100px blurs, and bordered white content cards.
+Use a neutral canvas and one header seam. Keep the product mockup visually distinct, with one blue treatment for the primary action.
 
 ## Imagery and iconography
 
@@ -43,7 +43,7 @@ Use high-quality product/UI composites or portraits with deliberate overlap; ico
 
 ## Unique components and signature effects
 
-1. **Continuous editorial border rails.** Every major band owns a horizontal divider while its `max-w-7xl` child repeats `border-x border-zinc-200`. The header, headline, CTA/social-proof band, and mockup all share those exact vertical rails.
+1. **Continuous editorial border rails.** Use a neutral canvas and one header seam. Keep the product mockup visually distinct, with one blue treatment for the primary action.
    - **Use it for:** aligning any new page section to the same invisible column system.
    - **Do not:** wrap each section in unrelated rounded cards; the continuous rails are the page skeleton.
 

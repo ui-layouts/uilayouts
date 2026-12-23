@@ -20,11 +20,11 @@ Orange image crossfade defines the identity. The section should feel purposeful 
 
 ## Typography
 
-Use editorial role/project titles, muted dates, and small categorical labels; keep chronology immediately scannable. The source’s concrete type anchors are `font-manrope`, `text-9xl`, `text-8xl`, `text-7xl`, `font-bold`, `font-spaceGrotesk`, `text-4xl`, `text-xl`.
+Use editorial role/project titles, muted dates, and small categorical labels; keep chronology immediately scannable. The source’s concrete type anchors are `font-manrope`, `font-bold`, `text-4xl`, `text-xl`, `font-semibold`, `tracking-tight`, `text-5xl`, `text-6xl`.
 
 ## Palette and contrast
 
-Core palette: `bg-orange-200`, `border-orange-500`, `text-orange-500`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-orange-50`, `text-orange-950`, `border-orange-950/15`, `text-orange-900`, `text-orange-700`, `text-orange-950/85`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
@@ -49,9 +49,9 @@ Use project/customer imagery only when tied to the active record; otherwise let 
 
 These linked source ranges contain the block’s highest-signal visual decisions. Treat them as part of its identity and preserve their values, stacking order, and interaction state.
 
-### 1. Structural border grid
+### 1. Structural border treatment
 
-[Open the exact implementation (lines 113–121)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/experience-section/customer-experience.tsx#L113-L121) — Shared border rails divide the page into aligned editorial bands.
+[Open the exact implementation (lines 115–121)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/experience-section/customer-experience.tsx#L115-L121) — The border placement creates the block’s visual grouping and alignment.
 
 ### 2. Structural border treatment
 

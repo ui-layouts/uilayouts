@@ -18,23 +18,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-Monochrome business dossier defines the identity. The section should feel purposeful and visually specific; new sections should inherit its visual mechanism, not merely its colors.
+An editorial split pairs company milestones and a workplace photo with the leadership story.
 
 ## Typography
 
-Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `text-5xl`, `font-black`, `font-manrope`, `font-bold`, `tracking-widest`, `font-semibold`, `tracking-tight`, `leading-tight`, `font-dmSans`, `text-lg`.
+Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `text-5xl`, `font-semibold`, `tracking-tight`, `leading-tight`, `text-3xl`, `tabular-nums`, `text-4xl`, `text-sm`, `text-xs`.
 
 ## Palette and contrast
 
-Core palette: `bg-white`, `text-black`, `bg-zinc-50`, `bg-zinc-900`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-background`, `text-foreground`, `border-border`, `bg-card`, `text-muted-foreground`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Alternate narrative copy and art-directed imagery; use asymmetry or bento spans intentionally, then stack in reading order on mobile.
+Keep photo and metrics in one rail. Use a thin divider above the leadership details and put their line icons on the same alignment rail.
 
 ## Background construction
 
-Use black/white/zinc blocks, tiny uppercase metadata, and editorial columns; lift only actionable elements by two pixels and reveal content with measured scaling.
+Use matching card surfaces and one subtle boundary per metric. Let the workplace photo provide the visual contrast.
 
 ## Imagery and iconography
 
@@ -42,7 +42,7 @@ Use documentary portraits, work samples, or brand proof; preserve the source cro
 
 ## Unique components and signature effects
 
-1. **Monochrome business dossier.** Use black/white/zinc blocks, tiny uppercase metadata, and editorial columns; lift only actionable elements by two pixels and reveal content with measured scaling.
+1. **Monochrome business dossier.** Use matching card surfaces and one subtle boundary per metric. Let the workplace photo provide the visual contrast.
    - **Use it for:** conveying mature business credibility without decorative color
    - **Implementation:** use the audited GitHub ranges below.
 
@@ -51,9 +51,17 @@ Use documentary portraits, work samples, or brand proof; preserve the source cro
 
 These linked source ranges contain the block’s highest-signal visual decisions. Treat them as part of its identity and preserve their values, stacking order, and interaction state.
 
-### 1. Depth and glow treatment
+### 1. Structural border treatment
 
-[Open the exact implementation (lines 74–80)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/about-section/about-business.tsx#L74-L80) — These exact shadows and blur layers distinguish foreground from atmosphere.
+[Open the exact implementation (lines 10–16)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/about-section/about-business.tsx#L10-L16) — The border placement creates the block’s visual grouping and alignment.
+
+### 2. Structural border treatment
+
+[Open the exact implementation (lines 18–24)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/about-section/about-business.tsx#L18-L24) — The border placement creates the block’s visual grouping and alignment.
+
+### 3. Structural border treatment
+
+[Open the exact implementation (lines 45–51)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/about-section/about-business.tsx#L45-L51) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons

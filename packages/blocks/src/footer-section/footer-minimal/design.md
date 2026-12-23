@@ -18,23 +18,23 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Design thesis
 
-Centered minimal footer defines the identity. The section should feel purposeful and visually specific; new sections should inherit its visual mechanism, not merely its colors.
+A compact footer groups brand, navigation, and newsletter signup on one content rail.
 
 ## Typography
 
-Use clear link-group headings, compact links and a brand statement sized to the footer’s role; legal text is smallest but readable. The source’s concrete type anchors are `text-sm`, `font-semibold`, `tracking-tight`, `leading-relaxed`, `text-xs`, `tracking-wider`.
+Use clear link-group headings, compact links and a brand statement sized to the footer’s role; legal text is smallest but readable. The source’s concrete type anchors are `text-sm`, `font-semibold`, `tracking-tight`, `leading-relaxed`, `text-xs`.
 
 ## Palette and contrast
 
-Core palette: `bg-white`, `border-zinc-200`, `bg-zinc-900`, `text-zinc-600`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `text-zinc-600`, `border-border`, `bg-background`, `text-foreground`, `bg-foreground`, `text-muted-foreground`, `bg-muted`, `text-zinc-900`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 
-Preserve strong column alignment and generous terminal whitespace; collapse navigation groups predictably without hiding legal links.
+Stack groups on narrow screens. Use a hairline above the legal links and allow the legal row to wrap.
 
 ## Background construction
 
-Use white/zinc-50 space, one dark capsule or icon and very few links; vertically center the floating mark with -50% translation and avoid decorative effects.
+Use the background and border tokens with muted secondary copy, a clear input edge, and a primary icon button.
 
 ## Imagery and iconography
 
@@ -42,7 +42,7 @@ Use a wordmark, small brand symbol or restrained background art—never unrelate
 
 ## Unique components and signature effects
 
-1. **Centered minimal footer.** Use white/zinc-50 space, one dark capsule or icon and very few links; vertically center the floating mark with -50% translation and avoid decorative effects.
+1. **Centered minimal footer.** Use the background and border tokens with muted secondary copy, a clear input edge, and a primary icon button.
    - **Use it for:** providing a quiet conclusion after visually rich content
    - **Implementation:** use the audited GitHub ranges below.
 
@@ -51,17 +51,17 @@ Use a wordmark, small brand symbol or restrained background art—never unrelate
 
 These linked source ranges contain the block’s highest-signal visual decisions. Treat them as part of its identity and preserve their values, stacking order, and interaction state.
 
-### 1. Border-led structure
+### 1. Structural border treatment
 
-[Open the exact implementation (lines 4–10)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/footer-minimal.tsx#L4-L10) — Hairline borders establish grouping and rhythm without relying on filled cards.
+[Open the exact implementation (lines 4–10)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/footer-minimal.tsx#L4-L10) — The border placement creates the block’s visual grouping and alignment.
 
-### 2. Border-led structure
+### 2. Structural border treatment
 
-[Open the exact implementation (lines 105–113)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/footer-minimal.tsx#L105-L113) — Hairline borders establish grouping and rhythm without relying on filled cards.
+[Open the exact implementation (lines 112–118)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/footer-minimal.tsx#L112-L118) — The border placement creates the block’s visual grouping and alignment.
 
-### 3. Border-led structure
+### 3. Structural border treatment
 
-[Open the exact implementation (lines 127–133)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/footer-minimal.tsx#L127-L133) — Hairline borders establish grouping and rhythm without relying on filled cards.
+[Open the exact implementation (lines 132–138)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/footer-section/footer-minimal.tsx#L132-L138) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons

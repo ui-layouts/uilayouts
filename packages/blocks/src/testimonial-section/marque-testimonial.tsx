@@ -50,8 +50,8 @@ export const MarqueeTestimonials = () => {
   return (
     <section className="relative font-manrope w-full overflow-hidden bg-linear-to-br from-zinc-50 to-white py-16">
       {/* Header */}
-      <div className="max-w-7xl mx-auto px-6 mb-12 text-center">
-        <h2 className="text-5xl font-bold tracking-tight text-zinc-900 mb-4">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 mb-12 text-center">
+        <h2 className="text-4xl sm:text-5xl font-bold tracking-[-0.035em] text-zinc-900 mb-4 leading-[1.12]">
           Trusted by Industry Leaders
         </h2>
         <p className="text-lg text-zinc-600 max-w-2xl mx-auto">
@@ -76,7 +76,7 @@ export const MarqueeTestimonials = () => {
         {[...testimonials, ...testimonials].map((testimonial, i) => (
           <div
             key={i}
-            className="w-96 shrink-0 p-8 rounded-3xl bg-white border border-zinc-200 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col gap-6 relative overflow-hidden group"
+            className="w-96 shrink-0 p-8 rounded-xl bg-white border border-zinc-200 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col gap-6 relative overflow-hidden group"
           >
             {/* Quote icon */}
             <div className="absolute top-4 right-4">
@@ -128,7 +128,7 @@ export const MarqueeTestimonials = () => {
         {[...testimonials, ...testimonials].map((testimonial, i) => (
           <div
             key={`second-${i}`}
-            className="w-96 shrink-0 p-8 rounded-3xl bg-white border border-zinc-200 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col gap-6 relative overflow-hidden group"
+            className="w-96 shrink-0 p-8 rounded-xl bg-white border border-zinc-200 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col gap-6 relative overflow-hidden group"
           >
             {/* Quote icon */}
             <div className="absolute top-4 left-4 rotate-180">

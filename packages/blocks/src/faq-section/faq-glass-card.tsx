@@ -79,14 +79,14 @@ export const FaqGlassCard = () => {
   const timelineRef = React.useRef<HTMLDivElement>(null)
   return (
     <div
-      className="w-full px-4 relative min-h-screen flex flex-col justify-center items-center"
+      className="relative flex min-h-screen w-full flex-col items-center justify-center px-5 py-12 sm:px-8 sm:py-20"
       ref={timelineRef}
     >
       <TimelineAnimation
         timelineRef={timelineRef}
         animationNum={0}
         as="h1"
-        className="text-2xl sm:text-4xl font-medium text-neutral-900 dark:text-white mb-10 text-center"
+        className="relative z-2 mb-6 text-center text-3xl leading-[1.12] font-semibold tracking-tight text-neutral-900 sm:mb-8 sm:text-4xl dark:text-white"
       >
         Frequently Asked Questions
       </TimelineAnimation>
@@ -94,19 +94,19 @@ export const FaqGlassCard = () => {
       <div className="max-w-4xl relative z-2 mx-auto w-full">
         <Accordion multiple={false}>
           {FAQ_DATA.slice(0, 5).map((item, i) => (
-            <AccordionItem key={item.id} value={item.id} className="mb-6">
+          <AccordionItem key={item.id} value={item.id} className="mb-3">
               <TimelineAnimation
                 animationNum={i}
                 timelineRef={timelineRef}
-                className="border dark:border-white/10 border-white/20  dark:bg-black/40 bg-white/40 backdrop-blur-xl rounded-xl p-3 hover:scale-[1.01] transition-all duration-500"
+                className="rounded-xl border border-white/40 bg-white/70 p-2 backdrop-blur-xl dark:border-white/15 dark:bg-black/65"
               >
-                <AccordionHeader className="px-6 py-4 text-xl font-semibold bg-transparent data-active:bg-transparent  hover:bg-transparent">
-                  <span className="bg-clip-text text-transparent bg-linear-to-r from-slate-900 to-slate-500 dark:from-slate-50 dark:to-slate-200">
+                <AccordionHeader className="min-h-11 bg-transparent px-3 py-3 text-base font-medium data-active:bg-transparent hover:bg-white/20 motion-reduce:transition-none">
+                  <span className="text-slate-900 dark:text-slate-50">
                     {item.question}
                   </span>
                 </AccordionHeader>
                 <AccordionPanel className="px-4 bg-transparent data-active:bg-transparent ">
-                  <div className="text-lg text-slate-600 leading-relaxed py-4 border-t border-white/10 dark:text-white">
+                  <div className="border-t border-slate-900/10 py-3 text-sm leading-relaxed text-slate-700 dark:border-white/15 dark:text-slate-200">
                     {item.answer}
                   </div>
                 </AccordionPanel>

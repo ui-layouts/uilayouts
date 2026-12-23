@@ -43,25 +43,25 @@ export const HeroSocialApp = () => {
               </div>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 About Us
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Press
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Careers
               </a>
               <a
                 href="#"
-                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm"
+                className="block p-2 hover:bg-neutral-200 hover:text-black rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 Contact
               </a>
@@ -73,10 +73,10 @@ export const HeroSocialApp = () => {
             timelineRef={timelineRef}
             className="flex gap-4"
           >
-            <button className="cursor-pointer px-8 py-3 rounded-xl bg-white border border-neutral-100 shadow-sm font-semibold text-sm">
+            <button className="cursor-pointer px-8 py-3 rounded-xl bg-white border border-neutral-100 shadow-sm font-semibold text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
               Login
             </button>
-            <button className="cursor-pointer px-8 py-3 rounded-xl bg-[#2b2b2b] text-white shadow-xl font-semibold text-sm hover:bg-black transition">
+            <button className="cursor-pointer px-8 py-3 rounded-xl bg-[#2b2b2b] text-white shadow-xl font-semibold text-sm hover:bg-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
               Signup
             </button>
           </TimelineAnimation>
@@ -119,19 +119,19 @@ export const HeroSocialApp = () => {
               timelineRef={timelineRef}
               className="hidden md:flex items-center gap-10 text-sm font-medium text-neutral-500"
             >
-              <a href="#" className="text-neutral-900">
+              <a href="#" className="text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Home
               </a>
-              <a href="#" className="hover:text-neutral-900">
+              <a href="#" className="hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 About
               </a>
-              <a href="#" className="hover:text-neutral-900">
+              <a href="#" className="hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Reviews
               </a>
-              <a href="#" className="hover:text-neutral-900">
+              <a href="#" className="hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Pricing
               </a>
-              <a href="#" className="hover:text-neutral-900">
+              <a href="#" className="hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Blog
               </a>
             </TimelineAnimation>
@@ -140,10 +140,10 @@ export const HeroSocialApp = () => {
               timelineRef={timelineRef}
               className="flex gap-4"
             >
-              <button className="cursor-pointer px-8 py-3 rounded-xl bg-white border border-neutral-100 shadow-sm font-semibold text-sm">
+              <button className="cursor-pointer px-8 py-3 rounded-xl bg-white border border-neutral-100 shadow-sm font-semibold text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
                 Login
               </button>
-              <button className="cursor-pointer px-8 py-3 rounded-xl bg-[#2b2b2b] text-white shadow-xl font-semibold text-sm hover:bg-black transition">
+              <button className="cursor-pointer px-8 py-3 rounded-xl bg-[#2b2b2b] text-white shadow-xl font-semibold text-sm hover:bg-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Signup
               </button>
             </TimelineAnimation>
@@ -170,7 +170,7 @@ export const HeroSocialApp = () => {
               as="h1"
               animationNum={3}
               timelineRef={timelineRef}
-              className="xl:text-5xl text-4xl 2xl:text-7xl font-semibold leading-none tracking-tight text-neutral-900 mb-8"
+              className="xl:text-5xl text-4xl 2xl:text-7xl font-semibold leading-none tracking-[-0.035em] text-neutral-900 mb-8"
             >
               Turn Ideas into
               <TimelineAnimation
@@ -223,8 +223,7 @@ export const HeroSocialApp = () => {
             0px_10.29px_8.23px_rgba(0,0,0,0.135),
             0px_5.47px_4.37px_rgba(0,0,0,0.128),
             inset_0px_0.82px_0px_rgba(255,255,255,0.3),
-            inset_0px_-2.47px_0px_#080808]
-  "
+            inset_0px_-2.47px_0px_#080808] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 {/* Radial highlight */}
                 <div
@@ -293,8 +292,7 @@ export const HeroSocialApp = () => {
             0px_10.29px_8.23px_rgba(0,0,0,0.135),
             0px_5.47px_4.37px_rgba(0,0,0,0.128),
             inset_0px_0.82px_0px_rgba(255,255,255,0.3),
-            inset_0px_-2.47px_0px_#080808]
-  "
+            inset_0px_-2.47px_0px_#080808] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               >
                 {/* Radial highlight */}
                 <div

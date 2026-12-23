@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 
 export const AboutECommerce = () => {
   return (
-    <section className="py-32 px-6 bg-orange-50 text-orange-950">
+    <section className="py-12 sm:py-20 lg:py-24 px-6 bg-orange-50 text-orange-950">
       <div className="max-w-7xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -19,7 +19,7 @@ export const AboutECommerce = () => {
             </span>
             <div className="h-px w-8 bg-orange-800/20" />
           </div>
-          <h2 className="text-5xl md:text-6xl font-serif italic text-zinc-900 mb-8 text-balance">
+          <h2 className="text-4xl md:text-6xl font-serif italic text-zinc-900 mb-8 text-balance tracking-tight leading-[1.12]">
             Rooted in heritage, <br /> refined for today.
           </h2>
           <p className="text-lg text-zinc-600 leading-relaxed text-pretty italic">

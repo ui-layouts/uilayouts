@@ -20,7 +20,7 @@ Warm editorial reveal defines the identity. The section should feel purposeful a
 
 ## Typography
 
-Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `text-xs`, `font-bold`, `text-5xl`, `text-6xl`, `font-serif`, `text-lg`, `leading-relaxed`, `text-sm`.
+Favor editorial headings with short line lengths, neutral body copy, and tiny metadata where the story needs evidence. The source’s concrete type anchors are `text-xs`, `font-bold`, `text-6xl`, `font-serif`, `text-lg`, `leading-relaxed`, `text-sm`, `text-4xl`, `tracking-tight`.
 
 ## Palette and contrast
 

@@ -30,7 +30,7 @@ Questions are medium/semibold and answers are relaxed body text; category labels
 
 ## Palette and contrast
 
-Core palette: `bg-blue-50`, `text-blue-800`, `border-slate-200`, `bg-blue-100`, `bg-blue-800`. Keep the same canvas, text, border, and accent roles; do not add unrelated colors.
+Core palette: `bg-blue-50`, `text-blue-800`, `bg-blue-100`, `bg-blue-800`, `border-neutral-200`, `bg-white`, `text-neutral-950`, `text-slate-600`. Keep the canvas, text, border, and accent roles distinct.
 
 ## Composition and rhythm
 

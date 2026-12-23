@@ -52,11 +52,15 @@ These linked source ranges contain the block’s highest-signal visual decisions
 
 ### 1. Overlapping transformed composition
 
-[Open the exact implementation (lines 21–27)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/about-section/about-bento.tsx#L21-L27) — Rotation and offset create the intentionally physical, layered arrangement.
+[Open the exact implementation (lines 17–27)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/about-section/about-bento.tsx#L17-L27) — Rotation and offset create the intentionally physical, layered arrangement.
 
 ### 2. Custom elevation recipe
 
 [Open the exact implementation (lines 53–59)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/about-section/about-bento.tsx#L53-L59) — The nonstandard shadow values create the block’s characteristic depth.
+
+### 3. Structural border treatment
+
+[Open the exact implementation (lines 66–72)](https://github.com/ui-layouts/uilayouts/blob/main/packages/blocks/src/about-section/about-bento.tsx#L66-L72) — The border placement creates the block’s visual grouping and alignment.
 <!-- source-audit:end -->
 
 ## Buttons

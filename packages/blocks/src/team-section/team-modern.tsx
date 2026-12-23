@@ -40,7 +40,7 @@ export const TeamModern = () => {
 
   return (
     <section className="bg-white" ref={timelineRef}>
-      <div className="max-w-7xl mx-auto px-4 py-20">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20">
         <div className="mb-8">
           <TimelineAnimation
             timelineRef={timelineRef}
@@ -56,7 +56,7 @@ export const TeamModern = () => {
                 timelineRef={timelineRef}
                 animationNum={2}
                 as="h2"
-                className="text-5xl font-spaceGrotesk font-bold text-neutral-900 mb-6"
+                className="text-4xl sm:text-5xl font-spaceGrotesk font-bold text-neutral-900 mb-6 tracking-tight leading-[1.12]"
               >
                 Meet our team
               </TimelineAnimation>
@@ -75,10 +75,10 @@ export const TeamModern = () => {
               animationNum={4}
               className="flex items-center gap-4"
             >
-              <button className="font-spaceGrotesk px-3 py-2.5 bg-orange-500 shadow-lg shadow-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 transition-colors">
+              <button className="font-spaceGrotesk px-3 py-2.5 bg-orange-500 shadow-lg shadow-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Get started
               </button>
-              <button className="font-spaceGrotesk bg-neutral-100 px-3 py-2.5 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-50 transition-colors">
+              <button className="font-spaceGrotesk bg-neutral-100 px-3 py-2.5 border border-neutral-300 text-neutral-700 font-semibold rounded-lg hover:bg-neutral-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current duration-150">
                 Explore features
               </button>
             </TimelineAnimation>
@@ -119,7 +119,7 @@ export const TeamModern = () => {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
               </div>
-              <h3 className="text-xl font-spaceGrotesk font-semibold text-neutral-900 mb-1">
+              <h3 className="text-xl font-spaceGrotesk font-semibold text-neutral-900 mb-1 tracking-tight">
                 {member.name}
               </h3>
               <p className="text-neutral-500">{member.role}</p>

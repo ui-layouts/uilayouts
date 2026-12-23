@@ -28,7 +28,7 @@ Indigo commerce glass defines the identity. The section should feel immersive an
 
 ## Typography
 
-A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `text-sm`, `font-medium`, `text-2xl`, `font-extrabold`, `font-semibold`, `text-6xl`, `text-5xl`, `text-7xl`, `tracking-tight`, `text-lg`.
+A bold display face or the project sans at very large responsive sizes; compact supporting copy and small UI labels create scale contrast. The source’s concrete type anchors are `text-sm`, `font-medium`, `text-2xl`, `font-extrabold`, `font-semibold`, `text-6xl`, `text-7xl`, `text-lg`, `text-4xl`.
 
 ## Palette and contrast
 
