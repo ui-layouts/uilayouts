@@ -85,16 +85,16 @@ export const HeroSocialApp = () => {
 
       {/* Header */}
       {!isMobile && (
-        <header className="w-full container sm:px-20 px-10 border-b border-x relative border-neutral-200">
+        <header className="w-full max-w-[1400px] sm:px-10 px-5 border-b border-x relative border-neutral-200">
           <TimelineAnimation
             animationNum={2}
             timelineRef={timelineRef}
-            className="sm:w-20 w-10 h-full absolute left-0 top-0 bg-[repeating-linear-gradient(135deg,#e0e0e0_0px_1px,transparent_1px_10px)]"
+            className="pointer-events-none sm:w-10 w-5 h-full absolute left-0 top-0 bg-[repeating-linear-gradient(135deg,#e0e0e0_0px_1px,transparent_1px_10px)]"
           />
           <TimelineAnimation
             animationNum={2}
             timelineRef={timelineRef}
-            className="sm:w-20 w-10 h-full absolute right-0 top-0 bg-[repeating-linear-gradient(135deg,#e0e0e0_0px_1px,transparent_1px_10px)]"
+            className="pointer-events-none sm:w-10 w-5 h-full absolute right-0 top-0 bg-[repeating-linear-gradient(135deg,#e0e0e0_0px_1px,transparent_1px_10px)]"
           />
           <div className="flex items-center justify-between border-x px-5 py-4 border-neutral-200">
             <TimelineAnimation
@@ -152,16 +152,16 @@ export const HeroSocialApp = () => {
       )}
 
       {/* Hero Layout */}
-      <div className="w-full container sm:px-20 px-10 border-x border-b relative border-neutral-200">
+      <div className="w-full max-w-[1400px] sm:px-10 px-5 border-x border-b relative border-neutral-200">
         <TimelineAnimation
           animationNum={3}
           timelineRef={timelineRef}
-          className="sm:w-20 w-10 h-full absolute left-0 top-0 bg-[repeating-linear-gradient(135deg,#e0e0e0_0px_1px,transparent_1px_10px)]"
+          className="pointer-events-none sm:w-10 w-5 h-full absolute left-0 top-0 bg-[repeating-linear-gradient(135deg,#e0e0e0_0px_1px,transparent_1px_10px)]"
         />
         <TimelineAnimation
           animationNum={4}
           timelineRef={timelineRef}
-          className="sm:w-20 w-10 h-full absolute right-0 top-0 bg-[repeating-linear-gradient(135deg,#e0e0e0_0px_1px,transparent_1px_10px)]"
+          className="pointer-events-none sm:w-10 w-5 h-full absolute right-0 top-0 bg-[repeating-linear-gradient(135deg,#e0e0e0_0px_1px,transparent_1px_10px)]"
         />
         <div className="lg:flex items-center justify-between md:p-20 p-5 gap-12 border-x grow border-neutral-200">
           {/* Left Side: Content */}

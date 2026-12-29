@@ -6,6 +6,19 @@ import { TimelineAnimation } from '@/components/ui/timeline-animation'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import MotionDrawer from '@/components/ui/motion-drawer'
 
+// Keep the section background visible if WebGL or the HDR environment fails.
+class ShaderBoundary extends React.Component<React.PropsWithChildren> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    return this.state.failed ? null : <Suspense>{this.props.children}</Suspense>
+  }
+}
+
 export const HeroAiInfrastructure = () => {
   const timelineRef = useRef<HTMLDivElement>(null)
   const isMobile = useMediaQuery('(max-width: 768px)')
@@ -13,19 +26,23 @@ export const HeroAiInfrastructure = () => {
   return (
     <section
       ref={timelineRef}
-      className="relative min-h-screen flex flex-col bg-black text-white w-full overflow-hidden"
+      style={{
+        backgroundImage:
+          'radial-gradient(ellipse at 12% 48%, #135dff, transparent 48%), radial-gradient(ellipse at 50% 0%, #1f469a, transparent 70%), radial-gradient(ellipse at 60% 105%, #123dc4, transparent 55%)',
+      }}
+      className="isolate relative min-h-screen flex flex-col bg-black text-white w-full overflow-hidden"
     >
-      <Suspense>
+      <ShaderBoundary>
         <ShaderGradientCanvas
           style={{
             position: 'absolute',
             top: 0,
             left: 0,
-            width: '100vw',
-            height: '120vh',
+            width: '100%',
+            zIndex: -1,
+            height: '120%',
           }}
-          lazyLoad={undefined}
-          fov={undefined}
+          lazyLoad={false}
           pixelDensity={1}
           pointerEvents="none"
         >
@@ -68,7 +85,7 @@ export const HeroAiInfrastructure = () => {
             enableTransition={false}
           />
         </ShaderGradientCanvas>
-      </Suspense>
+      </ShaderBoundary>
       {isMobile && (
         <div className="flex gap-4 justify-between items-center px-10 pt-4">
           <MotionDrawer
