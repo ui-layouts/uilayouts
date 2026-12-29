@@ -6,7 +6,7 @@ import { useMediaQuery } from '@/hooks/use-media-query'
 import { Component, Layout, Wallet } from 'lucide-react'
 import MotionDrawer from '@/components/ui/motion-drawer'
 
-// Keep the section background visible if WebGL or the HDR environment fails.
+// Keep the section background visible if WebGL fails.
 class ShaderBoundary extends React.Component<React.PropsWithChildren> {
   state = { failed: false }
 
@@ -28,7 +28,7 @@ export const HeroDigitalSuccess = () => {
       ref={timelineRef}
       style={{
         backgroundImage:
-          'radial-gradient(ellipse 48% 100% at 100% 55%, #92dbe0, #0b7bff 28%, transparent 84%), radial-gradient(ellipse 55% 110% at 0% 30%, #3865cf, #0b42cd 32%, transparent 85%)',
+          'linear-gradient(113deg, #288aff 0%, #052aff 12%, #00021d 25%, #000 34%, #000 54%, #00105e 61%, #034aff 67%, #41efff 73%, #107aff 79%, #003bdb 87%, #36ceff 88%, #9ffaff 100%)',
       }}
       className="isolate relative min-h-screen bg-black text-white overflow-hidden flex flex-col"
     >
@@ -40,6 +40,7 @@ export const HeroDigitalSuccess = () => {
             left: 0,
             width: '100%',
             zIndex: -1,
+            mixBlendMode: 'multiply',
             height: '100%',
           }}
           lazyLoad={false}
@@ -70,13 +71,12 @@ export const HeroDigitalSuccess = () => {
             // View (camera) props
             cAzimuthAngle={270}
             cPolarAngle={180}
-            cDistance={0.5}
+            cDistance={1.4}
             cameraZoom={15.1}
             // Effect props
-            lightType="env"
-            brightness={0.8}
-            envPreset="city"
-            grain="on"
+            lightType="3d"
+            brightness={1.4}
+            grain="off"
             // Tool props
             toggleAxis={false}
             zoomOut={false}
