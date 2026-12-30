@@ -48,7 +48,7 @@ Use high-quality product/UI composites or portraits with deliberate overlap; ico
 
 ## Unique components and signature effects
 
-1. **Cool volumetric shadow gradient.** The full-viewport `ShaderGradientCanvas` renders a sphere using the exact uniforms shown in the audited source below: speed `0.3`, strength `0.3`, density `0.8`, frequency `5.5`, amplitude `3.2`, Y rotation `130`, Z rotation `70`, and the three-color blue palette. Use camera zoom `15.1`, distance `1.4`, built-in 3D lighting at brightness `1.4`, and grain off. Multiply the animated canvas over the diagonal blue-to-black section gradient to preserve contrast behind the headline.
+1. **Cool volumetric shadow gradient.** The full-viewport `ShaderGradientCanvas` renders a sphere using the exact uniforms shown in the audited source below: speed `0.3`, strength `0.3`, density `0.8`, frequency `5.5`, amplitude `3.2`, Y rotation `130`, Z rotation `70`, and the three-color blue palette. Use the Interstella camera at zoom `15.1` and distance `0.5` with city environment lighting, brightness `0.8`, and grain on. Let the sphere create the moving highlights. Ease the parent group toward the pointer and return to neutral on leave.
    - **Use it for:** the atmospheric background behind every sibling section that needs to feel part of this page.
    - **Do not:** replace it with the AI Infrastructure shader settings—the color palette, amplitude, rotations and camera are different.
 

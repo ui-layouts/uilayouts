@@ -1,12 +1,32 @@
 'use client'
 import React, { Suspense, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
+import { useFrame } from '@react-three/fiber'
+import type { Group } from 'three'
 import { ShaderGradient, ShaderGradientCanvas } from '@shadergradient/react'
 import { TimelineAnimation } from '@/components/ui/timeline-animation'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import MotionDrawer from '@/components/ui/motion-drawer'
 
-// Keep the section background visible if WebGL or the HDR environment fails.
+function InteractiveSphere({
+  pointer,
+  children,
+}: React.PropsWithChildren<{
+  pointer: React.RefObject<{ x: number; y: number }>
+}>) {
+  const group = useRef<Group>(null)
+
+  useFrame((_, delta) => {
+    if (!group.current) return
+    const { rotation } = group.current
+    const ease = 1 - Math.exp(-6 * delta)
+    rotation.y += (pointer.current.x * 0.22 - rotation.y) * ease
+    rotation.x += (pointer.current.y * 0.16 - rotation.x) * ease
+  })
+
+  return <group ref={group}>{children}</group>
+}
+
 class ShaderBoundary extends React.Component<React.PropsWithChildren> {
   state = { failed: false }
 
@@ -20,12 +40,22 @@ class ShaderBoundary extends React.Component<React.PropsWithChildren> {
 }
 
 export const HeroAiInfrastructure = () => {
+  const pointer = useRef({ x: 0, y: 0 })
   const timelineRef = useRef<HTMLDivElement>(null)
   const isMobile = useMediaQuery('(max-width: 768px)')
 
   return (
     <section
       ref={timelineRef}
+      onPointerMove={(event) => {
+        if (event.pointerType === 'touch') return
+        const rect = event.currentTarget.getBoundingClientRect()
+        pointer.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
+        pointer.current.y = ((event.clientY - rect.top) / rect.height) * 2 - 1
+      }}
+      onPointerLeave={() => {
+        pointer.current = { x: 0, y: 0 }
+      }}
       style={{
         backgroundImage:
           'radial-gradient(ellipse at 12% 48%, #135dff, transparent 48%), radial-gradient(ellipse at 50% 0%, #1f469a, transparent 70%), radial-gradient(ellipse at 60% 105%, #123dc4, transparent 55%)',
@@ -46,44 +76,46 @@ export const HeroAiInfrastructure = () => {
           pixelDensity={1}
           pointerEvents="none"
         >
-          <ShaderGradient
-            animate="on"
-            type="sphere"
-            wireframe={false}
-            shader="defaults"
-            uTime={0}
-            uSpeed={0.3}
-            uStrength={0.4}
-            uDensity={0.8}
-            uFrequency={5.5}
-            uAmplitude={7}
-            positionX={0}
-            positionY={0}
-            positionZ={0}
-            rotationX={0}
-            rotationY={0}
-            rotationZ={140}
-            color1="#1f469a"
-            color2="#000000"
-            color3="#000000"
-            reflection={0.5}
-            // View (camera) props
-            cAzimuthAngle={250}
-            cPolarAngle={140}
-            cDistance={1.5}
-            cameraZoom={12.5}
-            // Effect props
-            lightType="3d"
-            brightness={1.5}
-            envPreset="city"
-            grain="on"
-            // Tool props
-            toggleAxis={false}
-            zoomOut={false}
-            hoverState=""
-            // Optional - if using transition features
-            enableTransition={false}
-          />
+          <InteractiveSphere pointer={pointer}>
+            <ShaderGradient
+              animate="on"
+              type="sphere"
+              wireframe={false}
+              shader="defaults"
+              uTime={0}
+              uSpeed={0.3}
+              uStrength={0.4}
+              uDensity={0.8}
+              uFrequency={5.5}
+              uAmplitude={7}
+              positionX={0}
+              positionY={0}
+              positionZ={0}
+              rotationX={0}
+              rotationY={0}
+              rotationZ={140}
+              color1="#1f469a"
+              color2="#000000"
+              color3="#000000"
+              reflection={0.5}
+              // View (camera) props
+              cAzimuthAngle={250}
+              cPolarAngle={140}
+              cDistance={1.5}
+              cameraZoom={12.5}
+              // Effect props
+              lightType="3d"
+              brightness={1.5}
+              envPreset="city"
+              grain="on"
+              // Tool props
+              toggleAxis={false}
+              zoomOut={false}
+              hoverState=""
+              // Optional - if using transition features
+              enableTransition={false}
+            />
+          </InteractiveSphere>
         </ShaderGradientCanvas>
       </ShaderBoundary>
       {isMobile && (

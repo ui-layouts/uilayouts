@@ -1,13 +1,33 @@
 'use client'
 import React, { Suspense, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import type { Group } from 'three'
 import { ShaderGradient, ShaderGradientCanvas } from '@shadergradient/react'
 import { TimelineAnimation } from '@/components/ui/timeline-animation'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import { Component, Layout, Wallet } from 'lucide-react'
 import MotionDrawer from '@/components/ui/motion-drawer'
 
-// Keep the section background visible if WebGL fails.
-class ShaderBoundary extends React.Component<React.PropsWithChildren> {
+function InteractiveSphere({
+  pointer,
+  children,
+}: React.PropsWithChildren<{
+  pointer: React.RefObject<{ x: number; y: number }>
+}>) {
+  const group = useRef<Group>(null)
+
+  useFrame((_, delta) => {
+    if (!group.current) return
+    const { rotation } = group.current
+    const ease = 1 - Math.exp(-6 * delta)
+    rotation.y += (pointer.current.x * 0.22 - rotation.y) * ease
+    rotation.x += (pointer.current.y * 0.16 - rotation.x) * ease
+  })
+
+  return <group ref={group}>{children}</group>
+}
+
+class ShaderBoundary extends React.Component<React.PropsWithChildren<{ fallback?: React.ReactNode }>> {
   state = { failed: false }
 
   static getDerivedStateFromError() {
@@ -15,20 +35,30 @@ class ShaderBoundary extends React.Component<React.PropsWithChildren> {
   }
 
   render() {
-    return this.state.failed ? null : <Suspense>{this.props.children}</Suspense>
+    return this.state.failed ? this.props.fallback ?? null : <Suspense>{this.props.children}</Suspense>
   }
 }
 
 export const HeroDigitalSuccess = () => {
+  const pointer = useRef({ x: 0, y: 0 })
   const timelineRef = useRef<HTMLDivElement>(null)
   const isMobile = useMediaQuery('(max-width: 768px)')
 
   return (
     <section
       ref={timelineRef}
+      onPointerMove={(event) => {
+        if (event.pointerType === 'touch') return
+        const rect = event.currentTarget.getBoundingClientRect()
+        pointer.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1
+        pointer.current.y = ((event.clientY - rect.top) / rect.height) * 2 - 1
+      }}
+      onPointerLeave={() => {
+        pointer.current = { x: 0, y: 0 }
+      }}
       style={{
         backgroundImage:
-          'linear-gradient(113deg, #288aff 0%, #052aff 12%, #00021d 25%, #000 34%, #000 54%, #00105e 61%, #034aff 67%, #41efff 73%, #107aff 79%, #003bdb 87%, #36ceff 88%, #9ffaff 100%)',
+          'radial-gradient(ellipse at 90% 35%, #104aba, transparent 55%)',
       }}
       className="isolate relative min-h-screen bg-black text-white overflow-hidden flex flex-col"
     >
@@ -40,50 +70,76 @@ export const HeroDigitalSuccess = () => {
             left: 0,
             width: '100%',
             zIndex: -1,
-            mixBlendMode: 'multiply',
             height: '100%',
           }}
           lazyLoad={false}
           pixelDensity={1}
           pointerEvents="none"
         >
-          <ShaderGradient
-            animate="on"
-            type="sphere"
-            wireframe={false}
-            shader="defaults"
-            uTime={0}
-            uSpeed={0.3}
-            uStrength={0.3}
-            uDensity={0.8}
-            uFrequency={5.5}
-            uAmplitude={3.2}
-            positionX={-0.1}
-            positionY={0}
-            positionZ={0}
-            rotationX={0}
-            rotationY={130}
-            rotationZ={70}
-            color1="#92dbe0"
-            color2="#0b7bff"
-            color3="#3865cf"
-            reflection={0.4}
-            // View (camera) props
-            cAzimuthAngle={270}
-            cPolarAngle={180}
-            cDistance={1.4}
-            cameraZoom={15.1}
-            // Effect props
-            lightType="3d"
-            brightness={1.4}
-            grain="off"
-            // Tool props
-            toggleAxis={false}
-            zoomOut={false}
-            hoverState=""
-            // Optional - if using transition features
-            enableTransition={false}
-          />
+          <InteractiveSphere pointer={pointer}>
+            {/* Keep animating with local lighting if the city HDR fails. */}
+            <ShaderBoundary
+              fallback={
+                <ShaderGradient
+                  animate="on"
+                  type="sphere"
+                  lightType="3d"
+                  color1="#125eee"
+                  color2="#000000"
+                  color3="#000518"
+                  rotationZ={140}
+                  cAzimuthAngle={250}
+                  cPolarAngle={140}
+                  cameraZoom={12.5}
+                  uAmplitude={7}
+                  uStrength={0.4}
+                  uSpeed={0.3}
+                  brightness={1.5}
+                  grain="on"
+                  enableTransition={false}
+                />
+              }
+            >
+              <ShaderGradient
+                animate="on"
+                type="sphere"
+                wireframe={false}
+                shader="defaults"
+                uTime={0}
+                uSpeed={0.3}
+                uStrength={0.3}
+                uDensity={0.8}
+                uFrequency={5.5}
+                uAmplitude={3.2}
+                positionX={-0.1}
+                positionY={0}
+                positionZ={0}
+                rotationX={0}
+                rotationY={130}
+                rotationZ={70}
+                color1="#92dbe0"
+                color2="#0b7bff"
+                color3="#3865cf"
+                reflection={0.4}
+                // View (camera) props
+                cAzimuthAngle={270}
+                cPolarAngle={180}
+                cDistance={0.5}
+                cameraZoom={15.1}
+                // Effect props
+                lightType="env"
+                envPreset="city"
+                brightness={0.8}
+                grain="on"
+                // Tool props
+                toggleAxis={false}
+                zoomOut={false}
+                hoverState=""
+                // Optional - if using transition features
+                enableTransition={false}
+              />
+            </ShaderBoundary>
+          </InteractiveSphere>
         </ShaderGradientCanvas>
       </ShaderBoundary>
       {isMobile && (
