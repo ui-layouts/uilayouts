@@ -1233,7 +1233,7 @@
       "name": "hero-digital-success",
       "type": "registry:block",
       "devDependencies": [],
-      "dependencies": ["motion"],
+      "dependencies": ["motion", "@shadergradient/react", "@react-three/fiber", "three"],
       "registryDependencies": [],
       "files": [
         {
@@ -1350,7 +1350,7 @@
       "name": "hero-ai-infrastructure",
       "type": "registry:block",
       "devDependencies": [],
-      "dependencies": ["motion"],
+      "dependencies": ["motion", "@shadergradient/react", "@react-three/fiber", "three"],
       "registryDependencies": [],
       "files": [
         {

@@ -15,7 +15,7 @@ Use the links below; do not search for these paths in the consuming project.
 
 ## Required libraries and primitives
 
-- **@shadergradient/react** (external) — renders the animated WebGL shader/gradient field; use its configured uniforms rather than a CSS approximation. Install with `pnpm add @shadergradient/react`.
+- **@shadergradient/react** (external) — renders the animated WebGL shader/gradient field; use its configured uniforms rather than a CSS approximation. Install with `pnpm add @shadergradient/react @react-three/fiber three`.
 - **@/components/ui/timeline-animation** (repository primitive) — the scroll-triggered stagger primitive used to sequence the block. Retrieve it from the linked repository source above; do not look for the alias in the consuming project.
 - **@/hooks/use-media-query** (repository primitive) — the breakpoint hook that switches the mobile composition. Retrieve it from the linked repository source above; do not look for the alias in the consuming project.
 - **lucide-react** (external) — provides the line-icon vocabulary used by controls and labels. Install with `pnpm add lucide-react`.
@@ -48,9 +48,9 @@ Use high-quality product/UI composites or portraits with deliberate overlap; ico
 
 ## Unique components and signature effects
 
-1. **Cool volumetric shadow gradient.** The full-viewport `ShaderGradientCanvas` renders a sphere using the exact uniforms shown in the audited source below: speed `0.3`, strength `0.3`, density `0.8`, frequency `5.5`, amplitude `3.2`, Y rotation `130`, Z rotation `70`, and the three-color blue palette. Camera zoom `15.1` and distance `0.5` push the sphere close enough that only its luminous edge is visible against black.
+1. **Cool volumetric shadow gradient.** The full-viewport `ShaderGradientCanvas` renders a sphere using the exact uniforms shown in the audited source below: speed `0.3`, strength `0.3`, density `0.8`, frequency `5.5`, amplitude `3.2`, Y rotation `130`, Z rotation `70`, and the three-color blue palette. Use the Interstella camera at zoom `15.1` and distance `0.5` with city environment lighting, brightness `0.8`, and grain on. Let the sphere create the moving highlights. Ease the parent group toward the pointer and return to neutral on leave.
    - **Use it for:** the atmospheric background behind every sibling section that needs to feel part of this page.
-   - **Do not:** replace it with the AI Infrastructure shader settings—the color palette, amplitude, rotations, camera, and lighting are different.
+   - **Do not:** replace it with the AI Infrastructure shader settings—the color palette, amplitude, rotations and camera are different.
 
 2. **White-to-red display-word flare.** Apply transparent clipped text with a left-to-right `from-white via-red-500 to-red-500` gradient only to the “Digital Success” phrase. The primary CTA repeats the red accent as `shadow-[0_0_20px_rgba(255,60,60,0.4)]` while the rest of the interface remains black, white, and glassy.
    - **Use it for:** one headline fragment and the primary conversion action, not the background shader itself.
